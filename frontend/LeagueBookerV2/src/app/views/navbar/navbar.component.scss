@@ -1,0 +1,44 @@
+.nav
+{
+  background-color: #2E7D32;
+  font-size: 0.45rem;
+}
+
+.navbar
+{
+  background-color: #212121;
+
+  #main-title
+  {
+    font-size: 0.70rem;
+    font-weight: bold;
+  }
+
+  a
+  {
+    font-size: 0.50rem;
+  }
+  .navbar-brand
+  {
+    color: #FFFFFF;
+  }
+}
+
+.btn
+{
+  background-color: #FFC107;
+  color: #212121;
+  margin-left: 1em;
+  font-weight: bold;
+}
+
+.nav-link
+{
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+.nav-link.active
+{
+  color: #FFFFFF;
+}

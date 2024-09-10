@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
-import { OAuthService } from 'angular-oauth2-oidc';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [OAuthService],
+  imports: [],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
