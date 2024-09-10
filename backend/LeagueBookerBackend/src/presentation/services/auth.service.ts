@@ -36,7 +36,7 @@ export class AuthService{
     }
 
     public async loginUser(loginUserDTO:LoginUserDTO){
-        loginUserDTO.email
+       return loginUserDTO.email
         // const existUser = await UserModel.findOne({email: loginUserDTO.email})
         // if(!existUser) throw CustomError.badRequest('Email not exist')
        
