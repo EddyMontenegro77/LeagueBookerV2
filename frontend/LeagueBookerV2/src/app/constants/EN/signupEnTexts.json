@@ -1,0 +1,19 @@
+{
+  "title":"Sign up to LeagueBooker",
+  "name":"Name",
+  "namePH":"Enter your name...",
+  "email":"Email",
+  "emailPH":"name@example.com",
+  "password":"Password",
+  "passwordPH":"Enter your password...",
+  "passwordHB":"Your password must be at least 8 characters long, contain letters and numbers, and must not contain spaces, special characters, or emoji.",
+  "confirmPassword":"Confirm password",
+  "confirmPasswordPH":"Enter your password again...",
+  "confirmPasswordHB":"Both inputs must match",
+  "pfp":"Upload your profile picture",
+  "sex":"Sex",
+  "male":"Male",
+  "female":"Female",
+  "btnTitle":"Sign Up",
+  "googleSignUp":"Sign Up with Google"
+}
