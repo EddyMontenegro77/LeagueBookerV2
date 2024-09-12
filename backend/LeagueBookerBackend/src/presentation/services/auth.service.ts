@@ -1,15 +1,53 @@
+import { RowDataPacket } from "mysql2";
 import { JwtAdapter, bcryptAdapter, envs } from "../../config";
+import connection from "../../data/mysql/mysql-database-connection";
 
-import { CustomError, RegisterUserDTO, UserEntity,LoginUserDTO } from "../../domain";
+import { CustomError, RegisterUserDTO,LoginUserDTO } from "../../domain";
 import { EmailService } from "./email.service";
+import { query } from "express";
 
 
 export class AuthService{
 
     constructor(private readonly emailService : EmailService,){}
 
-    public async registerUser(registerDTO:RegisterUserDTO){ 
-        return registerDTO.name
+    public async registerUser(registerDTO:RegisterUserDTO) { 
+       
+        const { name, email, password, sex, image, auth_provider } = registerDTO;
+
+        const verifiedQuery = 'SELECT email from users where email = ?'
+        const verifiedValues = [email]
+        
+
+        const verifiedUser = await connection.promise().query(verifiedQuery,verifiedValues);
+
+        if(verifiedUser[0][0]){
+            throw CustomError.badRequest("Email already exist")
+        }
+        try {
+        const newpassword = bcryptAdapter.hash(registerDTO.password)
+        
+            const query = 'INSERT INTO users (name, email, password_hash, sex, image, auth_provider, verified) VALUES (?, ?, ?, ?, ?, ?, ?)';
+            const values = [name, email, newpassword, sex, image, auth_provider, false];
+            const newUser = await connection.promise().query(query,values);
+              const token = await JwtAdapter.generateToken({email})
+              
+              await this.sendEmailValidationLink(email)
+
+              return {
+                user: `User ${email} created succesfully`,
+                token
+            }
+
+            
+        } catch (error) {
+            throw CustomError.internalServer(`${ error }`);
+        }
+
+
+
+        
+
         //TODO cambiar el usermodel.findone por un select * from ?
         // const existUser = await UserModel.findOne({email: registerDTO.email})
         // if(existUser) throw CustomError.badRequest('Email already exist')
@@ -64,12 +102,17 @@ export class AuthService{
 
         const link = `${envs.WEBSERVICE_URL}/auth/validate-email/${token}`
 
-        const html = `
-        <h1>Validate your email</h1>
-        <p>Click on the following link to validate your email </p>
-        <a href="${link}">Validate your email</a>
-        `
-
+        const html =  `
+        <div style="font-family: Arial, sans-serif; color: #333;">
+            <h1 style="color: #2D87F0;">Welcome to League Booker, ${email}!</h1>
+            <p>Thank you for joining League Booker. To complete your registration, please validate your email address.</p>
+            <p>Click on the link below to validate your email:</p>
+            <a href="${link}" style="display: inline-block; padding: 10px 20px; margin: 10px 0; color: white; background-color: #2D87F0; text-decoration: none; border-radius: 5px;">Validate your email</a>
+            <p>If you didn’t sign up for League Booker, please ignore this email.</p>
+            <p>Best Regards,</p>
+            <p><strong>League Booker Team</strong></p>
+        </div>
+      `;
         const options = {
             to:email,
             subject: 'Validate your email',
@@ -83,18 +126,33 @@ export class AuthService{
 
     public validateEmail = async(token:string) => {
 
-        // const payload = await JwtAdapter.validateToken(token);
-        // if (!payload) throw CustomError.unAuthorized('Invalid token');
-    
-        // const { email } = payload as { email: string };
-        // if ( !email ) throw CustomError.internalServer('Email not in token');
-    
+         const payload = await JwtAdapter.validateToken(token);
+         if (!payload) throw CustomError.unAuthorized('Invalid token');
+
+         const { email } = payload as { email: string };
+         if ( !email ) throw CustomError.internalServer('Email not in token');
+
+         const verifiedQuery = 'SELECT email from users where email = ?'
+         const verifiedValues = [email]
+         
+ 
+         const verifiedUser = await connection.promise().query(verifiedQuery,verifiedValues);
+        
+         if(!verifiedUser[0][0]){
+            throw CustomError.badRequest("Email not exists")
+        }
+        
+        const query = "UPDATE users SET verified = '1' WHERE email = ?"
+        const values = [ email];
+        const newUser = await connection.promise().query(query,values);
+        console.log(newUser[0])
+        return true
         // const user = await UserModel.findOne({ email });
         // if ( !user ) throw CustomError.internalServer('Email not exists');
-    
+
         // user.emailValidated = true;
         // await user.save();
-    
+
         // return true;
       }
 }

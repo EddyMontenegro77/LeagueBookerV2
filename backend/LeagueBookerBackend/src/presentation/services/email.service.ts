@@ -25,7 +25,7 @@ export class EmailService {
     private readonly postToProvider: boolean,
   ) {
     this.transporter= nodemailer.createTransport( {
-        service: mailerEmail,
+        service: mailerService,
         auth: {
           user: mailerEmail,
           pass: mailerSecretKey,

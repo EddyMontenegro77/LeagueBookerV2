@@ -16,7 +16,7 @@ function main() {
     routes: AppRoutes.routes,
   });
 
-  connection;
+  //connection;
 
   server.start();
 }

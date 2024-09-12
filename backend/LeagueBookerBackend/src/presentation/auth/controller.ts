@@ -5,11 +5,12 @@ import { AuthService } from "../services";
 export class AuthController{
     constructor(public readonly authServices: AuthService) {}
 
-    private handleError = (error: any,res:Response)=>{
+    private handleError = (error: unknown,res:Response)=>{
+        
         if(error instanceof CustomError){
             return res.status(error.statusCode).json({error:error.message})
         }
-        console.log(`${error}`)
+       // console.log(`${error}`)
         return res.status(500).json({error: 'Internal server error'})
     }
 
@@ -21,9 +22,12 @@ export class AuthController{
 
     registerUser = (req: Request, res:Response) =>{
         const [error,registerDTO] = RegisterUserDTO.create(req.body)
+        
         if(error) return res.status(400).json({error})
+            
         this.authServices.registerUser(registerDTO!).then(
-            (user)=> res.json(user)).catch(
+            user=> res.json(user)).catch(
+                
                 error=> this.handleError(error,res)
             )
 
@@ -39,7 +43,7 @@ export class AuthController{
 
     validateEmail =(req: Request, res:Response) =>{
         const {token} = req.params
-        this.authServices.validateEmail(token).then(()=>res.json('Email was validated properly'))
+        this.authServices.validateEmail(token).then(()=>res.json({status: "Email was validated properly"}))
         .catch( error => this.handleError(error,res))
 
     }

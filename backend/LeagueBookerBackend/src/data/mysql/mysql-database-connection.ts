@@ -8,7 +8,7 @@ const caFilePath = path.resolve(
     '../mysql/config/ca.pem' 
   );
 
-  const connection = mysql.createConnection({
+  const connection =  mysql.createConnection({
     host: dbConfig.HOST,
     user: dbConfig.USER,
     password: dbConfig.PASSWORD,
@@ -21,12 +21,12 @@ const caFilePath = path.resolve(
   
   // Manejo de la conexión
   connection.connect((err) => {
-    if (err) {
-      console.log('Error al conectar con DB:', err);
-      return;
-    }
-    console.log('Conexión exitosa a DB');
-  });
+  if (err) {
+    console.log('Error al conectar con DB:', err);
+    return;
+  }
+  console.log('Conexión exitosa a DB');
+});
 
 
 export default connection;

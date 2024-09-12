@@ -23,7 +23,7 @@ export class AuthRoutes {
     const controller = new AuthController(authServices);
     
     // Definir las rutas
-    router.get('/', controller.prueba );
+    router.post('/', controller.prueba );
     router.post('/login', controller.loginUser );
     router.post('/register', controller.registerUser);
     router.get('/validate-email/:token',controller.validateEmail);

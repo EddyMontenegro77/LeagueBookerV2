@@ -32,6 +32,8 @@ export class Server {
     //* Middlewares
     this.app.use( express.json() ); // raw
     this.app.use( express.urlencoded({ extended: true }) ); // x-www-form-urlencoded
+
+
     this.app.use(cors())
     //* Public Folder
     this.app.use( express.static( this.publicPath ) );
@@ -39,10 +41,12 @@ export class Server {
     //* Routes
     this.app.use( this.routes );
 
+    
     //* SPA /^\/(?!api).*/  <== Únicamente si no empieza con la palabra api
     this.app.get('*', (req, res) => {
       const indexPath = path.join( __dirname + `../../../${ this.publicPath }/index.html` );
       res.sendFile(indexPath);
+      
     });
     
 
