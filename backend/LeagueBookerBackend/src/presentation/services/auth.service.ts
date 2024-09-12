@@ -74,7 +74,33 @@ export class AuthService{
     }
 
     public async loginUser(loginUserDTO:LoginUserDTO){
-       return loginUserDTO.email
+        const {  email, password } = loginUserDTO;
+        const verifiedQuery = 'SELECT email,password_hash from users where email = ?'
+        const verifiedValues = [email]
+
+        const verifiedUser = await connection.promise().query(verifiedQuery,verifiedValues);
+
+
+        if(!verifiedUser[0][0]){
+           throw CustomError.badRequest("Invalid credentials")
+       }
+        const passFromDB = verifiedUser[0][0].password_hash
+
+
+
+        const isMatching = bcryptAdapter.compare(password,passFromDB)
+        if(!isMatching) throw CustomError.badRequest('Invalid credentials')
+        const token = await JwtAdapter.generateToken({email})
+        if(!token) throw CustomError.internalServer('Error while creating JWT')
+        
+         return {
+             user:{
+               email
+             },
+             token
+         }
+
+
         // const existUser = await UserModel.findOne({email: loginUserDTO.email})
         // if(!existUser) throw CustomError.badRequest('Email not exist')
        
