@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RegisterForm } from '../../models/register.model';
+import { RegisterForm } from '../../models/register/register.model';
+import { RegisterService } from '../../services/register.service';
 import * as texts from '../../constants/EN/signupEnTexts.json';
 import { Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
+import { catchError, of } from 'rxjs';
 
 @Component({
   selector: 'app-register',
@@ -24,6 +25,8 @@ export class RegisterComponent {
 
   private readonly EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+  constructor(private registerService:RegisterService, private router:Router){ }
+
   signUp() {
 
       // Pasar validaciones
@@ -32,6 +35,23 @@ export class RegisterComponent {
         // solicitud HTTP para enviar los datos
         const newUserData  = new RegisterForm(this.name, this.email, this.password, this.pfp, this.sex, false,)
         console.log(newUserData)
+        this.registerService.signUp(newUserData).pipe(
+          catchError(error => {
+            console.error('Register failed', error);
+            alert('Register failer, try again.');
+            return of(null); // Return an observable with a default value to handle errors
+          })
+        ).subscribe({
+          next: response => {
+            if (response) {
+              console.log('Sign Up successful', response);
+              this.router.navigate(['/login']);
+            }
+          },
+          error: () => {
+            console.error('Unexpected error occurred');
+          }
+        });
       }
       else
       {
