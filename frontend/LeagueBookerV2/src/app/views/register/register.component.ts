@@ -16,11 +16,11 @@ import { catchError, of } from 'rxjs';
 export class RegisterComponent {
   texts = texts
   fileName = ''
-  name: string = ''
-  email: string = ''
-  password: string = ''
-  confirmPassword: string = ''
-  sex: string = ''
+  name: string = 'Diego'
+  email: string = 'dbances009@gmail.com'
+  password: string = 'Diego1234567'
+  confirmPassword: string = 'Diego1234567'
+  sex: string = 'M'
   pfp: File | null = null;
 
   private readonly EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -33,7 +33,7 @@ export class RegisterComponent {
       if(this.validateData())
       {
         // solicitud HTTP para enviar los datos
-        const newUserData  = new RegisterForm(this.name, this.email, this.password, this.pfp, this.sex, false,)
+        const newUserData  = new RegisterForm(this.name, this.email, this.password,this.confirmPassword ,this.pfp, this.sex, false,)
         console.log(newUserData)
         this.registerService.signUp(newUserData).pipe(
           catchError(error => {

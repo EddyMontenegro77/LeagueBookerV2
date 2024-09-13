@@ -1,3 +1,4 @@
 export interface RegisterResponse {
-  message: string;
+  user : string;
+  token : string;
 }

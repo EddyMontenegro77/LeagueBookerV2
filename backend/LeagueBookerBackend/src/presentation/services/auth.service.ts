@@ -1,10 +1,12 @@
-import { RowDataPacket } from "mysql2";
+
+import axios from 'axios';
+import FormData from 'form-data';
 import { JwtAdapter, bcryptAdapter, envs } from "../../config";
 import connection from "../../data/mysql/mysql-database-connection";
 
 import { CustomError, RegisterUserDTO,LoginUserDTO } from "../../domain";
 import { EmailService } from "./email.service";
-import { query } from "express";
+
 
 
 export class AuthService{
@@ -13,7 +15,8 @@ export class AuthService{
 
     public async registerUser(registerDTO:RegisterUserDTO) { 
        
-        const { name, email, password, sex, image, auth_provider } = registerDTO;
+        const { name, email, password, sex, filename, auth_provider } = registerDTO;
+     
 
         const verifiedQuery = 'SELECT email from users where email = ?'
         const verifiedValues = [email]
@@ -24,11 +27,14 @@ export class AuthService{
         if(verifiedUser[0][0]){
             throw CustomError.badRequest("Email already exist")
         }
+
+
         try {
-        const newpassword = bcryptAdapter.hash(registerDTO.password)
-        
+
+            const newpassword = bcryptAdapter.hash(registerDTO.password)
+            console.log(registerDTO)
             const query = 'INSERT INTO users (name, email, password_hash, sex, image, auth_provider, verified) VALUES (?, ?, ?, ?, ?, ?, ?)';
-            const values = [name, email, newpassword, sex, image, auth_provider, false];
+            const values = [name, email, newpassword, sex, filename, auth_provider, false];
             const newUser = await connection.promise().query(query,values);
               const token = await JwtAdapter.generateToken({email})
               

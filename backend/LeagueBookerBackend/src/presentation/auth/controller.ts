@@ -21,7 +21,8 @@ export class AuthController{
     }
 
     registerUser = (req: Request, res:Response) =>{
-        const [error,registerDTO] = RegisterUserDTO.create(req.body)
+
+        const [error,registerDTO] = RegisterUserDTO.create(req.body,req.files)
         
         if(error) return res.status(400).json({error})
             
