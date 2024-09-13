@@ -16,10 +16,10 @@ import { catchError, of } from 'rxjs';
 export class RegisterComponent {
   texts = texts
   fileName = ''
-  name: string = 'Diego'
-  email: string = 'dbances009@gmail.com'
-  password: string = 'Diego1234567'
-  confirmPassword: string = 'Diego1234567'
+  name: string = ''
+  email: string = ''
+  password: string = ''
+  confirmPassword: string = ''
   sex: string = 'M'
   pfp: File | null = null;
 

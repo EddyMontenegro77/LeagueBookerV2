@@ -14,6 +14,6 @@ export class LoginService {
   constructor(private http:HttpClient) { }
 
   logIn(logInData: LogInForm): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.apiUrl}/login`, logInData);
+    return this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, logInData);
   }
 }

@@ -44,7 +44,8 @@ export class LoginComponent{
       ).subscribe({
         next: response => {
           if (response) {
-            console.log('Login successful', response);
+            console.log('Login successful', response.token);
+            localStorage.setItem('token',response.token)
             this.router.navigate(['/home']);
           }
         },
