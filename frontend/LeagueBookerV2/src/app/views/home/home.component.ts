@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { LoginComponent } from '../login/login.component';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [LoginComponent],
+  imports: [RouterModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })

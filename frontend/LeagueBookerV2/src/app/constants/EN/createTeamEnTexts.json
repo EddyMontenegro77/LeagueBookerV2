@@ -1,0 +1,14 @@
+{
+  "title": "Create Team",
+  "teamName": "Team Name",
+  "teamNamePH": "Enter the name of the team",
+  "teamCoach": "Team Coach",
+  "teamCoachPH": "Enter the name of the coach",
+  "teamLogo": "Team Logo",
+  "teamLogoPH": "Enter the URL of the team logo",
+  "category": "Select tournament category",
+  "categoryMale": "Male",
+  "categoryFemale": "Female",
+  "categoryMixed": "Mixed",
+  "btnTitle": "Create Team"
+}
