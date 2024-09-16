@@ -11,6 +11,7 @@ import { CreateTeamComponent } from './views/create-team/create-team.component';
 import { CalendarComponent } from './views/calendar/calendar.component';
 import { ProfileComponent } from './views/profile/profile.component';
 import { MatchComponent } from './views/match/match.component';
+import { DetailsComponent } from './views/news/details/details.component';
 
 export const routes: Routes = [
   {path:'', redirectTo:'home',pathMatch:'full'},
@@ -25,5 +26,6 @@ export const routes: Routes = [
   {path:'calendar', component:CalendarComponent},
   {path:'profile', component:ProfileComponent},
   {path: 'match/:id', component: MatchComponent},
+  {path: 'news/details/:id', component:DetailsComponent},
   {path:'news', component:NewsComponent}
 ];

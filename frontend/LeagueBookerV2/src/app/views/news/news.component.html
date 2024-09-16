@@ -1,1 +1,73 @@
-<p>news works!</p>
+<div class="container mt-4">
+  <h2 class="text-center mb-4">{{ texts.newsTitle }}</h2>
+
+  <div id="newsCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#newsCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+      <button *ngFor="let i of [].constructor(featuredNews.length-1); let idx = index" type="button" data-bs-target="#newsCarousel" [attr.data-bs-slide-to]="idx + 1"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <div class="carousel-item active" *ngIf="featuredNews.length > 0">
+        <img [src]="featuredNews[0].imageUrl" class="d-block w-100" alt="...">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>{{ featuredNews[0].title }}</h5>
+          <p>{{ featuredNews[0].description }}</p>
+        </div>
+      </div>
+      <div class="carousel-item" *ngFor="let news of featuredNews.slice(1)">
+        <img [src]="news.imageUrl" class="d-block w-100" alt="...">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>{{ news.title }}</h5>
+          <p>{{ news.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#newsCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#newsCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+  <div class="row">
+    <div class="col-12" *ngFor="let news of paginatedNews()">
+      <div class="card mb-3 shadow-sm">
+        <div class="row g-0">
+          <div class="col-md-4">
+            <img [src]="news.imageUrl" class="img-fluid rounded-start" alt="...">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="card-title">{{ news.title }}</h5>
+              <p class="card-text">{{ news.description }}</p>
+              <a [routerLink]="['/news/details/', news.id]" class="btn my-btn">{{ texts.readMore }}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <ul class="pagination justify-content-center">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <a class="page-link" (click)="changePage(currentPage - 1)" aria-label="Previous">
+          <span aria-hidden="true">&laquo;</span>
+        </a>
+      </li>
+      <li *ngFor="let page of totalPages()" class="page-item" [class.active]="page === currentPage">
+        <a class="page-link" (click)="changePage(page)">{{ page }}</a>
+      </li>
+      <li class="page-item" [class.disabled]="currentPage === totalPages().length">
+        <a class="page-link" (click)="changePage(currentPage + 1)" aria-label="Next">
+          <span aria-hidden="true">&raquo;</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
