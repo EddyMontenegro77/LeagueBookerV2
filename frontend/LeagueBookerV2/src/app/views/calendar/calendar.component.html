@@ -1,0 +1,35 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">{{ texts.title }}</h2>
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead class="table-dark">
+        <tr class="text-center">
+          <th>{{ texts.date }}</th>
+          <th>{{ texts.events }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let event of events">
+          <td>{{ event.date }}</td>
+          <td>
+            <div class="d-flex flex-column">
+              <div class="card mb-2 shadow-sm" *ngFor="let match of event.matches">
+                <div class="card-body text-center">
+                  <h5 class="card-title">{{ match.teamOne }} vs {{ match.teamTwo }}</h5>
+                  <div class="d-flex justify-content-center align-items-center mb-2">
+                    <img [src]="match.teamOneLogo" alt="{{ match.teamOne }}" class="team-logo me-2" style="width: 30px; height: 30px;">
+                    <img [src]="match.teamTwoLogo" alt="{{ match.teamTwo }}" class="team-logo me-2" style="width: 30px; height: 30px;">
+                  </div>
+                  <span class="m-2">{{ match.time }}</span>
+                  <div>
+                    <a [routerLink]="['/match', match.id]" class="btn my-btn">{{ texts.viewDetails }}</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
