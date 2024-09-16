@@ -3,4 +3,16 @@ body
 {
   background-color: #212121 !important;
   color: #FFFFFF !important;
+  font-family: 'Roboto', sans-serif;
+}
+
+.my-btn
+{
+    background-color: #FFC107;
+    color: #212121;
+}
+
+.my-btn:active, .my-btn:hover
+{
+  background-color: #FFCA28;
 }
