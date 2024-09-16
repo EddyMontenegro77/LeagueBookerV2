@@ -1,0 +1,56 @@
+<div class="container d-flex vh-100">
+  <div class="row justify-content-center align-self-center w-100">
+    <div id="main-card" style="max-width: 500px;">
+      <div class="card-body">
+        <h3 class="card-title text-center">{{texts.title}}</h3>
+
+        <div class="m-2">
+          <label for="tournamentName" class="form-label">{{texts.tournamentName}}</label>
+          <input type="text" class="form-control" id="tournamentName" [(ngModel)]="tournamentName" [placeholder]="texts.tournamentNamePH">
+        </div>
+
+        <div class="m-2">
+          <label for="tournamenType" class="form-label">{{texts.tournamentType}}</label>
+          <select class="form-select">
+            <option selected>{{texts.tournamentTypePH}}</option>
+            <option value="league">{{texts.optionLeague}}</option>
+            <option value="elimination">{{texts.optionElimination}}</option>
+          </select>
+        </div>
+
+        <div class="m-2">
+          <label for="tournamentDate" class="form-label">{{texts.tournamentDate}}</label>
+          <input type="date" class="form-control" id="tournamentDate" [(ngModel)]="tournamentDate">
+        </div>
+
+        <div class="m-2">
+          <label for="tournamentLocation" class="form-label">{{texts.tournamentLocation}}</label>
+          <input type="text" class="form-control" id="tournamentLocation" [(ngModel)]="tournamentLocation" [placeholder]="texts.tournamentLocationPH">
+        </div>
+
+        <div class="m-2">
+          <label>{{texts.category}}</label>
+          <div>
+            <input class="form-check-input m-2" id="category-male" type="radio" [value]="texts.categoryMale" name="tournamentCategory" [(ngModel)]="tournamentCategory">
+            <label class="form-label m-1" for="category-male">{{texts.categoryMale}}</label>
+            <input class="form-check-input m-2" id="category-female" type="radio" [value]="texts.categoryFemale" name="tournamentCategory" [(ngModel)]="tournamentCategory">
+            <label class="form-label m-1" for="category-female">{{texts.categoryFemale}}</label>
+            <input class="form-check-input m-2" id="category-mixed" type="radio" [value]="texts.categoryMixed" name="tournamentCategory" [(ngModel)]="tournamentCategory">
+            <label class="form-label m-1" for="category-midex">{{texts.categoryMixed}}</label>
+          </div>
+        </div>
+
+        <div class="m-2">
+          <label for="formFile" class="form-label">{{texts.tournamentLogo}}</label>
+          <input class="form-control" type="file" id="formFile" (change)="onFileSelected($event)" accept="image/*">
+        </div>
+
+        <div class="m-4">
+          <div class="d-grid gap-2 col-6 mx-auto">
+            <button class="btn my-btn" type="button" (click)="createTournament()">{{texts.btnTitle}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

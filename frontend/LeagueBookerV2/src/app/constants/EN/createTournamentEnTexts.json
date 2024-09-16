@@ -1,0 +1,18 @@
+{
+  "title": "Create Tournament",
+  "tournamentName": "Tournament Name",
+  "tournamentNamePH": "Enter the name of the tournament",
+  "tournamentType": "Select tournament type",
+  "tournamentTypePH": "Select tournament type...",
+  "tournamentDate": "Tournament start date",
+  "tournamentLogo": "Tournament Logo",
+  "tournamentLocation": "Tournament Location",
+  "tournamentLocationPH": "Enter the location of the tournament",
+  "category": "Select tournament category",
+  "categoryMale": "Male",
+  "categoryFemale": "Female",
+  "categoryMixed": "Mixed",
+  "btnTitle": "Create Tournament",
+  "optionElimination": "Elimination Tournament",
+  "optionLeague": "League"
+}
