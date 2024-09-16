@@ -1,0 +1,16 @@
+{
+  "title": "Create Match",
+  "matchDate": "Match Date",
+  "matchDatePH": "Enter the match date",
+  "matchTime": "Match Time",
+  "matchTimePH": "Enter the match time",
+  "teamOne": "Team 1",
+  "teamOnePH": "Enter the name of team 1",
+  "teamTwo": "Team 2",
+  "teamTwoPH": "Enter the name of team 2",
+  "matchLocation": "Match Location",
+  "matchLocationPH": "Enter the location of the match",
+  "btnTitle": "Create Match",
+  "tournament": "Tournament",
+  "tournamentPH": "Select a tournament"
+}
