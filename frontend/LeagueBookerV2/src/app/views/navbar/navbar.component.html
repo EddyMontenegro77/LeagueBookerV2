@@ -2,23 +2,40 @@
   <div class="container-fluid">
     <a class="navbar-brand" href="home" id="main-title">{{texts.title}}</a>
     <div class="d-flex">
-      <a class="btn btn-sm my-btn" href="login" role="button">{{texts.login}}</a>
-      <a class="btn btn-sm my-btn" href="register" role="button">{{texts.register}}</a>
+      <button class="btn btn-sm my-btn" routerLink="login" routerLinkActive="active" routerLinkActive="router-link-active" *ngIf="!isLoggedIn">
+        <i class="bi bi-box-arrow-in-right"></i>
+        {{texts.login}}
+      </button>
+      <button class="btn btn-sm my-btn" routerLink="register" routerLinkActive="active" *ngIf="!isLoggedIn">
+        <i class="bi bi-person-fill-add"></i>
+        {{texts.register}}
+      </button>
+      <button class="btn btn-sm my-btn" (click)="logOut()" *ngIf="isLoggedIn">
+        <i class="bi bi-box-arrow-in-left"></i>
+        {{texts.logout}}
+      </button>
+      <button class="btn btn-sm my-btn" routerLink="profile" routerLinkActive="active" *ngIf="isLoggedIn">
+        <i class="bi bi-person-fill"></i>
+        {{texts.profile}}
+      </button>
     </div>
   </div>
 </nav>
 
 <ul class="nav nav-underline nav-fill">
   <li class="nav-item">
-    <a class="nav-link" href="home">{{texts.home}}</a>
+    <a class="nav-link" href="home"><i class="bi-house-fill m-2"></i>{{texts.home}}</a>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="tournaments">{{texts.tournaments}}</a>
+    <a class="nav-link" href="calendar"><i class="bi bi-calendar-event-fill m-2"></i>{{texts.calendar}}</a>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="teams">{{texts.teams}}</a>
+    <a class="nav-link" href="tournaments"><i class="bi bi-trophy-fill m-2"></i>{{texts.tournaments}}</a>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="news">{{texts.news}}</a>
+    <a class="nav-link" href="teams"><i class="bi bi-people-fill m-2"></i>{{texts.teams}}</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="news"><i class="bi bi-newspaper m-2"></i>{{texts.news}}</a>
   </li>
 </ul>

@@ -3,7 +3,10 @@
   "home": "Home",
   "login": "Log In",
   "register": "Sign Up",
+  "logout": "Log Out",
+  "profile": "Profile",
   "tournaments": "Tournaments",
+  "calendar": "Calendar",
   "teams": "Teams",
   "news": "News"
 }
