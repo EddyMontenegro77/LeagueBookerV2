@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import texts from '../../constants/EN/createMatchEnTexts.json';
-import { MatchForm } from '../../models/matchs/match.model';
+import texts from '../../../constants/EN/createMatchEnTexts.json';
+import { MatchForm } from '../../../models/matchs/match.model';
 import { NgFor } from '@angular/common';
 
 @Component({

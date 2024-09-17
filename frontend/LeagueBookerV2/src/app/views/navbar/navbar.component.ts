@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import * as texts from '../../constants/EN/navbarEnTexts.json';
-import { LogoutService } from '../../services/logout.service';
 import { RouterModule } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 import { NgIf } from '@angular/common';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
@@ -14,10 +15,27 @@ import { NgIf } from '@angular/common';
 export class NavbarComponent {
   texts = texts;
   isLoggedIn = false
+  private authSubscription?: Subscription;
 
-  constructor(private logOutService:LogoutService) { }
+  constructor(private authService:AuthService) { }
+
+  ngOnInit() {
+    // Suscribirse al estado de autenticación
+    this.authSubscription = this.authService.getAuthStatus().subscribe(
+      (isAuthenticated: boolean) => {
+        this.isLoggedIn = isAuthenticated;
+      }
+    );
+  }
+
+  ngOnDestroy() {
+    if (this.authSubscription) {
+      this.authSubscription.unsubscribe();
+    }
+  }
 
   logOut(){
-    this.logOutService.logOut()
+    this.authService.logOut()
+    this.isLoggedIn = false
   }
 }
