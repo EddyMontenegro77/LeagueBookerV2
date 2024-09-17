@@ -1,11 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { GoogleAuthService } from '../../services/google-auth.service';
-import { LoginService } from '../../services/login.service';
 import * as texts from '../../constants/EN/loginEnTexts.json'
 import { LogInForm } from '../../models/login/login.model';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { catchError, of } from 'rxjs';
+import { AuthService } from '../../services/auth.service';
 
 
 @Component({
@@ -21,7 +21,7 @@ export class LoginComponent{
   password: string = ''
   private readonly EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  constructor(private loginService:LoginService, private router:Router, private readonly googleAuthService: GoogleAuthService) {}
+  constructor(private router:Router, private authService:AuthService, private readonly googleAuthService: GoogleAuthService) {}
 
   ngOnInit() {
   }
@@ -35,7 +35,7 @@ export class LoginComponent{
       const logInData  = new LogInForm(this.email, this.password)
       console.log(logInData)
 
-      this.loginService.logIn(logInData).pipe(
+      this.authService.logIn(logInData).pipe(
         catchError(error => {
           console.error('Login failed', error);
           alert('Error de inicio de sesión. Inténtalo de nuevo.');
@@ -45,7 +45,7 @@ export class LoginComponent{
         next: response => {
           if (response) {
             console.log('Login successful', response.token);
-            localStorage.setItem('token',response.token)
+            this.authService.setSession(response.token);
             this.router.navigate(['/home']);
           }
         },
