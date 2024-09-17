@@ -1,11 +1,12 @@
 
-import axios from 'axios';
-import FormData from 'form-data';
+
+import { isRedirect } from "node-fetch";
 import { JwtAdapter, bcryptAdapter, envs } from "../../config";
 import connection from "../../data/mysql/mysql-database-connection";
 
 import { CustomError, RegisterUserDTO,LoginUserDTO } from "../../domain";
 import { EmailService } from "./email.service";
+import { ResultSetHeader } from 'mysql2';
 
 
 
@@ -32,15 +33,18 @@ export class AuthService{
         try {
 
             const newpassword = bcryptAdapter.hash(registerDTO.password)
-            console.log(registerDTO)
+           // console.log(registerDTO)
             const query = 'INSERT INTO users (name, email, password_hash, sex, image, auth_provider, verified) VALUES (?, ?, ?, ?, ?, ?, ?)';
             const values = [name, email, newpassword, sex, filename, auth_provider, false];
-            const newUser = await connection.promise().query(query,values);
-              const token = await JwtAdapter.generateToken({email})
-              
-              await this.sendEmailValidationLink(email)
+            const [result] = await connection.promise().query<ResultSetHeader>(query,values);
+       
+            const insertedID = result.insertId;
 
-              return {
+              const token = await JwtAdapter.generateToken({insertedID})
+              
+              await this.sendEmailValidationLink(email,insertedID)
+
+            return {
                 user: `User ${email} created succesfully`,
                 token
             }
@@ -81,7 +85,7 @@ export class AuthService{
 
     public async loginUser(loginUserDTO:LoginUserDTO){
         const {  email, password } = loginUserDTO;
-        const verifiedQuery = 'SELECT email,password_hash from users where email = ?'
+        const verifiedQuery = 'SELECT id,password_hash from users where email = ?'
         const verifiedValues = [email]
 
         const verifiedUser = await connection.promise().query(verifiedQuery,verifiedValues);
@@ -91,19 +95,17 @@ export class AuthService{
            throw CustomError.badRequest("Invalid credentials")
        }
         const passFromDB = verifiedUser[0][0].password_hash
-
+        const userId = verifiedUser[0][0].id
 
 
         const isMatching = bcryptAdapter.compare(password,passFromDB)
         if(!isMatching) throw CustomError.badRequest('Invalid credentials')
-        const token = await JwtAdapter.generateToken({email})
+
+        const token = await JwtAdapter.generateToken({userId})
         if(!token) throw CustomError.internalServer('Error while creating JWT')
         
          return {
-             user:{
-               email
-             },
-             token
+            token
          }
 
 
@@ -128,8 +130,8 @@ export class AuthService{
 
     }
 
-    private sendEmailValidationLink = async(email:string ) =>{
-        const token = await JwtAdapter.generateToken({email},'15m')
+    private sendEmailValidationLink = async(email:string,id:number ) =>{
+        const token = await JwtAdapter.generateToken({id},'15m')
         if(!token) throw CustomError.internalServer('Error creating token')
 
         const link = `${envs.WEBSERVICE_URL}/auth/validate-email/${token}`
@@ -158,26 +160,30 @@ export class AuthService{
 
     public validateEmail = async(token:string) => {
 
-         const payload = await JwtAdapter.validateToken(token);
-         if (!payload) throw CustomError.unAuthorized('Invalid token');
+        const payload = await JwtAdapter.validateToken(token);
+        if (!payload) throw CustomError.unAuthorized('Invalid token');
+        console.log(payload)
 
-         const { email } = payload as { email: string };
-         if ( !email ) throw CustomError.internalServer('Email not in token');
+         const { id} = payload as { id: number };
+         console.log(id)
+         if ( !id ) throw CustomError.internalServer('Id not in token');
 
-         const verifiedQuery = 'SELECT email from users where email = ?'
-         const verifiedValues = [email]
+         const verifiedQuery = 'SELECT id from users where id = ?'
+         const verifiedValues = [id]
          
  
          const verifiedUser = await connection.promise().query(verifiedQuery,verifiedValues);
         
          if(!verifiedUser[0][0]){
-            throw CustomError.badRequest("Email not exists")
+            throw CustomError.badRequest("ID not exists")
         }
         
-        const query = "UPDATE users SET verified = '1' WHERE email = ?"
-        const values = [ email];
+        const query = "UPDATE users SET verified = '1' WHERE id = ?"
+        const values = [ id];
         const newUser = await connection.promise().query(query,values);
         console.log(newUser[0])
+    
+
         return true
         // const user = await UserModel.findOne({ email });
         // if ( !user ) throw CustomError.internalServer('Email not exists');

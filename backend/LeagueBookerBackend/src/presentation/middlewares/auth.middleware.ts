@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
 import { JwtAdapter } from '../../config';
 
-import { UserEntity } from '../../domain';
+
 
 
 export class AuthMiddleware {

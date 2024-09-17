@@ -1,7 +1,8 @@
 
 
 CREATE TABLE users (
-    email VARCHAR(255) PRIMARY KEY,               -- Correo electrónico único y clave primaria
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) unique,               -- Correo electrónico único y clave primaria
     name VARCHAR(100) NOT NULL,                   -- Nombre del usuario
     password_hash VARCHAR(255) NULL,              -- Contraseña encriptada/hasheada
     sex ENUM('male', 'female') NOT NULL, -- Género del usuario
@@ -14,4 +15,19 @@ CREATE TABLE users (
 );
 
 select * from users;
+SELECT id,password_hash from users where email = "dbances009@gmail.com";
+
+CREATE TABLE notices (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    image_url VARCHAR(255),
+    creator int,
+    is_featured BOOLEAN DEFAULT FALSE,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (creator) REFERENCES users(id)  
+);
+
+select * from notices;
 
