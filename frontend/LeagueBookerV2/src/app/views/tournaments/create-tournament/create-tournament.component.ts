@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import * as texts from '../../constants/EN/createTournamentEnTexts.json';
-import { TournamentForm } from '../../models/tournaments/tournament.model';
+import * as texts from '../../../constants/EN/createTournamentEnTexts.json';
+import { TournamentForm } from '../../../models/tournaments/tournament.model';
 
 @Component({
   selector: 'app-create-tournament',

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TeamForm } from '../../models/teams/team.model';
-import * as texts from '../../constants/EN/createTeamEnTexts.json';
+import { TeamForm } from '../../../models/teams/team.model';
+import * as texts from '../../../constants/EN/createTeamEnTexts.json';
 
 @Component({
   selector: 'app-create-team',

@@ -8,3 +8,42 @@
 {
   background-color: #FFCA28;
 }
+
+
+.search-box {
+  border-radius: 10px;
+}
+
+.tournament-card {
+  border-radius: 10px;
+}
+
+.pagination {
+  margin-top: 20px;
+}
+
+.card
+{
+  background-color: #BDBDBD;
+}
+
+.page-item.disabled .page-link {
+  pointer-events: none;
+  cursor: default;
+  background-color: #BDBDBD; /* Color gris claro para deshabilitado */
+  border-color: #BDBDBD; /* Color gris claro para deshabilitado */
+}
+
+.page-link {
+  background-color: #FFFFFF;
+  color: #212121;
+
+  &:hover {
+    background-color: #F5F5F5;
+  }
+}
+
+.page-item.active .page-link {
+  background-color: #FFC107; /* Color verde oscuro para la página activa */
+  color: #FFFFFF;
+}

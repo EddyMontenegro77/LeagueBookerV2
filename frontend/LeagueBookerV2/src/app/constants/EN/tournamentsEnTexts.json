@@ -1,4 +1,6 @@
 {
   "title": "Tournaments",
-  "createTournament": "Create Tournament"
+  "searchPlaceholder": "Search for tournaments...",
+  "createTournament": "Create Tournament",
+  "readMore": "Read More"
 }
