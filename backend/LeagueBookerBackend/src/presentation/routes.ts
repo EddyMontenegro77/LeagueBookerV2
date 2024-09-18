@@ -4,6 +4,9 @@ import { AuthRoutes } from './auth/routes';
 import { FileUploadRoutes } from './file-upload/routes';
 
 import { ImageRoutes } from './images/routes';
+import { NewsRoutes } from './news/routes';
+import { TeamsRoutes } from './teams/routes';
+import { TournamentRoutes } from './tournaments/routes';
 
 export class AppRoutes {
 
@@ -16,7 +19,11 @@ export class AppRoutes {
     router.use('/api/auth', AuthRoutes.routes );
     router.use('/api/upload', FileUploadRoutes.routes );
     router.use('/api/images', ImageRoutes.routes );
+    router.use('/api/news', NewsRoutes.routes);
+    router.use('/api/teams', TeamsRoutes.routes);
+    router.use('/api/tournaments', TournamentRoutes.routes)
 
+    
     return router;
   }
 

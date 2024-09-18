@@ -15,7 +15,6 @@ CREATE TABLE users (
 );
 
 select * from users;
-SELECT id,password_hash from users where email = "dbances009@gmail.com";
 
 CREATE TABLE notices (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -31,3 +30,38 @@ CREATE TABLE notices (
 
 select * from notices;
 
+CREATE TABLE teams (
+    id INT AUTO_INCREMENT PRIMARY KEY,            
+    name VARCHAR(255) NOT NULL, 
+	acronym VARCHAR(10),							
+    logo_url VARCHAR(255),                        
+    owner_id INT NOT NULL,                       
+    coach_id int not null,
+    category ENUM('male', 'female', 'mixed') NOT NULL, 
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP, 
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, 
+    FOREIGN KEY (owner_id) REFERENCES users(id),
+    FOREIGN KEY (coach_id) REFERENCES users(id)
+);
+
+
+select * from teams;
+
+CREATE TABLE tournaments (
+    id INT AUTO_INCREMENT PRIMARY KEY,               -- ID único para cada torneo
+    name VARCHAR(255) NOT NULL,                      -- Nombre del torneo
+    owner_id INT NOT NULL,                           -- ID del usuario que organiza el torneo
+    type ENUM('elimination', 'league') NOT NULL, -- Tipo de torneo
+    start_date DATE NOT NULL,                        -- Fecha de inicio del torneo
+    end_date DATE,                                   -- Fecha de finalización del torneo (opcional)
+    location VARCHAR(255) NOT NULL,                  -- Ubicación del torneo
+    logo_url VARCHAR(255),                           -- URL del logo del torneo (opcional)
+    winner_id INT,                                   -- ID del equipo ganador (opcional)
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,   -- Fecha de creación
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- Fecha de actualización
+    FOREIGN KEY (owner_id) REFERENCES users(id),     -- Relación con la tabla de usuarios
+    FOREIGN KEY (winner_id) REFERENCES teams(id)     -- Relación con la tabla de equipos (opcional)
+);
+
+
+select * from tournaments;

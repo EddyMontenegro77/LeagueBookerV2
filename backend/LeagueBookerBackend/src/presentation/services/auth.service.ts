@@ -1,6 +1,5 @@
 
 
-import { isRedirect } from "node-fetch";
 import { JwtAdapter, bcryptAdapter, envs } from "../../config";
 import connection from "../../data/mysql/mysql-database-connection";
 
