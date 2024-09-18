@@ -1,0 +1,11 @@
+training/__pycache__
+utils/__pycache__
+trackers/__pycache__
+training/api_key.py
+training/football-players-detection-1/
+training/runs/detect/train22/weights/
+output_videos/
+input_videos/
+runs/detect/
+model/training/yolov8n.pt
+model/training/yolov8x.pt

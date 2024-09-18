@@ -1,0 +1,19 @@
+cls - class
+conf - confidence
+
+ROUTES FOR TRAINING IMGS:
+test: football-players-detection-1/test/images
+train: football-players-detection-1/train/images
+val: football-players-detection-1/valid/images
+
+
+bounding boxes
+x,y,w,h
+x1,y1,x2,y2 (x,y,x,y)
+
+
+1. Improve ball detecting
+2. People outside the lines of the field getting detected
+3. Diff between referies and players
+
+Tracking: assigning the same entity to a bounding box across multiple frames
