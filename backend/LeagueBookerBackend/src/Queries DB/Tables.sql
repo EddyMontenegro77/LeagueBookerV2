@@ -64,4 +64,6 @@ CREATE TABLE tournaments (
 );
 
 
+
+
 select * from tournaments;
