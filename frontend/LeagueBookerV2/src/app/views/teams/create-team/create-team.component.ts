@@ -2,6 +2,9 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TeamForm } from '../../../models/teams/team.model';
 import * as texts from '../../../constants/EN/createTeamEnTexts.json';
+import { AuthService } from '../../../services/auth.service';
+import { TeamService } from '../../../services/team.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-create-team',
@@ -11,19 +14,44 @@ import * as texts from '../../../constants/EN/createTeamEnTexts.json';
   styleUrl: './create-team.component.scss'
 })
 export class CreateTeamComponent {
+  constructor(private authService: AuthService,private teamService: TeamService,private router: Router){}
+
   texts = texts;
 
   teamName: string = ""
-  teamCoach: string = ""
+  teamAcronym : string =""
+  teamCoach: number = 0
   teamLogo: File | null = null;
   teamCategory: string = ""
   fileName = ''
+  teamOwner : number = 0
+  ngOnInit(){
+    // Get current user for setting tournamentOwner
+    const token = localStorage.getItem('token') || ''
+    
+    this.teamOwner = this.authService.decodeToken( token ).id
+    console.log(this.teamOwner)
+    
+  }
+
 
   createTeam() {
     // Make validations
-
-    const newTeam = new TeamForm(this.teamName,this.teamCoach, this.teamCategory,this.teamLogo);
+    const newTeam = new TeamForm(this.teamName,this.teamAcronym,this.teamCoach, this.teamCategory,this.teamLogo,this.teamOwner);
     console.log(newTeam);
+    this.teamService.createTeam(newTeam).subscribe({
+      next: response => {
+        if (response) {
+          //console.log('Created', response.status);
+          alert(response.status)
+          this.router.navigate(['/teams']);
+        }
+      },
+      error: (error) => {
+        console.error(error.error);
+      }
+    })
+
   }
 
   onFileSelected(event: Event) {

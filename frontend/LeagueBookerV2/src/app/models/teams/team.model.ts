@@ -1,15 +1,18 @@
 export class TeamForm {
   name: string;
-  coach : string;
+  acronym : string;
+  coachId : number;
   category: string;
-  logo ?: File;
-
-  constructor(name:string, coach:string, category:string, logo: File | null)
+  ownerId : number
+  file ?: File;
+  constructor(name:string,acronym : string, coach:number, category:string, logo: File | null,teamOwner:number)
   {
     this.name = name;
-    this.coach = coach;
+    this.coachId = coach;
     this.category = category;
-    this.logo = logo ?? undefined
+    this.file = logo ?? undefined
+    this.ownerId = teamOwner
+    this.acronym = acronym
   }
 
 

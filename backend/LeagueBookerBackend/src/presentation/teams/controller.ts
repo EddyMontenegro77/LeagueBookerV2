@@ -24,6 +24,7 @@ export class TeamsController{
     }
     
     createTeam = (req: Request, res:Response) =>{
+        //console.log(req.body)
         const [error,teamDTO] = TeamDTO.create(req.body)
         
         if(error) return res.status(400).json({error})

@@ -50,7 +50,7 @@ export class TeamsService{
 
     public async createTeam(teamDto: TeamDTO){
         const { name, acronym, ownerId, coachId, category, logoUrl } = teamDto;
-     
+        //console.log(teamDto)
 
         const verifyCoach = 'SELECT id from users where id = ?' //TODO: Cambiar a la tabla de coach?
         const verifiedValueCoach = [coachId]

@@ -2,6 +2,8 @@
   "title": "Create Team",
   "teamName": "Team Name",
   "teamNamePH": "Enter the name of the team",
+  "acronym": "Acronym",
+  "acronymPH": "Enter the acronym of the team",
   "teamCoach": "Team Coach",
   "teamCoachPH": "Enter the name of the coach",
   "teamLogo": "Team Logo",
@@ -10,5 +12,8 @@
   "categoryMale": "Male",
   "categoryFemale": "Female",
   "categoryMixed": "Mixed",
+  "categoryMaleReq": "male",
+  "categoryFemaleReq": "female",
+  "categoryMixedReq": "mixed",
   "btnTitle": "Create Team"
 }

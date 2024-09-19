@@ -10,8 +10,13 @@
         </div>
 
         <div class="m-2">
+          <label for="acronym" class="form-label">{{texts.acronym}}</label>
+          <input type="text" class="form-control" id="acronym" [(ngModel)]="teamAcronym" [placeholder]="texts.acronymPH">
+        </div>
+        <!-- Cambiarlo que sea un select o algo asi con los coaches registrados de momento le cambie para que solo de un numero para adelantar -->
+        <div class="m-2">
           <label for="teamCoach" class="form-label">{{texts.teamCoach}}</label>
-          <input type="text" class="form-control" id="teamCoach" [(ngModel)]="teamCoach" [placeholder]="texts.teamCoachPH">
+          <input type="number" class="form-control" id="teamCoach" [(ngModel)]="teamCoach" [placeholder]="texts.teamCoachPH">
         </div>
 
         <div class="m-2">
@@ -22,11 +27,11 @@
         <div class="m-2">
           <label>{{texts.category}}</label>
           <div>
-            <input class="form-check-input m-2" id="category-male" type="radio" [value]="texts.categoryMale" name="teamCategory" [(ngModel)]="teamCategory">
+            <input class="form-check-input m-2" id="category-male" type="radio" [value]="texts.categoryMaleReq" name="teamCategory" [(ngModel)]="teamCategory">
             <label class="form-label m-1" for="category-male">{{texts.categoryMale}}</label>
-            <input class="form-check-input m-2" id="category-female" type="radio" [value]="texts.categoryFemale" name="teamCategory" [(ngModel)]="teamCategory">
+            <input class="form-check-input m-2" id="category-female" type="radio" [value]="texts.categoryFemaleReq" name="teamCategory" [(ngModel)]="teamCategory">
             <label class="form-label m-1" for="category-female">{{texts.categoryFemale}}</label>
-            <input class="form-check-input m-2" id="category-mixed" type="radio" [value]="texts.categoryMixed" name="teamCategory" [(ngModel)]="teamCategory">
+            <input class="form-check-input m-2" id="category-mixed" type="radio" [value]="texts.categoryMixedReq" name="teamCategory" [(ngModel)]="teamCategory">
             <label class="form-label m-1" for="category-midex">{{texts.categoryMixed}}</label>
           </div>
         </div>

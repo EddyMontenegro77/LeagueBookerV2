@@ -17,7 +17,7 @@ export class FileUploadRoutes {
 
 
     router.use( FileUploadMiddleware.containFiles );
-    router.use( TypeMiddleware.validTypes(['perfil','tournament','team','news']) );
+    router.use( TypeMiddleware.validTypes(['perfil','tournament','team','new']) );
 
     
     // Definir las rutas

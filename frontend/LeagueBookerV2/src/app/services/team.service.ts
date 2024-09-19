@@ -1,0 +1,56 @@
+import { Injectable } from '@angular/core';
+import { apiEnvironment } from '../environments/apiEnvironment';
+import { HttpClient } from '@angular/common/http';
+import { TeamForm } from '../models/teams/team.model';
+import { UploadResponse } from '../models/uploads/uploads-response.model';
+import { map, switchMap } from 'rxjs';
+import { TeamResponseForm } from '../models/teams/team-response.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class TeamService {
+  private apiUrl = apiEnvironment.apiUrl
+
+
+  constructor(private http:HttpClient) { }
+
+  createTeam(teamData: TeamForm){
+    const formData = new FormData();
+
+
+    Object.keys(teamData).forEach(key => {
+      const value = (teamData as any)[key];
+    
+      if (value instanceof File) {
+        formData.append(key, value, value.name);
+      } else {
+        formData.append(key, value);
+      }
+    });
+
+
+    return this.http.post<UploadResponse>(`${this.apiUrl}/upload/single/team`, formData).pipe(
+      switchMap((uploadResponse : UploadResponse) => {
+        const fileName = uploadResponse.fileName; 
+
+        formData.append('logoUrl', fileName);
+
+        return this.http.post<TeamResponseForm>(`${this.apiUrl}/teams/create`, formData).pipe(
+          map(( tournamentResponse : TeamResponseForm  )=> {
+            return tournamentResponse
+          })
+        );
+      })
+    );
+
+
+
+  }
+
+
+  getAllTeams(){
+
+    return this.http.get(`${this.apiUrl}/teams/`)
+  }
+}
