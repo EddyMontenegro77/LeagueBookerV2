@@ -21,6 +21,8 @@ export class NewsRoutes {
     // Definir las rutas
     router.get('/prueba', controller.prueba );
     router.get('/', controller.getAllNews ); // Damos todas las noticias?
+    router.get('/featured', controller.getFeaturedNews ); 
+    router.get('/normal', controller.getNormalNews ); 
     router.get('/:id', controller.getNew ); //Da una noticia especifica
     router.post('/create', controller.createNew); // Crea una noticia
     router.put('/edit/:id', controller.editNew); // Edita la noticia

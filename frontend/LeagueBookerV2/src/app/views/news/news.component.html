@@ -9,14 +9,14 @@
 
     <div class="carousel-inner">
       <div class="carousel-item active" *ngIf="featuredNews.length > 0">
-        <img [src]="featuredNews[0].imageUrl" class="d-block w-100" alt="...">
+        <img [src]="featuredNews[0].image_url" class="d-block w-100" alt="...">
         <div class="carousel-caption d-none d-md-block">
           <h5>{{ featuredNews[0].title }}</h5>
           <p>{{ featuredNews[0].description }}</p>
         </div>
       </div>
       <div class="carousel-item" *ngFor="let news of featuredNews.slice(1)">
-        <img [src]="news.imageUrl" class="d-block w-100" alt="...">
+        <img [src]="news.image_url" class="d-block w-100" alt="...">
         <div class="carousel-caption d-none d-md-block">
           <h5>{{ news.title }}</h5>
           <p>{{ news.description }}</p>
@@ -39,7 +39,7 @@
       <div class="card mb-3 shadow-sm">
         <div class="row g-0">
           <div class="col-md-4">
-            <img [src]="news.imageUrl" class="img-fluid rounded-start" alt="...">
+            <img [src]="news.image_url" class="img-fluid rounded-start" alt="...">
           </div>
           <div class="col-md-8">
             <div class="card-body">

@@ -76,6 +76,24 @@ export class NewsController{
 
     }
 
+    getFeaturedNews = (req: Request, res:Response) =>{
+        this.newsService.getFeaturedNews().then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+        
+    }
+    
+    getNormalNews = (req: Request, res:Response) =>{
+        this.newsService.getNormalNews().then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+        
+    }
+
     getNew = (req: Request, res:Response) =>{
         const id = req.params.id 
         if(isNaN(Number(id))) return res.status(400).json({"error": "ID invalid"})

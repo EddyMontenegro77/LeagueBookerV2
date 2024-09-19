@@ -2,6 +2,8 @@ import { NgFor, NgIf } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import * as texts from '../../constants/EN/newsEnTexts.json'
+import { NewService } from '../../services/new.service';
+import { apiEnvironment } from '../../environments/apiEnvironment';
 
 @Component({
   selector: 'app-news',
@@ -11,12 +13,14 @@ import * as texts from '../../constants/EN/newsEnTexts.json'
   styleUrl: './news.component.scss'
 })
 export class NewsComponent {
+
+
   texts = texts;
 
   currentPage = 1;
   itemsPerPage = 3;
 
-  featuredNews = [
+ /* featuredNews = [
     { title: 'Team A Wins the Championship', description: 'Exciting final match...', imageUrl: 'assets/news1.jpg', id: 1 },
     { title: 'Player X Transfers to Team B', description: 'Big news in football...', imageUrl: 'assets/news2.jpg', id: 2 },
     { title: 'Upcoming Tournament Schedule', description: 'Prepare for the season...', imageUrl: 'assets/news3.jpg', id: 3 }
@@ -29,14 +33,49 @@ export class NewsComponent {
     { title: 'Football Tactics Explained', description: 'An overview of strategies...', imageUrl: 'assets/news7.jpg', id: 7 },
     { title: 'Historic Matches Revisited', description: 'Remember the classics...', imageUrl: 'assets/news8.jpg', id: 8 }
   ];
+*/
+featuredNews: any[] = [];
+regularNews: any[] = [];
+  constructor(private newService: NewService) {}
 
-  constructor() {}
+  ngOnInit(): void {
+    this.newService.getFeaturedNews().subscribe(
+      (response: any) => {
+        console.log(response)
+        // Asigna los datos a la variable 'tournaments'
+        this.featuredNews = response.news;
+        this.featuredNews.forEach(featuredNew => {
+          featuredNew.image_url = `${apiEnvironment.apiUrl}/images/new/${featuredNew.image_url}`
+        });
+       
+        },(error) => {
+        console.error('Error fetching tournaments', error);
+      }
+      
+    )
 
-  ngOnInit(): void {}
+    this.newService.getNormalNews().subscribe(
+      (response: any) => {
+        console.log(response)
+        // Asigna los datos a la variable 'tournaments'
+        this.regularNews = response.news;
+        this.regularNews.forEach(regularNew => {
+          regularNew.image_url = `${apiEnvironment.apiUrl}/images/new/${regularNew.image_url}`
+        });
+       
+        },(error) => {
+        console.error('Error fetching tournaments', error);
+      }
+      
+    )
+
+  }
 
   paginatedNews() {
     const start = (this.currentPage - 1) * this.itemsPerPage;
     return this.regularNews.slice(start, start + this.itemsPerPage);
+
+
   }
 
   totalPages() {

@@ -47,6 +47,41 @@ export class NewsService{
         }
 
     }
+    public async getFeaturedNews(){
+        try { 
+            const verifiedQuery = 'SELECT * from notices where is_featured = 1' //TODO falta definir que se necesita en el front
+
+                       
+            const result = await connection.promise().query(verifiedQuery);
+            const myNews = result[0]
+
+            return {
+                news: myNews
+            }
+       
+        } catch (error) {
+            throw CustomError.internalServer(`${ error }`);
+        }
+
+    }
+    public async getNormalNews(){
+        try { 
+            const verifiedQuery = 'SELECT * from notices where is_featured = 0' //TODO falta definir que se necesita en el front
+
+                       
+            const result = await connection.promise().query(verifiedQuery);
+            const myNews = result[0]
+
+            return {
+                news: myNews
+            }
+       
+        } catch (error) {
+            throw CustomError.internalServer(`${ error }`);
+        }
+
+    }
+
 
     public async createNew(newDto: NewDTO){
         const { title,description,creator,imageUrl,isFeatured} = newDto;
