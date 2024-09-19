@@ -1,5 +1,6 @@
 {
   "title": "Create Team",
+  "editTitle": "Edit Team",
   "teamName": "Team Name",
   "teamNamePH": "Enter the name of the team",
   "acronym": "Acronym",
@@ -15,5 +16,6 @@
   "categoryMaleReq": "male",
   "categoryFemaleReq": "female",
   "categoryMixedReq": "mixed",
-  "btnTitle": "Create Team"
+  "btnTitle": "Create Team",
+  "btnEdit": "Edit Team"
 }

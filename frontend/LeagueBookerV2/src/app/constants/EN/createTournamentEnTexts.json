@@ -1,5 +1,6 @@
 {
   "title": "Create Tournament",
+  "editTitle": "Edit Tournament",
   "tournamentName": "Tournament Name",
   "tournamentNamePH": "Enter the name of the tournament",
   "tournamentType": "Select tournament type",
@@ -16,6 +17,7 @@
   "categoryFemaleReq": "female",
   "categoryMixedReq": "mixed",
   "btnTitle": "Create Tournament",
+  "btnEdit": "Edit Tournament",
   "optionElimination": "Elimination Tournament",
   "optionLeague": "League"
 }

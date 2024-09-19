@@ -20,15 +20,17 @@ export class CreateMatchComponent {
   teamTwo: string = "";
   matchLocation: string = "";
   selectedTournament: string = ""; // No tournament = single friendly match OR add friendly category
+  stageId:string = ""
 
   tournaments = ['Tournament A']
   teams = ['Team A']
+  stages = [{id:-1,name:"stage-1"}]
 
 
   createMatch() {
     // Validations
 
-    const newMatch = new MatchForm(this.selectedTournament, this.teamOne, this.teamTwo, this.matchDate, this.matchTime, this.matchLocation);
+    const newMatch = new MatchForm(this.selectedTournament, parseInt(this.stageId), this.teamOne, this.teamTwo, this.matchDate, this.matchTime, this.matchLocation);
     console.log(newMatch);
 
   }

@@ -21,7 +21,7 @@ export class TeamService {
 
     Object.keys(teamData).forEach(key => {
       const value = (teamData as any)[key];
-    
+
       if (value instanceof File) {
         formData.append(key, value, value.name);
       } else {
@@ -32,7 +32,7 @@ export class TeamService {
 
     return this.http.post<UploadResponse>(`${this.apiUrl}/upload/single/team`, formData).pipe(
       switchMap((uploadResponse : UploadResponse) => {
-        const fileName = uploadResponse.fileName; 
+        const fileName = uploadResponse.fileName;
 
         formData.append('logoUrl', fileName);
 
@@ -45,6 +45,14 @@ export class TeamService {
     );
 
 
+
+  }
+
+  editTeam(teamData: TeamForm){
+
+  }
+
+  deleteTeam(id:number){
 
   }
 

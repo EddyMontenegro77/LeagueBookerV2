@@ -1,0 +1,23 @@
+<div class="container d-flex vh-100">
+  <div class="row justify-content-center align-self-center w-100">
+    <div id="main-card" style="max-width: 500px;">
+      <div class="card-body">
+        <h3 class="card-title text-center">{{ texts.editTitle }}</h3>
+
+        <div class="m-2">
+          <label for="stageName" class="form-label">{{ texts.stageName }}</label>
+          <input type="text" class="form-control" id="stageName" [(ngModel)]="stageName" [placeholder]="texts.stageNamePH">
+        </div>
+
+        <div class="m-4">
+          <div class="d-grid gap-2 col-6 mx-auto m-2">
+            <button class="btn my-btn" type="button" (click)="editStage()">{{ texts.btnEdit }}</button>
+          </div>
+          <div class="d-grid gap-2 col-6 mx-auto m-4">
+            <button class="btn btn-danger" type="button" (click)="deleteStage()">{{ texts.btnDelete }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

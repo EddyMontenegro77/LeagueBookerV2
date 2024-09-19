@@ -14,6 +14,13 @@ import { MatchComponent } from './views/match/match.component';
 import { DetailsComponent } from './views/news/details/details.component';
 import { TournamentComponent } from './views/tournaments/tournament/tournament.component';
 import { TeamComponent } from './views/teams/team/team.component';
+import { EditMatchComponent } from './views/match/edit-match/edit-match.component';
+import { EditTournamentComponent } from './views/tournaments/edit-tournament/edit-tournament.component';
+import { EditTeamComponent } from './views/teams/edit-team/edit-team.component';
+import { CreateNewsComponent } from './views/news/create-news/create-news.component';
+import { EditNewsComponent } from './views/news/edit-news/edit-news.component';
+import { CreateStageComponent } from './views/tournaments/stage/create-stage/create-stage.component';
+import { EditStageComponent } from './views/tournaments/stage/edit-stage/edit-stage.component';
 
 export const routes: Routes = [
   {path:'', redirectTo:'home',pathMatch:'full'},
@@ -23,13 +30,20 @@ export const routes: Routes = [
   {path:'tournaments', component:TournamentsComponent},
   {path:'teams', component:TeamsComponent},
   {path:'create/team', component:CreateTeamComponent},
+  {path:'edit/team/:id', component:EditTeamComponent},
   {path:'create/tournament', component:CreateTournamentComponent},
+  {path:'edit/tournament/:id', component:EditTournamentComponent},
   {path:'create/match', component:CreateMatchComponent},
+  {path:'edit/match/:id', component:EditMatchComponent},
   {path:'calendar', component:CalendarComponent},
   {path:'profile', component:ProfileComponent},
   {path: 'match/:id', component: MatchComponent},
   {path: 'news/details/:id', component:DetailsComponent},
+  {path: 'create/news/', component:CreateNewsComponent},
+  {path: 'edit/news/:id', component:EditNewsComponent},
   {path: 'tournament/:id', component:TournamentComponent},
   {path: 'team/:id', component:TeamComponent},
+  {path: 'create/stage/:id', component:CreateStageComponent},
+  {path: 'edit/stage/:id', component:EditStageComponent},
   {path:'news', component:NewsComponent}
 ];

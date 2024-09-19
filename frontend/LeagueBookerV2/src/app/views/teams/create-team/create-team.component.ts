@@ -28,10 +28,10 @@ export class CreateTeamComponent {
   ngOnInit(){
     // Get current user for setting tournamentOwner
     const token = localStorage.getItem('token') || ''
-    
+
     this.teamOwner = this.authService.decodeToken( token ).id
     console.log(this.teamOwner)
-    
+
   }
 
 

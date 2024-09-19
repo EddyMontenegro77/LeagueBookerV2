@@ -1,5 +1,7 @@
 {
   "title": "Create Match",
+  "stage": "Select stage",
+  "editTitle": "Edit Match",
   "matchDate": "Match Date",
   "matchDatePH": "Enter the match date",
   "matchTime": "Match Time",
@@ -11,6 +13,7 @@
   "matchLocation": "Match Location",
   "matchLocationPH": "Enter the location of the match",
   "btnTitle": "Create Match",
+  "btnEdit": "Edit Match",
   "tournament": "Tournament",
   "tournamentPH": "Select a tournament"
 }

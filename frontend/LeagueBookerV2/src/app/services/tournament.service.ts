@@ -5,6 +5,9 @@ import { HttpClient } from '@angular/common/http';
 import { apiEnvironment } from '../environments/apiEnvironment';
 import { map, Observable, switchMap } from 'rxjs';
 import { UploadResponse } from '../models/uploads/uploads-response.model';
+import { stageForm } from '../models/tournaments/stages/stage.model';
+import { StageResponseForm } from '../models/tournaments/stages/stage-response.model';
+import { stageEditForm } from '../models/tournaments/stages/stage-edit.model';
 
 @Injectable({
   providedIn: 'root'
@@ -20,7 +23,7 @@ export class TournamentService {
 
     Object.keys(tournamentData).forEach(key => {
       const value = (tournamentData as any)[key];
-    
+
       if (value instanceof File) {
         formData.append(key, value, value.name);
       } else {
@@ -31,7 +34,7 @@ export class TournamentService {
 
     return this.http.post<UploadResponse>(`${this.apiUrl}/upload/single/tournament`, formData).pipe(
       switchMap((uploadResponse : UploadResponse) => {
-        const fileName = uploadResponse.fileName; 
+        const fileName = uploadResponse.fileName;
 
         formData.append('logoUrl', fileName);
 
@@ -47,6 +50,25 @@ export class TournamentService {
 
   }
 
+  editTournament(tournamentData: TournamentForm){
+
+  }
+
+  deleteTournament(id:number){
+
+  }
+
+  createStage(stageForm: stageForm){
+
+  }
+
+  editStage(stageForm: stageEditForm){
+
+  }
+
+  deleteStage(id:number){
+
+  }
 
   getAllTournament(){
     return this.http.get(`${this.apiUrl}/tournaments/`)
