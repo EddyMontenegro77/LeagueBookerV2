@@ -13,7 +13,7 @@
   <div class="row">
     <div class="col-md-4 mb-3" *ngFor="let tournament of filteredTournaments">
       <div class="card mb-3 shadow-sm">
-        <img [src]="tournament.logo" class="card-img-top" alt="{{tournament.name}}">
+        <img [src]="tournament.logo_url" class="card-img-top" alt="{{tournament.name}}">
         <div class="card-body">
           <h5 class="card-title">{{tournament.name}}</h5>
           <button class="btn my-btn" (click)="goToTournament(tournament.id)">View Details</button>

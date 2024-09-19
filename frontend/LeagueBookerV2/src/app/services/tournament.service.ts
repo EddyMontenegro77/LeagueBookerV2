@@ -1,0 +1,55 @@
+import { Injectable } from '@angular/core';
+import { TournamentForm } from '../models/tournaments/tournament.model';
+import { TournamentResponseForm } from '../models/tournaments/tournament-response.model';
+import { HttpClient } from '@angular/common/http';
+import { apiEnvironment } from '../environments/apiEnvironment';
+import { map, Observable, switchMap } from 'rxjs';
+import { UploadResponse } from '../models/uploads/uploads-response.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class TournamentService {
+  private apiUrl = apiEnvironment.apiUrl
+
+  constructor(private http:HttpClient) { }
+
+  createTournament(tournamentData: TournamentForm): Observable<TournamentResponseForm> {
+    const formData = new FormData();
+
+
+    Object.keys(tournamentData).forEach(key => {
+      const value = (tournamentData as any)[key];
+    
+      if (value instanceof File) {
+        formData.append(key, value, value.name);
+      } else {
+        formData.append(key, value);
+      }
+    });
+
+
+    return this.http.post<UploadResponse>(`${this.apiUrl}/upload/single/tournament`, formData).pipe(
+      switchMap((uploadResponse : UploadResponse) => {
+        const fileName = uploadResponse.fileName; 
+
+        formData.append('logoUrl', fileName);
+
+        return this.http.post<TournamentResponseForm>(`${this.apiUrl}/tournaments/create`, formData).pipe(
+          map(( tournamentResponse : TournamentResponseForm  )=> {
+            return tournamentResponse
+          })
+        );
+      })
+    );
+
+
+
+  }
+
+
+  getAllTournament(){
+    return this.http.get(`${this.apiUrl}/tournaments/`)
+  }
+
+}

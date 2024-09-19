@@ -1,21 +1,21 @@
 export class TournamentForm {
   name: string;
   // Cambiar según que se vaya a enviar
-  owner : string;
+  ownerId : number;
   type: string;
   category: string;
   startDate: string;
   location: string;
-  logo ?: File;
+  file ?: File;
 
-  constructor(name:string, owner:string, type:string, category:string, startDate:string, location:string, logo: File | null)
+  constructor(name:string, owner:number, type:string, category:string, startDate:string, location:string, logo: File | null)
   {
     this.name = name;
-    this.owner = owner;
+    this.ownerId = owner;
     this.type = type;
     this.category = category;
     this.startDate = startDate
     this.location = location;
-    this.logo = logo ?? undefined
+    this.file = logo ?? undefined
   }
 }

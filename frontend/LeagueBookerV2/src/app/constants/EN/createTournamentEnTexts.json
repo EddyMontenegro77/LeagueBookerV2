@@ -12,6 +12,9 @@
   "categoryMale": "Male",
   "categoryFemale": "Female",
   "categoryMixed": "Mixed",
+  "categoryMaleReq": "male",
+  "categoryFemaleReq": "female",
+  "categoryMixedReq": "mixed",
   "btnTitle": "Create Tournament",
   "optionElimination": "Elimination Tournament",
   "optionLeague": "League"

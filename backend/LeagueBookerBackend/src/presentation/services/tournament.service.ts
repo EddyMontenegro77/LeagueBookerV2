@@ -49,9 +49,10 @@ export class TournamentService{
     }
 
     public async createTournament(tournamentDTO: TournamentDTO){
-        const {name,ownerId,type,startDate,endDate,location,logoUrl,winnerId} = tournamentDTO;
+        const {name,ownerId,type,category,startDate,endDate,location,logoUrl,winnerId} = tournamentDTO;
      
-
+        console.log(tournamentDTO)
+        
         const verifiedQuery = 'SELECT id from users where id = ?'
         const verifiedValues = [ownerId]
         
@@ -62,19 +63,10 @@ export class TournamentService{
             throw CustomError.badRequest("Creator Invalid")
         }
 
-        const verifyWinner = 'SELECT id from teams where id = ?'
-        const verifyWinnerValues = [winnerId]
-
-        const verifyWinnerExist = await connection.promise().query(verifyWinner,verifyWinnerValues);
-
-        if(!verifyWinnerExist[0][0]){
-            throw CustomError.badRequest("Winner Invalid")
-        }
-
         try {
 
-            const query = 'INSERT INTO tournaments (name, owner_id, type, start_date, end_date, location, logo_url, winner_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)';
-            const values = [name, ownerId, type, startDate, endDate,location,logoUrl,winnerId];
+            const query = 'INSERT INTO tournaments (name, owner_id, type,category, start_date, end_date, location, logo_url, winner_id) VALUES (?,?, ?, ?, ?, ?, ?, ?, ?)';
+            const values = [name, ownerId, type, category,startDate, endDate,location,logoUrl,winnerId];
             const [result] = await connection.promise().query<ResultSetHeader>(query,values);
        
             const insertedID = result.insertId;
@@ -101,9 +93,9 @@ export class TournamentService{
             throw CustomError.badRequest("Invalid ID")
         }
         try {
-            const {name,ownerId,type,startDate,endDate,location,logoUrl,winnerId} = tournamentDTO;
-            const query = 'UPDATE tournaments SET name = ?, owner_id = ?, type = ?, start_date = ?, end_date = ?, location = ?, logo_url = ?, winner_id = ? WHERE id = ?;';
-            const values = [name, ownerId, type, startDate, endDate,location,logoUrl,winnerId,id];
+            const {name,ownerId,type,category,startDate,endDate,location,logoUrl,winnerId} = tournamentDTO;
+            const query = 'UPDATE tournaments SET name = ?, owner_id = ?, type = ?, start_date = ?, end_date = ?, location = ?, logo_url = ?, winner_id = ?, category = ? WHERE id = ?;';
+            const values = [name, ownerId, type, startDate, endDate,location,logoUrl,winnerId,category,id];
             await connection.promise().query<ResultSetHeader>(query,values);
             
             return {

@@ -32,8 +32,9 @@ export class AuthService {
 
   decodeToken(token: string): User {
     const decodedToken: any = jwtDecode(token);
+
     return {
-      id: decodedToken.id,
+      id: decodedToken.userId,
       email: decodedToken.email,
       name: decodedToken.name,
       sex: decodedToken.sex,

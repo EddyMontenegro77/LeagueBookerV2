@@ -3,6 +3,9 @@ import { Router, RouterModule } from '@angular/router';
 import * as texts from '../../constants/EN/tournamentsEnTexts.json'
 import { FormsModule } from '@angular/forms';
 import { NgFor } from '@angular/common';
+import { TournamentService } from '../../services/tournament.service';
+import { apiEnvironment } from '../../environments/apiEnvironment';
+
 
 @Component({
   selector: 'app-tournaments',
@@ -16,22 +19,37 @@ export class TournamentsComponent {
 
   searchValue = "";
 
-  tournaments = [
+  /*tournaments = [
     { id: 1, name: 'Champions League', logo: 'https://via.placeholder.com/150' },
     { id: 2, name: 'World Cup', logo: 'https://via.placeholder.com/150' },
     { id: 3, name: 'Europa League', logo: 'https://via.placeholder.com/150' },
     { id: 4, name: 'FA Cup', logo: 'https://via.placeholder.com/150' },
     { id: 5, name: 'La Liga', logo: 'https://via.placeholder.com/150' },
-    { id: 6, name: 'Serie A', logo: 'https://via.placeholder.com/150' },
-  ];
+    { id: 6, name: 'Serie A', logo: 'https://via.placeholder.com/150' },  ];*/
+    tournaments: any[] = [];
+
   filteredTournaments = this.tournaments;
   currentPage = 1;
   itemsPerPage = 5;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router , private tournamentService: TournamentService) {}
 
   ngOnInit() {
-    this.updatePagination();
+   // this.updatePagination();
+    this.tournamentService.getAllTournament().subscribe(
+      (response: any) => {
+        // Asigna los datos a la variable 'tournaments'
+        this.tournaments = response.tournaments;
+        this.tournaments.forEach(tournament => {
+          tournament.logo_url = `${apiEnvironment.apiUrl}/images/tournament/${tournament.logo_url}`
+        });
+        console.log(this.tournaments); // Para verificar que estás recibiendo los datos
+        this.filteredTournaments = this.tournaments
+        },(error) => {
+        console.error('Error fetching tournaments', error);
+      }
+      
+    )
   }
 
   updatePagination() {

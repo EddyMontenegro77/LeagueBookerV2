@@ -63,7 +63,32 @@ CREATE TABLE tournaments (
     FOREIGN KEY (winner_id) REFERENCES teams(id)     -- Relación con la tabla de equipos (opcional)
 );
 
-
+ALTER TABLE tournaments
+ADD COLUMN category ENUM('male', 'female', 'mixed') AFTER type;
 
 
 select * from tournaments;
+
+
+CREATE TABLE matches (
+    id INT AUTO_INCREMENT PRIMARY KEY,         -- ID único para cada partido
+    home_team_id INT NOT NULL,                 -- ID del equipo local
+    away_team_id INT NOT NULL,                 -- ID del equipo visitante
+    tournament_id INT NULL,                    -- ID del torneo al que pertenece el partido (puede ser NULL si no está en torneo)
+    start_time DATETIME NOT NULL,              -- Fecha y hora de inicio del partido
+    location VARCHAR(255) NOT NULL,            -- Ubicación del partido
+    score_home_team INT DEFAULT 0,             -- Puntuación del equipo local
+    score_away_team INT DEFAULT 0,             -- Puntuación del equipo visitante
+    status ENUM('scheduled', 'ongoing', 'completed', 'canceled') DEFAULT 'scheduled', -- Estado del partido
+    duration INT DEFAULT 90,                   -- Duración del partido en minutos
+    goals_home_team INT DEFAULT 0,             -- Goles del equipo local
+    goals_away_team INT DEFAULT 0,             -- Goles del equipo visitante
+    winner_id INT,                             -- ID del equipo ganador (puede ser NULL si hay empate)
+    is_friendly BOOLEAN DEFAULT FALSE,         -- Indica si el partido es amistoso (TRUE) o oficial (FALSE)
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP, -- Fecha de creación del registro
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- Fecha de actualización del registro
+    FOREIGN KEY (home_team_id) REFERENCES teams(id),  -- Relación con el equipo local
+    FOREIGN KEY (away_team_id) REFERENCES teams(id),  -- Relación con el equipo visitante
+    FOREIGN KEY (tournament_id) REFERENCES tournaments(id) ON DELETE SET NULL, -- Relación con el torneo (NULL si no hay)
+    FOREIGN KEY (winner_id) REFERENCES teams(id)  -- Relación con el equipo ganador
+);
