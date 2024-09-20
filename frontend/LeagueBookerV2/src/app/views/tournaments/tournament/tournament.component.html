@@ -1,1 +1,28 @@
-<p>tournament works!</p>
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <form (submit)="searchTeam()">
+        <h3 class="text-center">{{texts.searchTitle}}</h3>
+        <div class="mb-3">
+          <label for="teamName" class="form-label">{{texts.teamSearchLabel}}</label>
+          <input type="text" id="teamName" class="form-control" [(ngModel)]="teamName" name="teamName" [placeholder]="texts.teamSearchPlaceholder">
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn my-btn">{{texts.searchButton}}</button>
+        </div>
+      </form>
+
+      <div *ngIf="searchResults.length > 0" class="mt-4">
+        <h5>{{texts.resultsTitle}}</h5>
+        <p *ngIf="notFound">{{texts.notFound}}</p>
+        <ul class="list-group" *ngIf="!notFound">
+          <li *ngFor="let result of searchResults" class="list-group-item d-flex justify-content-between align-items-center">
+            {{ result.name }}
+            <button class="btn my-btn btn-sm" (click)="addTeam(result.id)">{{texts.addButton}}</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

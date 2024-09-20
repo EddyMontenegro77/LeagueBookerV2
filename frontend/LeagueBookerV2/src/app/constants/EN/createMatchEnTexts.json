@@ -1,5 +1,6 @@
 {
   "title": "Create Match",
+  "titleFriendly": "Create Friendly Match",
   "stage": "Select stage",
   "editTitle": "Edit Match",
   "matchDate": "Match Date",

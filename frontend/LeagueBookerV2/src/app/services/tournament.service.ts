@@ -50,6 +50,14 @@ export class TournamentService {
 
   }
 
+  searchTeam(teamName:string){
+
+  }
+
+  addTeam(id:number){
+
+  }
+
   editTournament(tournamentData: TournamentForm){
 
   }

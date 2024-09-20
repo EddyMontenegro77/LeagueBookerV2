@@ -5,14 +5,6 @@
         <h3 class="card-title text-center">{{texts.editTitle}}</h3>
 
         <div class="m-2">
-          <label for="tournament" class="form-label">{{texts.tournament}}</label>
-          <input class="form-control" list="datalistTournaments" id="tournaments" [(ngModel)]="selectedTournament" [placeholder]="texts.tournamentPH">
-          <datalist id="datalistTournaments">
-            <option *ngFor="let tournament of tournaments" [value]="tournament">{{tournament}}</option>
-          </datalist>
-        </div>
-
-        <div class="m-2">
           <label for="stage" class="form-label">{{texts.stage}}</label>
           <select class="form-control" id="stage" [(ngModel)]="stageId">
             <option *ngFor="let stage of stages" [value]="stage.id">{{stage.name}}</option>

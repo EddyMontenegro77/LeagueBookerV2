@@ -1,0 +1,9 @@
+{
+  "teamSearchLabel": "Team Name",
+  "searchTitle": "Invite Teams",
+  "teamSearchPlaceholder": "Enter team name",
+  "searchButton": "Search",
+  "resultsTitle": "Search Results",
+  "addButton": "Invite",
+  "notFound": "No results found"
+}

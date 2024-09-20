@@ -21,6 +21,7 @@ import { CreateNewsComponent } from './views/news/create-news/create-news.compon
 import { EditNewsComponent } from './views/news/edit-news/edit-news.component';
 import { CreateStageComponent } from './views/tournaments/stage/create-stage/create-stage.component';
 import { EditStageComponent } from './views/tournaments/stage/edit-stage/edit-stage.component';
+import { CreateFriendlyComponent } from './views/match/create-friendly/create-friendly.component';
 
 export const routes: Routes = [
   {path:'', redirectTo:'home',pathMatch:'full'},
@@ -33,11 +34,12 @@ export const routes: Routes = [
   {path:'edit/team/:id', component:EditTeamComponent},
   {path:'create/tournament', component:CreateTournamentComponent},
   {path:'edit/tournament/:id', component:EditTournamentComponent},
-  {path:'create/match', component:CreateMatchComponent},
+  {path:'create/match/:id', component:CreateMatchComponent},
   {path:'edit/match/:id', component:EditMatchComponent},
   {path:'calendar', component:CalendarComponent},
   {path:'profile', component:ProfileComponent},
   {path: 'match/:id', component: MatchComponent},
+  {path: 'create/friendly', component: CreateFriendlyComponent},
   {path: 'news/details/:id', component:DetailsComponent},
   {path: 'create/news/', component:CreateNewsComponent},
   {path: 'edit/news/:id', component:EditNewsComponent},

@@ -19,10 +19,14 @@ export class EditMatchComponent {
 
   ngOnInit(){
     this.route.paramMap.subscribe(params => {
-      const id = params.get('id');
+      const id = params.get('id'); // ID match
       console.log(id);
 
     });
+
+    // Bring info of match from id
+
+    // Bring stages for select
   }
 
   texts = texts

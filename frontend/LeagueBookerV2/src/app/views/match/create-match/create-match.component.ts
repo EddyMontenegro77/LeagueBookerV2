@@ -4,6 +4,7 @@ import texts from '../../../constants/EN/createMatchEnTexts.json';
 import { MatchForm } from '../../../models/matchs/match.model';
 import { NgFor } from '@angular/common';
 import { TeamService } from '../../../services/team.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-create-match',
@@ -14,7 +15,7 @@ import { TeamService } from '../../../services/team.service';
 })
 export class CreateMatchComponent {
 
-  constructor(private teamService: TeamService){}
+  constructor(private teamService: TeamService, private route:ActivatedRoute) { }
 
   texts = texts
 
@@ -32,6 +33,14 @@ export class CreateMatchComponent {
   stages = [{id:-1,name:"stage-1"}]
 
   ngOnInit(){
+
+    // GET ID FROM URL
+    this.route.paramMap.subscribe(params => {
+      const id = params.get('id'); // ID TOURNAMENT
+      console.log(id);
+
+    });
+
     this.teamService.getAllTeams().subscribe(
       (response: any) =>{
         this.teams = response.teams

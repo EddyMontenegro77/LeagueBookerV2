@@ -1,0 +1,18 @@
+.my-btn
+{
+    background-color: #FFC107;
+    color: #212121;
+}
+
+.my-btn:active, .my-btn:hover
+{
+  background-color: #FFCA28;
+}
+
+.list-group-item {
+  cursor: pointer;
+}
+
+.list-group-item:hover {
+  background-color: #f8f9fa;
+}
