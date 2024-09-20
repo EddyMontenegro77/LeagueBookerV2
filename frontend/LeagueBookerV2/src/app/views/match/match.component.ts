@@ -26,4 +26,8 @@ export class MatchComponent {
       this.match = data.friendlyMatch;
     });
   }
+
+  startStream(){
+
+  }
 }
