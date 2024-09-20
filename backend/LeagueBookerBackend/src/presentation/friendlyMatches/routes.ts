@@ -1,0 +1,35 @@
+import { Router } from 'express';
+
+
+
+import { NewsService } from '../services';
+import { FriendlyMatchController } from './controller';
+import { FriendlyMatchService } from '../services/friendlymatch.service';
+
+
+
+
+export class FriendlyMatchRoutes {
+
+
+  static get routes(): Router {
+
+    const router = Router();
+    const friendlyService = new FriendlyMatchService();
+    const controller = new FriendlyMatchController(friendlyService);
+
+    // Definir las rutas
+    router.get('/prueba', controller.prueba );
+    router.get('/', controller.getAllFriendlyMatches ); // Damos todas las noticias?
+    router.get('/:id', controller.getMatch ); //Da una noticia especifica
+    router.post('/create', controller.createMatch); // Crea una noticia
+    router.put('/edit/:id', controller.editMatch); // Edita la noticia
+    router.delete('/delete/:id', controller.deleteMatch); // Elimina la noticia
+
+
+
+    return router;
+  }
+
+
+}

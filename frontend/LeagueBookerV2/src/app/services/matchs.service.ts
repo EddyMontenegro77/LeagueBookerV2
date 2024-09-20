@@ -3,17 +3,23 @@ import { apiEnvironment } from '../environments/apiEnvironment';
 import { HttpClient } from '@angular/common/http';
 import { map, switchMap } from 'rxjs';
 import { MatchForm } from '../models/matchs/match.model';
+import { FriendlyMatchForm } from '../models/matchs/friendly.model';
 
 @Injectable({
   providedIn: 'root'
 })
-export class MatchsService {
+export class MatchsService { //Friendly
   private apiUrl = apiEnvironment.apiUrl
 
   constructor(private http:HttpClient) { }
 
-  createMatch(matchData: MatchForm){
+  getAllFriendlyMatch(){
+    return this.http.get(`${this.apiUrl}/friendlymatch`)
+  }
 
+
+  createFriendlyMatch(matchData: FriendlyMatchForm){
+    return this.http.post(`${this.apiUrl}/friendlymatch/create`,matchData)
   }
 
   editMatch(matchData: MatchForm){

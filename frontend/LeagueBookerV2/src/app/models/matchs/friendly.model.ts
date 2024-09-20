@@ -1,16 +1,16 @@
 export class FriendlyMatchForm {
-  firstTeam: string;
-  secondTeam: string;
-  date: string;
-  time: string;
-  location: string;
+  team1: string;
+  team2: string;
+  matchDate: string;
+  matchTime: string;
+  matchLocation: string;
 
   constructor(firstTeam:string, secondTeam:string, date:string, time:string, location:string) {
-    this.firstTeam = firstTeam;
-    this.secondTeam = secondTeam;
-    this.date = date;
-    this.time = time;
-    this.location = location;
+    this.team1 = firstTeam;
+    this.team2 = secondTeam;
+    this.matchDate = date;
+    this.matchTime = time;
+    this.matchLocation = location;
   }
 
 }

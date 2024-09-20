@@ -106,16 +106,29 @@ CREATE TABLE matches (
 );
 
 
-create table friendlyMatches (
-    id INT AUTO_INCREMENT PRIMARY KEY,         -- ID único para cada partido
-    home_team_id INT NOT NULL,                 -- ID del equipo local
-    away_team_id INT NOT NULL,                 -- ID del equipo visitante
-
-	matchDate date,
-	matchTime varchar(255),
-    location varchar(255),
-	FOREIGN KEY (home_team_id) REFERENCES teams(id),  -- Relación con el equipo local
-    FOREIGN KEY (away_team_id) REFERENCES teams(id),  -- Relación con el equipo visitante
+CREATE TABLE friendlyMatches (
+    id INT AUTO_INCREMENT PRIMARY KEY,         -- Unique ID for each match
+    home_team_id INT NOT NULL,                 -- ID of the home team
+    away_team_id INT NOT NULL,                 -- ID of the away team
+    matchDate DATE,                            -- Date of the match
+    matchTime VARCHAR(255),                    -- Time of the match
+    location VARCHAR(255),                     -- Match location
+    score_home INT DEFAULT 0,                  -- Home team score
+    score_away INT DEFAULT 0,                  -- Away team score
+    status ENUM('scheduled', 'in_progress', 'finished', 'cancelled') DEFAULT 'scheduled',  -- Match status
+    winnerId INT,                              -- ID of the winning team
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  -- Creation timestamp
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- Update timestamp
+    FOREIGN KEY (home_team_id) REFERENCES teams(id),  -- Foreign key for home team
+    FOREIGN KEY (away_team_id) REFERENCES teams(id),  -- Foreign key for away team
+    CHECK (winnerId IS NULL OR winnerId IN (home_team_id, away_team_id))  -- Ensure winnerId is either home or away team
 );
+select * from friendlyMatches;
+
+SELECT 
+fm.id, t1.name as t1name,  t2.name as t2name, t1.logo_url as t1logo,t2.logo_url as t2logo, matchDate, matchTime, location, 
+score_home, score_away, status, winnerId
+FROM friendlyMatches as fm, teams as t1, teams as t2 where home_team_id = t1.id and away_team_id = t2.id
+ORDER BY matchDate, matchTime ;
 
 

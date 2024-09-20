@@ -4,6 +4,9 @@ import texts from '../../../constants/EN/createMatchEnTexts.json';
 import { MatchForm } from '../../../models/matchs/match.model';
 import { NgFor } from '@angular/common';
 import { TeamService } from '../../../services/team.service';
+import { MatchsService } from '../../../services/matchs.service';
+import { Router } from '@angular/router';
+import { FriendlyMatchForm } from '../../../models/matchs/friendly.model';
 
 @Component({
   selector: 'app-create-friendly',
@@ -13,7 +16,7 @@ import { TeamService } from '../../../services/team.service';
   styleUrl: './create-friendly.component.scss'
 })
 export class CreateFriendlyComponent {
-  constructor(private teamService: TeamService) { }
+  constructor(private teamService: TeamService, private friendlyMatchService : MatchsService,private router :Router) { }
 
   texts = texts
 
@@ -45,8 +48,20 @@ export class CreateFriendlyComponent {
   createMatch() {
     // Validations
 
-    const newMatch = new MatchForm(this.selectedTournament, parseInt(this.stageId), this.teamOne, this.teamTwo, this.matchDate, this.matchTime, this.matchLocation);
+    const newMatch = new FriendlyMatchForm(this.teamOne, this.teamTwo, this.matchDate, this.matchTime, this.matchLocation);
     console.log(newMatch);
+
+    this.friendlyMatchService.createFriendlyMatch(newMatch).subscribe(
+      (response: any) => {
+        // Asigna los datos a la variable 'tournaments'
+        alert(response.status)
+        this.router.navigate([`/calendar`]);
+        },(error) => {
+        console.error('Error fetching tournaments', error);
+      }
+    
+  )
+    
 
   }
   onTeamSelected(selectIndex: number, teamId: number): void {

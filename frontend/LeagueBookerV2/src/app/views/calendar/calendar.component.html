@@ -15,12 +15,12 @@
             <div class="d-flex flex-column">
               <div class="card mb-2 shadow-sm" *ngFor="let match of event.matches">
                 <div class="card-body text-center">
-                  <h5 class="card-title">{{ match.teamOne }} vs {{ match.teamTwo }}</h5>
+                  <h5 class="card-title">{{ match.t1name }} vs {{ match.t2name }}</h5>
                   <div class="d-flex justify-content-center align-items-center mb-2">
-                    <img [src]="match.teamOneLogo" alt="{{ match.teamOne }}" class="team-logo me-2" style="width: 30px; height: 30px;">
-                    <img [src]="match.teamTwoLogo" alt="{{ match.teamTwo }}" class="team-logo me-2" style="width: 30px; height: 30px;">
+                    <img [src]="match.t1logo" alt="{{ match.t1name }}" class="team-logo me-2" style="width: 30px; height: 30px;">
+                    <img [src]="match.t2logo" alt="{{ match.t2name }}" class="team-logo me-2" style="width: 30px; height: 30px;">
                   </div>
-                  <span class="m-2">{{ match.time }}</span>
+                  <span class="m-2">{{ match.matchTime }}</span>
                   <div>
                     <a [routerLink]="['/match', match.id]" class="btn my-btn">{{ texts.viewDetails }}</a>
                   </div>

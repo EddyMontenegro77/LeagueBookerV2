@@ -2,6 +2,9 @@ import { NgFor } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import * as texts from '../../constants/EN/calendarEnTexts.json';
+import { MatchsService } from '../../services/matchs.service';
+import { apiEnvironment } from '../../environments/apiEnvironment';
+
 
 interface Match {
   id: string;
@@ -25,9 +28,10 @@ interface Event {
   styleUrl: './calendar.component.scss'
 })
 export class CalendarComponent {
+
   texts = texts;
 
-  events: Event[] = [
+  /*events: Event[] = [
     {
       date: '2024-09-20',
       matches: [
@@ -71,11 +75,30 @@ export class CalendarComponent {
       ]
     },
 
-  ];
+  ];*/
+  events : any[] = []
 
-  constructor() { }
+  constructor(private matchService: MatchsService) { }
 
   ngOnInit(): void {
+    this.matchService.getAllFriendlyMatch().subscribe(
+      (response:any)=>{
+        console.log(response)
+
+        this.events = response.friendlyMatches
+        this.events.forEach(event => {
+          event.matches.forEach((match:any) => {
+              // Modificas los logos de los equipos
+              match.t1logo = `${apiEnvironment.apiUrl}/images/team/${match.t1logo}`;
+              match.t2logo = `${apiEnvironment.apiUrl}/images/team/${match.t2logo}`;
+          });
+      });
+      
+
+      },(error)=>{
+        console.error(error)
+      }
+    )
   }
 
 }
