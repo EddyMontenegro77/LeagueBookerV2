@@ -1,0 +1,27 @@
+.status-indicator {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+  
+    .led-on {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: green; /* Color cuando está transmitiendo */
+      margin-right: 10px;
+    }
+  
+    .led-off {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: red; /* Color cuando no está transmitiendo */
+      margin-right: 10px;
+    }
+  
+    span {
+      font-size: 14px;
+      font-weight: bold;
+    }
+  }
+  
