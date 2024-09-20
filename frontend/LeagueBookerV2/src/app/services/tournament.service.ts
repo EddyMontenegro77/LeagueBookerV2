@@ -59,7 +59,7 @@ export class TournamentService {
   }
 
   createStage(stageForm: stageForm){
-
+    return this.http.post<stageForm>(`${this.apiUrl}/stage/create/`,stageForm)
   }
 
   editStage(stageForm: stageEditForm){

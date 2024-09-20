@@ -2,7 +2,6 @@ import { Router } from 'express';
 
 
 
-import { envs } from '../../config';
 import { NewsService } from '../services';
 import { NewsController } from './controller';
 

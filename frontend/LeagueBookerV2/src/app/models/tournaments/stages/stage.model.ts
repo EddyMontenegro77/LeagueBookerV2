@@ -1,10 +1,10 @@
 export class stageForm {
-  tournamentId: number
+  id_tournament: number
   name: string
 
   constructor(tournamentId: number, name:string)
   {
-    this.tournamentId = tournamentId
+    this.id_tournament = tournamentId
     this.name = name
   }
 }

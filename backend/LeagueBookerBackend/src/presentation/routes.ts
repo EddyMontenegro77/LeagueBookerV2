@@ -7,6 +7,7 @@ import { ImageRoutes } from './images/routes';
 import { NewsRoutes } from './news/routes';
 import { TeamsRoutes } from './teams/routes';
 import { TournamentRoutes } from './tournaments/routes';
+import { StageRoutes } from './tournaments/stages/routes';
 
 export class AppRoutes {
 
@@ -22,6 +23,7 @@ export class AppRoutes {
     router.use('/api/news', NewsRoutes.routes);
     router.use('/api/teams', TeamsRoutes.routes);
     router.use('/api/tournaments', TournamentRoutes.routes)
+    router.use('/api/stage',StageRoutes.routes)
 
     
     return router;

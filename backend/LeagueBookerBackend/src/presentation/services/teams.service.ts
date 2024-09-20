@@ -9,7 +9,7 @@ export class TeamsService{
 
     public async getTeam(id:number){
         try { 
-            const verifiedQuery = 'SELECT * from teams where id = ?' //TODO falta definir que se necesita en el front
+            const verifiedQuery = 'select teams.name, teams.acronym, teams.category, teams.logo_url , u1.name as ownerName, u2.name as coachName from teams,users as u1, users as u2 where teams.id = ? and owner_id = u1.id and coach_id = u2.id;' //TODO falta definir que se necesita en el front
             const verifiedValues = [id]
             
             

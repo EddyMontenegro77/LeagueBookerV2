@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import * as texts from '../../../../constants/EN/createStageEnTexts.json'
 import { TournamentService } from '../../../../services/tournament.service';
@@ -18,7 +18,7 @@ export class CreateStageComponent implements OnInit {
   stageName: string = '';
   texts = texts;
 
-  constructor(private route: ActivatedRoute, private tournamentService:TournamentService) {}
+  constructor(private route: ActivatedRoute, private tournamentService:TournamentService, private router: Router) {}
 
   ngOnInit(): void {
     this.tournamentId = this.route.snapshot.paramMap.get('id') || '';
@@ -28,6 +28,14 @@ export class CreateStageComponent implements OnInit {
   createStage() {
     const stageData = new stageForm(parseInt(this.tournamentId), this.stageName)
     console.log(stageData)
-    this.tournamentService.createStage(stageData)
+    this.tournamentService.createStage(stageData).subscribe(
+      (response: any) => {
+        // Asigna los datos a la variable 'tournaments'
+        alert(response.status)
+        this.router.navigate([`/tournament/${this.tournamentId}`]);
+        },(error) => {
+        console.error('Error fetching tournaments', error);
+      }
+    )
   }
 }

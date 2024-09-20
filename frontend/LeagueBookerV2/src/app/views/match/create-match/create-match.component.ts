@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import texts from '../../../constants/EN/createMatchEnTexts.json';
 import { MatchForm } from '../../../models/matchs/match.model';
 import { NgFor } from '@angular/common';
+import { TeamService } from '../../../services/team.service';
 
 @Component({
   selector: 'app-create-match',
@@ -12,6 +13,9 @@ import { NgFor } from '@angular/common';
   styleUrls: ['./create-match.component.scss']
 })
 export class CreateMatchComponent {
+
+  constructor(private teamService: TeamService){}
+
   texts = texts
 
   matchDate: string = "";
@@ -23,9 +27,20 @@ export class CreateMatchComponent {
   stageId:string = ""
 
   tournaments = ['Tournament A']
-  teams = ['Team A']
+  teams :any[] =[];
+  selectedTeams = {};
   stages = [{id:-1,name:"stage-1"}]
 
+  ngOnInit(){
+    this.teamService.getAllTeams().subscribe(
+      (response: any) =>{
+        this.teams = response.teams
+        console.log(this.teams)
+      }, (err)=>{
+        console.error(err)
+      }
+    )
+  }
 
   createMatch() {
     // Validations
@@ -33,5 +48,9 @@ export class CreateMatchComponent {
     const newMatch = new MatchForm(this.selectedTournament, parseInt(this.stageId), this.teamOne, this.teamTwo, this.matchDate, this.matchTime, this.matchLocation);
     console.log(newMatch);
 
+  }
+  onTeamSelected(selectIndex: number, teamId: number): void {
+    //this.selectedTeams[selectIndex] = teamId; // Guarda el ID del equipo seleccionado en el índice correspondiente
+    console.log(this.selectedTeams); // Muestra los equipos seleccionados
   }
 }

@@ -46,6 +46,7 @@ CREATE TABLE teams (
 
 
 select * from teams;
+select teams.name, teams.acronym, teams.category, teams.logo_url , u1.name as ownerName, u2.name as CoachName from teams,users as u1, users as u2 where teams.id = 6 and owner_id = u1.id and coach_id = u2.id;
 
 CREATE TABLE tournaments (
     id INT AUTO_INCREMENT PRIMARY KEY,               -- ID único para cada torneo
@@ -67,7 +68,18 @@ ALTER TABLE tournaments
 ADD COLUMN category ENUM('male', 'female', 'mixed') AFTER type;
 
 
+create table tournaments_stage (
+id int auto_increment primary key,
+id_tournament int,
+stage_name varchar(255),
+foreign key (id_tournament) references tournaments(id)
+);
+
+select * from tournaments_stage;
+
+
 select * from tournaments;
+
 
 
 CREATE TABLE matches (
@@ -92,3 +104,18 @@ CREATE TABLE matches (
     FOREIGN KEY (tournament_id) REFERENCES tournaments(id) ON DELETE SET NULL, -- Relación con el torneo (NULL si no hay)
     FOREIGN KEY (winner_id) REFERENCES teams(id)  -- Relación con el equipo ganador
 );
+
+
+create table friendlyMatches (
+    id INT AUTO_INCREMENT PRIMARY KEY,         -- ID único para cada partido
+    home_team_id INT NOT NULL,                 -- ID del equipo local
+    away_team_id INT NOT NULL,                 -- ID del equipo visitante
+
+	matchDate date,
+	matchTime varchar(255),
+    location varchar(255),
+	FOREIGN KEY (home_team_id) REFERENCES teams(id),  -- Relación con el equipo local
+    FOREIGN KEY (away_team_id) REFERENCES teams(id),  -- Relación con el equipo visitante
+);
+
+

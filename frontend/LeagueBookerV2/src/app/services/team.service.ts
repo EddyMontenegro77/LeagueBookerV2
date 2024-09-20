@@ -58,7 +58,6 @@ export class TeamService {
 
 
   getAllTeams(){
-
     return this.http.get(`${this.apiUrl}/teams/`)
   }
 }

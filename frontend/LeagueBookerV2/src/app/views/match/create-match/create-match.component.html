@@ -19,11 +19,12 @@
           </select>
         </div>
 
+
         <div class="m-2">
           <label for="teamOne" class="form-label">{{texts.teamOne}}</label>
           <input class="form-control custom-select custom-select-sm" list="datalistTeamOne" id="teamOne" [(ngModel)]="teamOne" [placeholder]="texts.teamOnePH">
           <datalist id="datalistTeamOne">
-            <option *ngFor="let team of this.teams" [value]="team"></option>
+            <option *ngFor="let team of this.teams" [value]="team.id">{{ team.name }}{{ team.acronym }}</option>
           </datalist>
         </div>
 
@@ -31,7 +32,7 @@
           <label for="teamTwo" class="form-label">{{texts.teamTwo}}</label>
           <input class="form-control" list="datalistTeamTwo" id="teamTwo" [(ngModel)]="teamTwo" [placeholder]="texts.teamTwoPH">
           <datalist id="datalistTeamTwo">
-            <option *ngFor="let team of teams" [value]="team">{{team}}</option>
+            <option *ngFor="let team of teams" [value]="team.id">{{ team.name }}{{ team.acronym }}</option>
           </datalist>
         </div>
 

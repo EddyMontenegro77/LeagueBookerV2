@@ -22,7 +22,7 @@ export class TournamentRoutes {
     router.put('/edit/:id', controller.editTournament); // Edita la noticia
     router.delete('/delete/:id', controller.deleteTournament); // Elimina la noticia
 
-
+    
 
     return router;
   }
