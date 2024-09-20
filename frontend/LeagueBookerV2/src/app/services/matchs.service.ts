@@ -17,6 +17,9 @@ export class MatchsService { //Friendly
     return this.http.get(`${this.apiUrl}/friendlymatch`)
   }
 
+  getMatchById(id: string) {
+    return this.http.get(`/api/matches/${id}`);
+  }
 
   createFriendlyMatch(matchData: FriendlyMatchForm){
     return this.http.post(`${this.apiUrl}/friendlymatch/create`,matchData)

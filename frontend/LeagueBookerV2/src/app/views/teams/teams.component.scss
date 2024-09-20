@@ -25,6 +25,9 @@
 .card
 {
   background-color: #BDBDBD;
+  width: 100%;
+  max-width: 350px;
+  height: auto;
 }
 
 .page-item.disabled .page-link {
@@ -46,4 +49,26 @@
 .page-item.active .page-link {
   background-color: #FFC107; /* Color verde oscuro para la página activa */
   color: #FFFFFF;
+}
+
+.card-img-custom {
+  height: 200px; /* Ajusta este valor según lo que necesites */
+  width: 100%;
+  object-fit: fit; /* Esto recorta la imagen para llenar el espacio */
+  border-radius: 5px 5px 0 0; /* Redondea las esquinas superiores para que coincidan con la card */
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+h5.card-title {
+  font-size: 1.25rem; /* Ajusta el tamaño del texto si es necesario */
+  margin-bottom: 1rem;
+}
+
+.btn-w {
+  width: 100%; /* Botón toma el 100% del ancho dentro de la card */
 }

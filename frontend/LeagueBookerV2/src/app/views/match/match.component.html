@@ -1,1 +1,13 @@
-<p>match works!</p>
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-6">
+      <h3>{{ texts.matchInfoTitle }}</h3>
+      <p><strong>{{ texts.homeTeam }}:</strong> {{ match.home_team_id }}</p>
+      <p><strong>{{ texts.awayTeam }}:</strong> {{ match.away_team_id }}</p>
+      <p><strong>{{ texts.location }}:</strong> {{ match.location }}</p>
+      <p><strong>{{ texts.startTime }}:</strong> {{ match.start_time }}</p>
+      <p><strong>{{ texts.score }}:</strong> {{ match.score_home_team }} - {{ match.score_away_team }}</p>
+      <p><strong>{{ texts.status }}:</strong> {{ match.status }}</p>
+    </div>
+  </div>
+</div>

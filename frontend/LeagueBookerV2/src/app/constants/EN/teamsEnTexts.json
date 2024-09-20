@@ -1,5 +1,6 @@
 {
   "title": "Teams",
   "searchPlaceholder": "Search for teams...",
-  "createTeam": "Create Team"
+  "createTeam": "Create Team",
+  "viewDetails": "View Details"
 }

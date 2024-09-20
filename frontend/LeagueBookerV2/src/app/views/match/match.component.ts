@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import * as texts from '../../constants/EN/matchEnTexts.json'
+import { ActivatedRoute } from '@angular/router';
+import { MatchsService } from '../../services/matchs.service';
 
 @Component({
   selector: 'app-match',
@@ -8,5 +11,18 @@ import { Component } from '@angular/core';
   styleUrl: './match.component.scss'
 })
 export class MatchComponent {
+  texts = texts;
+  match: any = {};
 
+  constructor(
+    private route: ActivatedRoute,
+    private matchService: MatchsService
+  ) {}
+
+  ngOnInit(): void {
+    const id = this.route.snapshot.paramMap.get('id') || '';
+    this.matchService.getMatchById(id).subscribe(data => {
+      this.match = data;
+    });
+  }
 }

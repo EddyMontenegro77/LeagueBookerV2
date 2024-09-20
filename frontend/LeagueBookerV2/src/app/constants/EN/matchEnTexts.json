@@ -1,0 +1,9 @@
+{
+  "matchInfoTitle": "Match Information",
+  "homeTeam": "Home Team",
+  "awayTeam": "Away Team",
+  "location": "Location",
+  "startTime": "Start Time",
+  "score": "Score",
+  "status": "Status"
+}

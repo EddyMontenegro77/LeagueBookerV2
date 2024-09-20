@@ -15,18 +15,20 @@ import { TournamentService } from '../../../services/tournament.service';
 export class TournamentComponent {
   texts = texts
   notFound:boolean = false
+  tournament: any = {};
+  teamName: string = '';
+  searchResults: any[] = [];
+  id:string = ""
 
   constructor(private route:ActivatedRoute, private tournamentsService:TournamentService) {  }
-
-  teamName: string = '';
-  searchResults = [{id:1, name:"Team A",}];
 
   ngOnInit(){
     // GET ID FROM URL
     this.route.paramMap.subscribe(params => {
-      const id = params.get('id'); // ID tournament
-      console.log(id);
+      this.id = params.get('id') || ''; // ID tournament
+      console.log(this.id);
       // Get tournament info
+      this.tournamentsService.getTournamentById((this.id))
     });
   }
 

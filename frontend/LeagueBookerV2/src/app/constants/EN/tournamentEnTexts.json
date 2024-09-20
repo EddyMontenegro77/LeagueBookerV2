@@ -1,9 +1,18 @@
 {
+  "tournamentTitle": "Tournament Information",
+  "name": "Name",
+  "type": "Type",
+  "startDate": "Start Date",
+  "endDate": "End Date",
+  "location": "Location",
+  "owner": "Owner",
+  "logoUrl": "Logo URL",
+  "winner": "Winner",
+  "searchTitle": "Search for Teams",
   "teamSearchLabel": "Team Name",
-  "searchTitle": "Invite Teams",
   "teamSearchPlaceholder": "Enter team name",
   "searchButton": "Search",
   "resultsTitle": "Search Results",
-  "addButton": "Invite",
+  "addButton": "Add Team",
   "notFound": "No results found"
 }

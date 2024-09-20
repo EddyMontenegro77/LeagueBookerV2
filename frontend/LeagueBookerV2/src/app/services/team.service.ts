@@ -48,6 +48,10 @@ export class TeamService {
 
   }
 
+  getTeamById(id: string) {
+    return this.http.get(`/api/teams/${id}`);
+  }
+
   editTeam(teamData: TeamForm){
 
   }

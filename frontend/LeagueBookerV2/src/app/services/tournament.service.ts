@@ -50,6 +50,10 @@ export class TournamentService {
 
   }
 
+  getTournamentById(id: string): Observable<any> {
+    return this.http.get(`/api/tournaments/${id}`);
+  }
+
   searchTeam(teamName:string){
 
   }

@@ -1,1 +1,14 @@
-<p>team works!</p>
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-6">
+      <h3>{{ texts.teamInfoTitle }}</h3>
+      <p><strong>{{ texts.name }}:</strong> {{ team.name }}</p>
+      <p><strong>{{ texts.acronym }}:</strong> {{ team.acronym }}</p>
+      <p><strong>{{ texts.category }}:</strong> {{ team.category }}</p>
+      <p><strong>{{ texts.coach }}:</strong> {{ team.coach_id }}</p>
+      <p *ngIf="team.logo_url">
+        <img [src]="team.logo_url" alt="{{ team.name }} logo" class="img-fluid"/>
+      </p>
+    </div>
+  </div>
+</div>

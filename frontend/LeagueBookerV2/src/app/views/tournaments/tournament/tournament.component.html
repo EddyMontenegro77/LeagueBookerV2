@@ -1,25 +1,34 @@
 <div class="container mt-4">
-  <div class="row justify-content-center">
+  <div class="row">
+    <div class="col-md-6">
+      <h3>{{ texts.tournamentTitle }}</h3>
+      <p><strong>{{ texts.name }}:</strong> {{ tournament.name }}</p>
+      <p><strong>{{ texts.type }}:</strong> {{ tournament.type }}</p>
+      <p><strong>{{ texts.startDate }}:</strong> {{ tournament.start_date }}</p>
+      <p><strong>{{ texts.endDate }}:</strong> {{ tournament.end_date }}</p>
+      <p><strong>{{ texts.location }}:</strong> {{ tournament.location }}</p>
+      <p><strong>{{ texts.owner }}:</strong> {{ tournament.owner_id }}</p>
+      <p *ngIf="tournament.logo_url">
+        <img [src]="tournament.logo_url" alt="{{ tournament.name }} logo" class="img-fluid"/>
+      </p>
+    </div>
+
     <div class="col-md-6">
       <form (submit)="searchTeam()">
-        <h3 class="text-center">{{texts.searchTitle}}</h3>
+        <h3>{{ texts.searchTitle }}</h3>
         <div class="mb-3">
-          <label for="teamName" class="form-label">{{texts.teamSearchLabel}}</label>
+          <label for="teamName">{{ texts.teamSearchLabel }}</label>
           <input type="text" id="teamName" class="form-control" [(ngModel)]="teamName" name="teamName" [placeholder]="texts.teamSearchPlaceholder">
         </div>
-
-        <div class="d-grid">
-          <button type="submit" class="btn my-btn">{{texts.searchButton}}</button>
-        </div>
+        <button type="submit" class="btn my-btn">{{ texts.searchButton }}</button>
       </form>
 
       <div *ngIf="searchResults.length > 0" class="mt-4">
-        <h5>{{texts.resultsTitle}}</h5>
-        <p *ngIf="notFound">{{texts.notFound}}</p>
-        <ul class="list-group" *ngIf="!notFound">
-          <li *ngFor="let result of searchResults" class="list-group-item d-flex justify-content-between align-items-center">
+        <h5>{{ texts.resultsTitle }}</h5>
+        <ul class="list-group">
+          <li *ngFor="let result of searchResults" class="list-group-item d-flex justify-content-between">
             {{ result.name }}
-            <button class="btn my-btn btn-sm" (click)="addTeam(result.id)">{{texts.addButton}}</button>
+            <button class="btn btn-sm my-btn" (click)="addTeam(result.id)">{{ texts.addButton }}</button>
           </li>
         </ul>
       </div>
