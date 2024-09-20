@@ -10,7 +10,7 @@ export class FriendlyMatchService{
 
     public async getFriendlyMatch(id:number){
         try { 
-            const verifiedQuery = 'SELECT * from friendlyMatches where id = ?' //TODO falta definir que se necesita en el front
+            const verifiedQuery = 'select fm.*,t1.name as HomeName, t2.name as AwayName from friendlyMatches fm, teams as t1, teams as t2 where fm.id = ? and home_team_id = t1.id and away_team_id = t2.id;' //TODO falta definir que se necesita en el front
             const verifiedValues = [id]
             
             

@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import * as texts from '../../../constants/EN/tournamentEnTexts.json'
 import { TournamentService } from '../../../services/tournament.service';
+import { apiEnvironment } from '../../../environments/apiEnvironment';
+
 
 @Component({
   selector: 'app-tournament',
@@ -28,7 +30,15 @@ export class TournamentComponent {
       this.id = params.get('id') || ''; // ID tournament
       console.log(this.id);
       // Get tournament info
-      this.tournamentsService.getTournamentById((this.id))
+      this.tournamentsService.getTournamentById((this.id)).subscribe(
+        (reposnse:any)=>{
+          console.log(reposnse)
+          this.tournament= reposnse.tournament
+          this.tournament.logo_url = `${apiEnvironment.apiUrl}/images/tournament/${reposnse.tournament.logo_url}`
+        },(error)=>{
+          console.error(error)
+        }
+      )
     });
   }
 

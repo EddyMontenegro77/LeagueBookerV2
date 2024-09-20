@@ -2,6 +2,7 @@
   "tournamentTitle": "Tournament Information",
   "name": "Name",
   "type": "Type",
+  "category": "category",
   "startDate": "Start Date",
   "endDate": "End Date",
   "location": "Location",

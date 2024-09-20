@@ -9,18 +9,18 @@ export class TournamentService{
 
     public async getTournament(id:number){
         try { 
-            const verifiedQuery = 'SELECT * from tournaments where id = ?' //TODO falta definir que se necesita en el front
+            const verifiedQuery = 'select t.name as Tname, t.type, t.category, t.start_date,t.end_date,t.location,t.logo_url, t.winner_id, u.name as Oname from tournaments as t,users as u where t.id = ? and u.id = owner_id;' //TODO falta definir que se necesita en el front
             const verifiedValues = [id]
             
             
             const result = await connection.promise().query(verifiedQuery,verifiedValues);
-            const myNew = result[0][0]
+            const myTournament = result[0][0]
 
-            if(!myNew){
+            if(!myTournament){
                 throw CustomError.badRequest("ID Not found")
             }
             return {
-                new: myNew
+                tournament: myTournament
             }
        
         } catch (error) {

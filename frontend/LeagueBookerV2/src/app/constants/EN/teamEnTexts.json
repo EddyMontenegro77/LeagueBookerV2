@@ -4,5 +4,7 @@
   "acronym": "Acronym",
   "category": "Category",
   "coach": "Coach",
+  "owner" : "Owner",
   "logoUrl": "Logo URL"
+
 }

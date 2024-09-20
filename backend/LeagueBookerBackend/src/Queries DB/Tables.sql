@@ -78,7 +78,7 @@ foreign key (id_tournament) references tournaments(id)
 select * from tournaments_stage;
 
 
-select * from tournaments;
+select t.name, t.type, t.category, t.start_date,t.end_date,t.location,t.logo_url, t.winner_id, u.name from tournaments as t,users as u where t.id = 13 and u.id = owner_id;
 
 
 
@@ -124,6 +124,8 @@ CREATE TABLE friendlyMatches (
     CHECK (winnerId IS NULL OR winnerId IN (home_team_id, away_team_id))  -- Ensure winnerId is either home or away team
 );
 select * from friendlyMatches;
+
+select fm*,t1.name as HomeName, t2.name as AwayName from friendlyMatches fm, teams as t1, teams as t2 where fm.id = 2 and home_team_id = t1.id and away_team_id = t2.id;
 
 SELECT 
 fm.id, t1.name as t1name,  t2.name as t2name, t1.logo_url as t1logo,t2.logo_url as t2logo, matchDate, matchTime, location, 

@@ -2,12 +2,13 @@
   <div class="row">
     <div class="col-md-6">
       <h3>{{ texts.tournamentTitle }}</h3>
-      <p><strong>{{ texts.name }}:</strong> {{ tournament.name }}</p>
+      <p><strong>{{ texts.name }}:</strong> {{ tournament.Tname }}</p>
       <p><strong>{{ texts.type }}:</strong> {{ tournament.type }}</p>
+      <p><strong>{{ texts.category }}:</strong> {{ tournament.category }}</p>
       <p><strong>{{ texts.startDate }}:</strong> {{ tournament.start_date }}</p>
       <p><strong>{{ texts.endDate }}:</strong> {{ tournament.end_date }}</p>
       <p><strong>{{ texts.location }}:</strong> {{ tournament.location }}</p>
-      <p><strong>{{ texts.owner }}:</strong> {{ tournament.owner_id }}</p>
+      <p><strong>{{ texts.owner }}:</strong> {{ tournament.Oname }}</p>
       <p *ngIf="tournament.logo_url">
         <img [src]="tournament.logo_url" alt="{{ tournament.name }} logo" class="img-fluid"/>
       </p>

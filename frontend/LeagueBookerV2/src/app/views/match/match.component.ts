@@ -21,8 +21,9 @@ export class MatchComponent {
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id') || '';
-    this.matchService.getMatchById(id).subscribe(data => {
-      this.match = data;
+    this.matchService.getMatchById(id).subscribe((data:any) => {
+      console.log(data)
+      this.match = data.friendlyMatch;
     });
   }
 }

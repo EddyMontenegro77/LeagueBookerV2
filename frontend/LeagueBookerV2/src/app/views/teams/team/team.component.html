@@ -5,7 +5,8 @@
       <p><strong>{{ texts.name }}:</strong> {{ team.name }}</p>
       <p><strong>{{ texts.acronym }}:</strong> {{ team.acronym }}</p>
       <p><strong>{{ texts.category }}:</strong> {{ team.category }}</p>
-      <p><strong>{{ texts.coach }}:</strong> {{ team.coach_id }}</p>
+      <p><strong>{{ texts.coach }}:</strong> {{ team.coachName }}</p>
+      <p><strong>{{ texts.owner }}:</strong> {{ team.ownerName }}</p>
       <p *ngIf="team.logo_url">
         <img [src]="team.logo_url" alt="{{ team.name }} logo" class="img-fluid"/>
       </p>
