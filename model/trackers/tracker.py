@@ -3,6 +3,7 @@ import supervision as sv
 import pickle
 import os
 import numpy as np
+import pandas as pd
 import cv2
 import sys
 sys.path.append('../')
@@ -12,6 +13,19 @@ class Tracker:
     def __init__(self, model_path):
         self.model = YOLO(model_path)
         self.tracker = sv.ByteTrack()
+
+    def interpolate_ball_positions(self, ball_positions):
+        ball_positions = [x.get(1, {}).get('bbox',[]) for x in ball_positions]
+        df_ball_positions = pd.DataFrame(ball_positions, columns=['x1','y1','x2','y2'])
+
+        # Interpolate missing values
+        df_ball_positions = df_ball_positions.interpolate()
+        # If first frames detection is missing
+        df_ball_positions = df_ball_positions.bfill()
+
+        ball_positions = [{1:{'bbox':x}}for x in df_ball_positions.to_numpy().tolist()]
+
+        return ball_positions
 
     def detect_frames(self, frames):
         batch_size=20
@@ -173,6 +187,9 @@ class Tracker:
                 color = player.get("team_color",[0,0,255])
                 # frame, bbox, color(RGB), track_id
                 frame = self.draw_ellipse(frame, player['bbox'], color, track_id)
+
+                if player.get('has_ball', False):
+                    frame = self.draw_triangle(frame, player['bbox'], (0,0,255))
 
             # Draw referees
             for _, referee in referee_dict.items():
