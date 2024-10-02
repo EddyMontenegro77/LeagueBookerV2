@@ -3,7 +3,6 @@ from trackers import Tracker
 from team_assigner import TeamAssigner
 from player_ball_assigner import PlayerBallAssigner
 from camera_movement_estimator import CameraMovementEstimator
-from view_transformer import ViewTransformer
 import cv2
 import numpy as np
 
@@ -24,10 +23,6 @@ def main():
     camera_movement_per_frame = camera_movement_estimator.get_camera_movement(video_frames, read_from_strub=True,stub_path='stubs/camera_movement_stub.pkl')
 
     camera_movement_estimator.add_adjust_positions_to_tracks(tracks,camera_movement_per_frame)    
-
-    # View Transformer
-    view_transformer = ViewTransformer()
-    view_transformer.add_transformed_position_to_tracks(tracks)
 
     # Interpolate ball positions
     tracks['ball'] = tracker.interpolate_ball_positions(tracks['ball'])
@@ -54,7 +49,9 @@ def main():
             team_ball_control.append(tracks['players'][frame_num][assigned_player]['team'])
         else:
             # Last person that had the ball if pass occurs
-            team_ball_control.append(team_ball_control[-1])
+            if team_ball_control:
+                team_ball_control.append(team_ball_control[-1])
+                
 
     team_ball_control = np.array(team_ball_control)
 

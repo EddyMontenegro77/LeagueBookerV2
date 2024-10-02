@@ -5,7 +5,7 @@ from utils import get_center_of_bbox, measure_distance
 
 class PlayerBallAssigner():
     def __init__(self):
-        self.max_player_ball_distance = 50 # 50 pixels / > 50 pixels not assigned to anyone
+        self.max_player_ball_distance = 70 # 70 pixels / > 70 pixels not assigned to anyone
 
     def assign_ball_to_player(self, players, ball_bbox):
         ball_position = get_center_of_bbox(bbox=ball_bbox)
