@@ -20,7 +20,7 @@ class PlayerBallAssigner():
             distance_right = measure_distance((player_bbox[2], player_bbox[-1]), ball_position) # x2, y2
             distance = min(distance_left, distance_right)
 
-            if distance > self.max_player_ball_distance:
+            if distance < self.max_player_ball_distance:
                 if distance < minimum_distance:
                     minimum_distance = distance
                     assiged_player = player_id
