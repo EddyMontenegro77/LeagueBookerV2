@@ -1,10 +1,10 @@
 import { Request, Response } from "express";
-import { CustomError, NewDTO, PlayerDTO, TeamDTO} from "../../domain";
-import {  TeamsService } from "../services";
+import { CustomError,TeamDTO, TeamInvitationDTO, TournamentInvitationDTO, UpdateInvitationStatusDTO, UpdateTournamentInvitationStatusDTO} from "../../domain";
+import {  TeamInvitationService, TournamentInvitationService} from "../services";
 
 
-export class TeamsController{
-    constructor(public readonly teamService: TeamsService) {}
+export class TournamentInvitationController{
+    constructor(public readonly tournamentInvitationService: TournamentInvitationService) {}
 
     private handleError = (error: unknown,res:Response)=>{
         
@@ -23,13 +23,13 @@ export class TeamsController{
 
     }
     
-    createTeam = (req: Request, res:Response) =>{
+    createInvitation = (req: Request, res:Response) =>{
         //console.log(req.body)
-        const [error,teamDTO] = TeamDTO.create(req.body)
+        const [error,teamDTO] = TournamentInvitationDTO.create(req.body)
         
         if(error) return res.status(400).json({error})
             
-        this.teamService.createTeam(teamDTO).then(
+        this.tournamentInvitationService.createInvitation(teamDTO).then(
             status=> res.json(status)).catch(
                 
                 error=> this.handleError(error,res)
@@ -39,15 +39,16 @@ export class TeamsController{
 
     }
 
-    editTeam = (req: Request, res:Response) =>{
+    editInvitation = (req: Request, res:Response) =>{ 
         const id = req.params.id 
+        const teamid= req.params.teamid
         if(isNaN(Number(id))) res.status(400).json({"error": "ID invalid"})
-
-        const [error,teamDTO] = TeamDTO.create(req.body)
+        if(isNaN(Number(teamid))) res.status(400).json({"error": "Player ID invalid"})
+        const [error,updateStatus] = UpdateTournamentInvitationStatusDTO.create(req.body)
 
         if(error) return res.status(400).json({error})
 
-        this.teamService.updateTeam(Number(id),teamDTO).then(
+        this.tournamentInvitationService.updateInvitation(Number(id),updateStatus,Number(teamid)).then(
             status=> res.json(status)).catch(
                 error=> this.handleError(error,res)
         )
@@ -55,12 +56,12 @@ export class TeamsController{
 
     }
 
-    deleteTeam = (req: Request, res:Response) =>{
+    deleteInvitation = (req: Request, res:Response) =>{ 
         const id = req.params.id 
         if(isNaN(Number(id))) return res.status(400).json({"error": "ID invalid"})
          
 
-        this.teamService.deleteTeam(Number(id)).then(
+        this.tournamentInvitationService.deleteInvitation(Number(id)).then(
             status=> res.json(status)).catch(
                 
                 error=> this.handleError(error,res)
@@ -70,8 +71,8 @@ export class TeamsController{
 
     }
     
-    getAllTeams = (req: Request, res:Response) =>{
-        this.teamService.getTeams().then(
+    getAllInvitations = (req: Request, res:Response) =>{
+        this.tournamentInvitationService.getInvitations().then(
             status=> res.json(status)).catch(
                 
                 error=> this.handleError(error,res)
@@ -80,12 +81,40 @@ export class TeamsController{
 
     }
 
-    getTeam = (req: Request, res:Response) =>{
+    getInvitationsbyTeamID = (req: Request, res:Response) =>{ // Listado de que players hemos invitado como equipo?
         const id = req.params.id 
         if(isNaN(Number(id))) return res.status(400).json({"error": "ID invalid"})
          
 
-        this.teamService.getTeam(Number(id)).then(
+        this.tournamentInvitationService.getInvitationByTeam(Number(id)).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+        //return res.status(200).json({"Get new":"a"})
+
+    }
+
+    getInvitationsByTournamentID = (req: Request, res:Response) =>{ // Listado de equipos que me han invitado
+        const id = req.params.id 
+        if(isNaN(Number(id))) return res.status(400).json({"error": "ID invalid"})
+         
+
+        this.tournamentInvitationService.getInvitationByTournament(Number(id)).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+        //return res.status(200).json({"Get new":"a"})
+
+    }
+   
+    getInvitationByID = (req: Request, res:Response) =>{ //
+        const id = req.params.id 
+        if(isNaN(Number(id))) return res.status(400).json({"error": "ID invalid"})
+         
+
+        this.tournamentInvitationService.getInvitation(Number(id)).then(
             status=> res.json(status)).catch(
                 
                 error=> this.handleError(error,res)

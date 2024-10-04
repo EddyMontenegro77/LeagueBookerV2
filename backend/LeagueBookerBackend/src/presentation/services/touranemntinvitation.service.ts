@@ -1,4 +1,4 @@
-import { CustomError, TeamDTO } from "../../domain";
+import { CustomError, TournamentInvitationDTO, UpdateInvitationStatusDTO, UpdateTournamentInvitationStatusDTO } from "../../domain";
 import connection from "../../data/mysql/mysql-database-connection";
 import { ResultSetHeader } from "mysql2";
 
@@ -7,20 +7,20 @@ export class TournamentInvitationService{
 
     constructor(){}
 
-    public async getTeam(id:number){
+    public async getInvitation(id:number){
         try { 
-            const verifiedQuery = 'select teams.name, teams.acronym, teams.category, teams.logo_url , u1.name as ownerName, u2.name as coachName from teams,users as u1, users as u2 where teams.id = ? and owner_id = u1.id and coach_id = u2.id;' //TODO falta definir que se necesita en el front
+            const verifiedQuery = 'SELECT * from tournament_invitations where id = ?' //TODO falta definir que se necesita en el front
             const verifiedValues = [id]
             
             
             const result = await connection.promise().query(verifiedQuery,verifiedValues);
-            const myTeam = result[0][0]
+            const myTeamInvitation = result[0][0]
 
-            if(!myTeam){
+            if(!myTeamInvitation){
                 throw CustomError.badRequest("ID Not found")
             }
             return {
-                team: myTeam
+                teamInvitation: myTeamInvitation
             }
        
         } catch (error) {
@@ -30,16 +30,62 @@ export class TournamentInvitationService{
       
     }
 
-    public async getTeams(){
+    public async getInvitationByTeam(id:number){
         try { 
-            const verifiedQuery = 'SELECT * from teams' //TODO falta definir que se necesita en el front
+            const verifiedQuery = 'SELECT * from tournament_invitations where team_id = ?' //TODO falta definir que se necesita en el front
+            const verifiedValues = [id]
+            
+            
+            const result = await connection.promise().query(verifiedQuery,verifiedValues);
+            const myTeam = result[0]
+
+            if(!myTeam){
+                throw CustomError.badRequest("ID Not found")
+            }
+            return {
+                invitationTeam: myTeam
+            }
+       
+        } catch (error) {
+            throw CustomError.internalServer(`${ error }`);
+        }
+
+      
+    }
+    public async getInvitationByTournament(id:number){
+        try { 
+            const verifiedQuery = 'SELECT * from tournament_invitations where tournament_id = ?' //TODO falta definir que se necesita en el front
+            const verifiedValues = [id]
+            
+            
+            const result = await connection.promise().query(verifiedQuery,verifiedValues);
+            const myTeam = result[0]
+
+            if(!myTeam){
+                throw CustomError.badRequest("ID Not found")
+            }
+
+            return {
+                invitationTournament: myTeam
+            }
+       
+        } catch (error) {
+            throw CustomError.internalServer(`${ error }`);
+        }
+
+      
+    }
+
+    public async getInvitations(){
+        try { 
+            const verifiedQuery = 'SELECT * from tournament_invitations' //TODO falta definir que se necesita en el front
 
                        
             const result = await connection.promise().query(verifiedQuery);
             const myTeams = result[0]
 
             return {
-                teams: myTeams
+                TeamInvitations: myTeams
             }
        
         } catch (error) {
@@ -48,43 +94,41 @@ export class TournamentInvitationService{
 
     }
 
-    public async createTeam(teamDto: TeamDTO){
-        const { name, acronym, ownerId, coachId, category, logoUrl } = teamDto;
-        //console.log(teamDto)
+    public async createInvitation(teamInvitationDTO: TournamentInvitationDTO){
+        const { teamId,tournamentId }  = teamInvitationDTO;
+        //console.log(teamInvitationDTO)
 
-        const verifyCoach = 'SELECT id from users where id = ?' //TODO: Cambiar a la tabla de coach?
-        const verifiedValueCoach = [coachId]
+        const verifyPlayer = 'SELECT id from tournaments where id = ?';
+        const verfiedValuePlayer = [tournamentId]
         
 
-        const verifiedCoach = await connection.promise().query(verifyCoach,verifiedValueCoach);
+        const verifiedPlayer = await connection.promise().query(verifyPlayer,verfiedValuePlayer);
 
-        if(!verifiedCoach[0][0]){
-            throw CustomError.badRequest("Coach invalid")
+        if(!verifiedPlayer[0][0]){
+            throw CustomError.badRequest("Player invalid")
         }
 
-        const verifyOwner = 'SELECT id from users where id = ?' 
-        const verifiedValueOwner = [ownerId]
+        const verifyTeam = 'SELECT id from teams where id = ?' 
+        const verifiedValueTeam = [teamId]
         
 
-        const verifiedOwner = await connection.promise().query(verifyOwner,verifiedValueOwner);
+        const verifiedTeam = await connection.promise().query(verifyTeam,verifiedValueTeam);
 
-        if(!verifiedOwner[0][0]){
-            throw CustomError.badRequest("Creator invalid")
+        if(!verifiedTeam[0][0]){
+            throw CustomError.badRequest("Team invalid")
         }
-    
-        
 
         try {
 
-            const query = ' INSERT INTO teams (name,acronym, logo_url, owner_id, coach_id,category) VALUES (?, ?, ?, ?, ?, ?)';
-            const values = [name, acronym, logoUrl, ownerId, coachId, category]; 
+            const query = ' INSERT INTO tournament_invitations (team_id, tournament_id) VALUES (?, ?);';
+            const values = [teamId, tournamentId]; 
             const [result] = await connection.promise().query<ResultSetHeader>(query,values);
        
             const insertedID = result.insertId;
 
               
             return {
-                status: `Team ${name} created sucesfully and id ${insertedID}`,
+                status: `Team Invitation created sucesfully and id ${insertedID}`,
             }
 
             
@@ -93,8 +137,8 @@ export class TournamentInvitationService{
         }
     }
 
-    public async updateTeam(id:number,newDto: TeamDTO){
-        const verifiedQuery = 'SELECT id from teams where id = ?'
+    public async updateInvitation(id:number,newDto: UpdateTournamentInvitationStatusDTO,playerid: number){
+        const verifiedQuery = 'SELECT * from tournament_invitations where id = ?'
         const verifiedValues = [id]
         
 
@@ -103,13 +147,13 @@ export class TournamentInvitationService{
             throw CustomError.badRequest("Invalid ID")
         }
         try {
-            const { name, acronym, ownerId, coachId, category, logoUrl } = newDto;
-            const query = 'UPDATE teams SET name = ?, acronym = ?, logo_url = ?, owner_id = ?, coach_id = ?, category = ? WHERE id = ? ';
-            const values = [name, acronym, logoUrl, ownerId, coachId, category,id]; 
+            const { status } = newDto;
+            const query = 'UPDATE tournament_invitations SET status = ? WHERE id = ? AND team_id = ? ;';
+            const values = [status,id,playerid]; 
             await connection.promise().query<ResultSetHeader>(query,values);
             
             return {
-                status: `Team #${id} updated sucesfully `,
+                status: `Team Invitation #${id} updated sucesfully `,
             }
 
             
@@ -118,7 +162,7 @@ export class TournamentInvitationService{
         }
     }
 
-    public async deleteTeam(id:number){
+    public async deleteInvitation(id:number){
         const verifiedQuery = 'SELECT id from teams where id = ?'
         const verifiedValues = [id]
         
