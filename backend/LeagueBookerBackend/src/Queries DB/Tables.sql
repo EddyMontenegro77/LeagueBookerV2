@@ -125,6 +125,14 @@ CREATE TABLE friendlyMatches (
 );
 select * from friendlyMatches;
 
+ALTER TABLE friendlyMatches
+ADD COLUMN referee_id INT; 
+
+ALTER TABLE friendlyMatches
+ADD CONSTRAINT fk_referee
+FOREIGN KEY (referee_id) REFERENCES referees(user_id);
+
+
 select fm.*,t1.name as HomeName, t2.name as AwayName from friendlyMatches fm, teams as t1, teams as t2 where fm.id = 2 and home_team_id = t1.id and away_team_id = t2.id;
 
 SELECT 
@@ -156,6 +164,29 @@ CREATE TABLE players (
 );
 select * from players;
 
+CREATE TABLE invitations (
+    id INT AUTO_INCREMENT PRIMARY KEY,     -- ID único para cada invitación
+    team_id INT NOT NULL,                  -- ID del equipo que envía la invitación
+    player_id INT NOT NULL,                -- ID del jugador invitado
+    status ENUM('pending', 'accepted', 'rejected') DEFAULT 'pending', -- Estado de la invitación
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, -- Fecha de creación
+    FOREIGN KEY (team_id) REFERENCES teams(id),  -- Relación con la tabla de equipos
+    FOREIGN KEY (player_id) REFERENCES players(user_id)  -- Relación con la tabla de jugadores
+);
+
+CREATE TABLE tournament_invitations (
+    id INT AUTO_INCREMENT PRIMARY KEY,                -- ID único para cada invitación
+    tournament_id INT NOT NULL,                       -- ID del torneo al que se invita
+    team_id INT NOT NULL,                             -- ID del equipo invitado
+    status ENUM('pending', 'accepted', 'rejected') DEFAULT 'pending', -- Estado de la invitación
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, -- Fecha de creación
+    FOREIGN KEY (tournament_id) REFERENCES tournaments(id) ON DELETE CASCADE, -- Relación con la tabla de torneos
+    FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE -- Relación con la tabla de equipos
+);
+
+
+
+
 CREATE TABLE referees (
     user_id INT PRIMARY KEY,                 -- ID del usuario (referee)
     license_number VARCHAR(255),             -- Número de licencia
@@ -167,7 +198,7 @@ CREATE TABLE referees (
     contact_phone VARCHAR(20),               -- Teléfono de contacto
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
-
+select * from referees;
 
 CREATE TABLE coaches (
     user_id INT PRIMARY KEY,                -- ID del usuario (coach)
@@ -178,6 +209,10 @@ CREATE TABLE coaches (
     contact_phone VARCHAR(20),              -- Teléfono de contacto
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
+
+select * from coaches;
+
+
 
 
 
