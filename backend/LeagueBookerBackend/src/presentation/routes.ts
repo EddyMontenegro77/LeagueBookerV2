@@ -9,6 +9,7 @@ import { TeamsRoutes } from './teams/routes';
 import { TournamentRoutes } from './tournaments/routes';
 import { StageRoutes } from './tournaments/stages/routes';
 import { FriendlyMatchRoutes } from './friendlyMatches/routes';
+import { PlayersRoutes } from './players/routes';
 
 export class AppRoutes {
 
@@ -26,7 +27,7 @@ export class AppRoutes {
     router.use('/api/tournaments', TournamentRoutes.routes)
     router.use('/api/stage',StageRoutes.routes)
     router.use('/api/friendlymatch',FriendlyMatchRoutes.routes)
-
+    router.use('/api/players', PlayersRoutes.routes )
     
     return router;
   }

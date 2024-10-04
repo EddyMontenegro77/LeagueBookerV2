@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { CustomError, NewDTO, TeamDTO} from "../../domain";
+import { CustomError, NewDTO, PlayerDTO, TeamDTO} from "../../domain";
 import {  TeamsService } from "../services";
 
 

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import * as texts from '../../constants/EN/matchEnTexts.json'
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatchsService } from '../../services/matchs.service';
 
 @Component({
@@ -16,7 +16,8 @@ export class MatchComponent {
 
   constructor(
     private route: ActivatedRoute,
-    private matchService: MatchsService
+    private matchService: MatchsService,
+    private router:Router
   ) {}
 
   ngOnInit(): void {
@@ -28,6 +29,10 @@ export class MatchComponent {
   }
 
   startStream(){
+    this.router.navigateByUrl('/broadcast/1')
+  }
 
+  viewStream(){
+    this.router.navigateByUrl('/stream/1')
   }
 }

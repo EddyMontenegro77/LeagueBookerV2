@@ -125,12 +125,59 @@ CREATE TABLE friendlyMatches (
 );
 select * from friendlyMatches;
 
-select fm*,t1.name as HomeName, t2.name as AwayName from friendlyMatches fm, teams as t1, teams as t2 where fm.id = 2 and home_team_id = t1.id and away_team_id = t2.id;
+select fm.*,t1.name as HomeName, t2.name as AwayName from friendlyMatches fm, teams as t1, teams as t2 where fm.id = 2 and home_team_id = t1.id and away_team_id = t2.id;
 
 SELECT 
 fm.id, t1.name as t1name,  t2.name as t2name, t1.logo_url as t1logo,t2.logo_url as t2logo, matchDate, matchTime, location, 
 score_home, score_away, status, winnerId
 FROM friendlyMatches as fm, teams as t1, teams as t2 where home_team_id = t1.id and away_team_id = t2.id
 ORDER BY matchDate, matchTime ;
+
+
+select * from teams;
+
+
+select * from users;
+
+CREATE TABLE players (
+    user_id INT PRIMARY KEY,                -- ID del usuario que corresponde al jugador
+    position ENUM('goalkeeper', 'defender', 'midfielder', 'forward') NOT NULL, -- Posición del jugador
+    nickname VARCHAR(100),
+    shirt_number INT,                       -- Número de camiseta del jugador
+    goals_scored INT DEFAULT 0,             -- Goles anotados por el jugador
+    assists INT DEFAULT 0,                  -- Asistencias realizadas
+    yellow_cards INT DEFAULT 0,             -- Tarjetas amarillas
+    red_cards INT DEFAULT 0,                -- Tarjetas rojas
+    birthdate DATE,                         -- Fecha de nacimiento
+    nationality VARCHAR(100),               -- Nacionalidad del jugador
+    matches_played INT DEFAULT 0,           -- Partidos jugados
+    minutes_played INT DEFAULT 0,           -- Minutos jugados
+    FOREIGN KEY (user_id) REFERENCES users(id) -- Relación con la tabla de usuarios
+);
+select * from players;
+
+CREATE TABLE referees (
+    user_id INT PRIMARY KEY,                 -- ID del usuario (referee)
+    license_number VARCHAR(255),             -- Número de licencia
+    years_of_experience INT,                 -- Años de experiencia como árbitro
+    matches_officiated INT,                  -- Cantidad de partidos arbitrados
+    referee_category ENUM('professional', 'amateur', 'youth'), -- Categoría del árbitro
+    status boolean,                       -- Disponibilidad para oficiar partidos
+    contact_email VARCHAR(255),              -- Email de contacto
+    contact_phone VARCHAR(20),               -- Teléfono de contacto
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+
+CREATE TABLE coaches (
+    user_id INT PRIMARY KEY,                -- ID del usuario (coach)
+    years_of_experience INT,                -- Años de experiencia
+    coaching_style VARCHAR(255),                    -- Estilo de entrenamiento 
+    hierarchy_level ENUM('head_coach', 'assistant_coach'), -- Jerarquía
+    contact_email VARCHAR(255),             -- Email de contacto
+    contact_phone VARCHAR(20),              -- Teléfono de contacto
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
 
 

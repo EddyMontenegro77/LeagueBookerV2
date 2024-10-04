@@ -1,4 +1,4 @@
-import { CustomError, TeamDTO } from "../../domain";
+import { CustomError, PlayerDTO } from "../../domain";
 import connection from "../../data/mysql/mysql-database-connection";
 import { ResultSetHeader } from "mysql2";
 import { StageDTO } from "../../domain/dtos/Tournament/stage/stage.dto";
