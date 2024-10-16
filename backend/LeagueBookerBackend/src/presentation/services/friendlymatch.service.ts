@@ -1,4 +1,4 @@
-import { CustomError, NewDTO } from "../../domain";
+import { CustomError, FriendlyMatchEventDTO, NewDTO } from "../../domain";
 import connection from "../../data/mysql/mysql-database-connection";
 import { ResultSetHeader } from "mysql2";
 import { CreateFriendlyMatchDTO } from "../../domain/dtos/friendlyMatch/create.friendlymatch.dto";
@@ -60,6 +60,40 @@ export class FriendlyMatchService{
 
     }
 
+    public async getEventsOfTheMatch(id:number){
+        try { 
+            const verifiedQuery = `select * from friendly_match_events where match_id = ?;` //TODO falta definir que se necesita en el front
+            const verifiedValues = [id]
+           const [rows] = await connection.promise().query(verifiedQuery,verifiedValues);
+    
+            
+            return {
+                eventsOfMatch: rows
+            }
+       
+        } catch (error) {
+            throw CustomError.internalServer(`${ error }`);
+        }
+
+    }
+
+    public async getEventsofTeam(id:number,match_id :number){
+        try { 
+            const verifiedQuery = `select * from friendly_match_events where match_id = ? and team_id = ?;` //TODO falta definir que se necesita en el front
+            const verifiedValues = [match_id,id]
+           const [rows] = await connection.promise().query(verifiedQuery,verifiedValues);
+    
+            
+            return {
+                eventsOfMatch: rows
+            }
+       
+        } catch (error) {
+            throw CustomError.internalServer(`${ error }`);
+        }
+
+    }
+
     private groupMatchesByDate(matches: any[]) {
 
         const events: any[] = [];
@@ -82,7 +116,127 @@ export class FriendlyMatchService{
         return events;
     }
 
+    public async getStatsofTeam(match_id :number){
+        try { 
+            const verifiedQuery = `SELECT 
+                                        f.id AS match_id,
+                                        f.home_team_id,
+                                        f.away_team_id,
+                                        f.possession_home,
+                                        f.possession_away,
+                                        f.avg_speed_home,
+                                        f.avg_speed_away,
+                                        COUNT(CASE WHEN e.event_type = 'goal' AND e.team_id = f.home_team_id THEN 1 END) AS home_goals,
+                                        COUNT(CASE WHEN e.event_type = 'goal' AND e.team_id = f.away_team_id THEN 1 END) AS away_goals,
+                                        COUNT(CASE WHEN e.event_type = 'yellow_card' AND e.team_id = f.home_team_id THEN 1 END) AS home_yellow_cards,
+                                        COUNT(CASE WHEN e.event_type = 'yellow_card' AND e.team_id = f.away_team_id THEN 1 END) AS away_yellow_cards,
+                                        COUNT(CASE WHEN e.event_type = 'red_card' AND e.team_id = f.home_team_id THEN 1 END) AS home_red_cards,
+                                        COUNT(CASE WHEN e.event_type = 'red_card' AND e.team_id = f.away_team_id THEN 1 END) AS away_red_cards,
+                                        COUNT(CASE WHEN e.event_type = 'corner' AND e.team_id = f.home_team_id THEN 1 END) AS home_corners,
+                                        COUNT(CASE WHEN e.event_type = 'corner' AND e.team_id = f.away_team_id THEN 1 END) AS away_corners,
+                                        COUNT(CASE WHEN e.event_type = 'foul' AND e.team_id = f.home_team_id THEN 1 END) AS home_fouls,
+                                        COUNT(CASE WHEN e.event_type = 'foul' AND e.team_id = f.away_team_id THEN 1 END) AS away_fouls,
+                                        COUNT(CASE WHEN e.event_type = 'offside' AND e.team_id = f.home_team_id THEN 1 END) AS home_offsides,
+                                        COUNT(CASE WHEN e.event_type = 'offside' AND e.team_id = f.away_team_id THEN 1 END) AS away_offsides
+                                    FROM 
+                                        friendlyMatches f
+                                    LEFT JOIN 
+                                        friendly_match_events e ON f.id = e.match_id
+                                    WHERE 
+                                        f.id = ?  -- Reemplaza '?' con el ID del partido
+                                    GROUP BY 
+                                        f.id;` //TODO falta definir que se necesita en el front
+            const verifiedValues = [match_id]
+           const [rows] = await connection.promise().query(verifiedQuery,verifiedValues);
     
+           const matchStats = {
+            homeStats: {
+                goals: rows[0].home_goals,
+                yellow_cards: rows[0].home_yellow_cards,
+                red_cards: rows[0].home_red_cards,
+                corners: rows[0].home_corners,
+                fouls: rows[0].home_fouls,
+                offsides: rows[0].home_offsides,
+                possession: rows[0].possession_home,
+                avg_speed: rows[0].avg_speed_home,
+            },
+            awayStats: {
+                goals: rows[0].away_goals,
+                yellow_cards: rows[0].away_yellow_cards,
+                red_cards: rows[0].away_red_cards,
+                corners: rows[0].away_corners,
+                fouls: rows[0].away_fouls,
+                offsides: rows[0].away_offsides,
+                possession: rows[0].possession_away,
+                avg_speed: rows[0].avg_speed_away,
+            },
+        }; 
+
+            return {
+                statsOfMatch: matchStats
+            }
+       
+        } catch (error) {
+            throw CustomError.internalServer(`${ error }`);
+        }
+
+    }
+
+
+    public async createEvent(eventDTO: FriendlyMatchEventDTO){
+        const { matchId, teamId, playerId, eventType, minute }  = eventDTO;
+     
+        const verifyMatch = 'SELECT id from friendlyMatches where id = ?'
+        const verifiedMatchValue = [matchId]
+        
+
+        const verifiedMatch = await connection.promise().query(verifyMatch,verifiedMatchValue);
+
+        if(!verifiedMatch[0][0]){
+            throw CustomError.badRequest("Match is not a valid Match")
+        }
+
+
+        const verifiedQuery = 'SELECT id,name from teams where id = ?'
+        const verifiedValues = [teamId]
+        
+
+        const verifiedUser = await connection.promise().query(verifiedQuery,verifiedValues);
+
+        if(!verifiedUser[0][0]){
+            throw CustomError.badRequest("Team is not a valid team")
+        }
+
+
+        const verifiedQuery2 = 'SELECT user_id from players where user_id = ?'
+        const verifiedValues2 = [playerId]
+        
+
+        const verifiedUser2 = await connection.promise().query(verifiedQuery2,verifiedValues2);
+
+        if(!verifiedUser2[0][0]){
+            throw CustomError.badRequest("Player is not a valid player")
+        }
+
+        try {
+
+            const query = ' INSERT INTO friendly_match_events (match_id, team_id, player_id, event_type, minute) VALUES (?, ?, ?, ?, ?);';
+            const values = [matchId, teamId, playerId, eventType, minute ];
+            const [result] = await connection.promise().query<ResultSetHeader>(query,values);
+       
+            const insertedID = result.insertId;
+
+              
+
+            return {
+                status: `Event ${eventType} created for match ${verifiedMatch[0][0].id} at minute ${minute}.`,
+            }
+
+            
+        } catch (error) {
+            throw CustomError.internalServer(`${ error }`);
+        }
+    }
 
 
 

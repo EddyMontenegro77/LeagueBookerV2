@@ -25,7 +25,10 @@ export class FriendlyMatchRoutes {
     router.post('/create', controller.createMatch); // Crea una noticia
     router.put('/edit/:id', controller.editMatch); // Edita la noticia
     router.delete('/delete/:id', controller.deleteMatch); // Elimina la noticia
-
+    router.post('/createEvent', controller.createEvent)
+    router.get('/events/:id', controller.getEventOfMatch );
+    router.get('/events/:match_id/:id', controller.getEventOfTeamMatch );
+    router.get('/stats/:match_id', controller.getStatsOfTeamMatch)
 
 
     return router;

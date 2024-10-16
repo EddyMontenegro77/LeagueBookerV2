@@ -67,6 +67,7 @@ CREATE TABLE tournaments (
 ALTER TABLE tournaments
 ADD COLUMN category ENUM('male', 'female', 'mixed') AFTER type;
 
+select * from tournaments;
 
 create table tournaments_stage (
 id int auto_increment primary key,
@@ -164,7 +165,7 @@ CREATE TABLE players (
 );
 select * from players;
 
-CREATE TABLE invitations (
+CREATE TABLE team_invitations (
     id INT AUTO_INCREMENT PRIMARY KEY,     -- ID único para cada invitación
     team_id INT NOT NULL,                  -- ID del equipo que envía la invitación
     player_id INT NOT NULL,                -- ID del jugador invitado
@@ -173,6 +174,9 @@ CREATE TABLE invitations (
     FOREIGN KEY (team_id) REFERENCES teams(id),  -- Relación con la tabla de equipos
     FOREIGN KEY (player_id) REFERENCES players(user_id)  -- Relación con la tabla de jugadores
 );
+
+
+select * from team_invitations;
 
 CREATE TABLE tournament_invitations (
     id INT AUTO_INCREMENT PRIMARY KEY,                -- ID único para cada invitación
@@ -184,7 +188,7 @@ CREATE TABLE tournament_invitations (
     FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE -- Relación con la tabla de equipos
 );
 
-
+select * from tournament_invitations;
 
 
 CREATE TABLE referees (
@@ -212,7 +216,25 @@ CREATE TABLE coaches (
 
 select * from coaches;
 
+CREATE TABLE friendly_match_events (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    match_id INT NOT NULL,               -- ID del partido
+    team_id INT,                         -- ID del equipo (opcional, si aplica)
+    player_id INT,                       -- ID del jugador que participa en el evento
+    event_type ENUM('goal', 'yellow_card', 'red_card', 'free_kick', 'corner', 'foul', 'offside') NOT NULL, -- Tipo de evento
+    minute INT,   -- Minuto en que ocurrió el evento
+    FOREIGN KEY (match_id) REFERENCES friendlyMatches(id), -- SOlo para partidos amistosos??
+    FOREIGN KEY (team_id) REFERENCES teams(id),
+    FOREIGN KEY (player_id) REFERENCES players(user_id)
+);
+ALTER TABLE friendlyMatches
+ADD possession_home DECIMAL(5,2) DEFAULT 0.00,
+ADD possession_away DECIMAL(5,2) DEFAULT 0.00,
+ADD avg_speed_home DECIMAL(5,2) DEFAULT 0.00,
+ADD avg_speed_away DECIMAL(5,2) DEFAULT 0.00;
 
+select * from friendlyMatches;
+select * from friendly_match_events; 
 
 
 

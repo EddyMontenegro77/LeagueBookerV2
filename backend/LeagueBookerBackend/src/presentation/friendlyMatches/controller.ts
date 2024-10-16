@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import { CustomError, NewDTO} from "../../domain";
-import { NewsService } from "../services";
+import { CustomError, FriendlyMatchEventDTO} from "../../domain";
+
 import { FriendlyMatchService } from "../services/friendlymatch.service";
 import { CreateFriendlyMatchDTO } from "../../domain/dtos/friendlyMatch/create.friendlymatch.dto";
 
@@ -39,6 +39,65 @@ export class FriendlyMatchController{
        // return res.status(200).json({"createNew":"a"})
 
     }
+    createEvent = (req: Request, res:Response) =>{
+        const [error,friendlyMatchDTO] = FriendlyMatchEventDTO.create(req.body)
+        
+        if(error) return res.status(400).json({error})
+            
+        this.friendlyMatchService.createEvent(friendlyMatchDTO!).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+
+       // return res.status(200).json({"createNew":"a"})
+
+    }
+
+    getEventOfMatch = (req: Request, res:Response) =>{
+        const id = req.params.id 
+        if(isNaN(Number(id))) return res.status(400).json({"error": "ID invalid"})
+         
+
+        this.friendlyMatchService.getEventsOfTheMatch(Number(id)).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+        //return res.status(200).json({"Get new":"a"})
+
+    }
+    getEventOfTeamMatch = (req: Request, res:Response) =>{
+        const id = req.params.id 
+        const match_id = req.params.match_id
+        if(isNaN(Number(id))) return res.status(400).json({"error": "TeamID invalid"})
+        if(isNaN(Number(match_id))) return res.status(400).json({"error": "MatchID invalid"})
+
+        this.friendlyMatchService.getEventsofTeam(Number(id),Number(match_id)).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+        //return res.status(200).json({"Get new":"a"})
+
+    }
+    
+    getStatsOfTeamMatch = (req: Request, res:Response) =>{
+ 
+        const match_id = req.params.match_id
+
+        if(isNaN(Number(match_id))) return res.status(400).json({"error": "MatchID invalid"})
+
+        this.friendlyMatchService.getStatsofTeam(Number(match_id)).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+        //return res.status(200).json({"Get new":"a"})
+
+    }
+   
+
 
     editMatch = (req: Request, res:Response) =>{
         const id = req.params.id 
