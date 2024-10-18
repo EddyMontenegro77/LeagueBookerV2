@@ -1,3 +1,7 @@
 
 model/training/yolov8x.pt
 model/training/yolov8n.pt
+model/training/FootballEvDetection-3/
+model/training/runs/detect/train
+model/training/runs/detect/train2
+model/training/runs/detect/train3/weights

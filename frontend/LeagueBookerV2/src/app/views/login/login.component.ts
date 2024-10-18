@@ -26,20 +26,14 @@ export class LoginComponent{
   ngOnInit() {
   }
 
-  logIn(){
-
-    // Pasar validaciones
-    if(this.validateData())
-    {
-      // solicitud HTTP para enviar los datos
-      const logInData  = new LogInForm(this.email, this.password)
-      console.log(logInData)
-
+  logIn() {
+    if (this.validateData()) {
+      const logInData = new LogInForm(this.email, this.password);
       this.authService.logIn(logInData).pipe(
         catchError(error => {
           console.error('Login failed', error);
           alert('Error de inicio de sesión. Inténtalo de nuevo.');
-          return of(null); // Return an observable with a default value to handle errors
+          return of(null);
         })
       ).subscribe({
         next: response => {
@@ -53,37 +47,38 @@ export class LoginComponent{
           console.error('Unexpected error occurred');
         }
       });
-
-    }
-    else
-    {
-      // Form invalido
-      console.log('Form invalido')
+    } else {
+      console.log('Form invalido');
     }
   }
 
-  validateData(){
-
+  validateData() {
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!this.email || !this.password) {
       alert('Todos los campos son obligatorios.');
       return false;
     }
-
-    if (!this.EMAIL_REGEX.test(this.email)) {
+    if (!EMAIL_REGEX.test(this.email)) {
       alert('Email no es válido.');
       return false;
     }
-
-    return true
+    return true;
   }
-
 
   loginWithGoogle() {
     console.log('Initiating Google login...');
     this.googleAuthService.initLogin();
+    console.log(this.googleAuthService.getAccessToken)
   }
 
-  logout() {
-    this.googleAuthService.logOut();
+  handleGoogleCallback() {
+    const token = this.googleAuthService.getAccessToken();
+    if (token) {
+      // Handle the token as needed, for example, by sending it to your backend
+      this.authService.setSession(token);
+      this.router.navigate(['/home']);
+    } else {
+      console.error('No access token received');
+    }
   }
 }
