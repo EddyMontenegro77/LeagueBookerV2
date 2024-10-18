@@ -1,8 +1,10 @@
-import { CustomError, PlayerDTO } from "../../domain";
+import { CustomError } from "../../domain";
 import connection from "../../data/mysql/mysql-database-connection";
-import { ResultSetHeader } from "mysql2";
-import { StageDTO } from "../../domain/dtos/Tournament/stage/stage.dto";
+
 import { CreateLeaguenDTO } from "../../domain/dtos/Tournament/LeagueTournament/create.league.dto";
+
+import { RoundRobin } from "../../config/RoundRobin";
+import { DoubleElimination } from "../../config/DoubleElimination";
 
 
 export class LeagueService{
@@ -48,18 +50,20 @@ export class LeagueService{
                     throw CustomError.badRequest(`ID of team #${team} was not accepted`);
                 }
             } // Valida que exista la invitacion y esten aceptados
- 
-            const futureMatches =this.generateLeagueMatches(idTeams,isDoubleRound)
-            
-            //console.log(futureMatches)
-            for(let index = 0; index < futureMatches.length; index++ ){
+            const idString = idTeams.map(num => num.toString());
+
+            const futureMatches = RoundRobin(idTeams,1,false)
+           // console.log(futureMatches)
+           for(let index = 0; index < futureMatches.length; index++ ){
                 const matchesTeam = futureMatches[index];
-                const homeTeam =matchesTeam.home_team
-                const awayTeam =matchesTeam.away_team
+                const homeTeam =matchesTeam.player1
+                const awayTeam =matchesTeam.player2
+                const stage_id = matchesTeam.round
 
 
                 const verifyAccepted = `INSERT INTO leagueMatch (home_team_id, away_team_id, tournament_id, stage_id) VALUES (?, ?, ?, ?)`;
-                const verifiedValues = [homeTeam, awayTeam,tournament_id,"Jornada" + (index+1)];
+                const verifiedValues = [homeTeam, awayTeam,tournament_id,"Jornada " + stage_id];
+                //console.log(verifiedValues)
                 const [result] = await connection.promise().query(verifyAccepted, verifiedValues);
 
                 
@@ -73,32 +77,6 @@ export class LeagueService{
             throw CustomError.internalServer(`${ error }`);
         }
         
-    }
-
-    private generateLeagueMatches(teams:number[], isDoubleRound:boolean) {
-        const matches = [];
-
-        for (let i = 0; i < teams.length; i++) {
-            for (let j = i + 1; j < teams.length; j++) {
-                matches.push({
-                    home_team: teams[i],
-                    away_team: teams[j],
-
-                });
-
-                if (isDoubleRound) {
-                    matches.push({
-                        home_team: teams[j],
-                        away_team: teams[i],
-
-                    });
-                }
-            }
-
-            
-        }
-        
-        return matches;
     }
 
 

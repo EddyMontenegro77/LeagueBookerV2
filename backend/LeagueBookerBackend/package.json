@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  
   "scripts": {
     "dev": "tsnd --respawn --clear src/app.ts",
     "build": "rimraf ./dist && tsc",
@@ -38,6 +39,7 @@
     "mysql2": "^3.11.0",
     "node-fetch": "^3.3.2",
     "nodemailer": "^6.9.15",
+    "tournament-pairings": "^1.5.3",
     "uuid": "^10.0.0"
   }
 }
