@@ -1,10 +1,39 @@
-.my-btn
-{
-    background-color: #FFC107;
-    color: #212121;
+.my-btn {
+  background-color: #FFC107;
+  color: #212121;
 }
 
-.my-btn:active, .my-btn:hover
-{
+.my-btn:active,
+.my-btn:hover {
   background-color: #FFCA28;
+}
+
+.jumbotron {
+  background-image: url('https://trackandturf.com/wp-content/uploads/2023/10/soccer-ball-in-center-of-turf-field.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  padding: 5rem 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.jumbotron::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: -1;
+}
+
+h3 {
+  color: #2E7D32;
+}
+
+.container {
+  max-width: 1200px;
 }

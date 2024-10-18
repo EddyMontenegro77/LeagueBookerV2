@@ -1,14 +1,15 @@
 import { Component } from '@angular/core';
 import * as texts from '../../constants/EN/navbarEnTexts.json';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
-import { NgIf } from '@angular/common';
+import { NgFor, NgIf } from '@angular/common';
 import { Subscription } from 'rxjs';
+import { jwtDecode } from 'jwt-decode';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterModule, NgIf],
+  imports: [RouterModule, NgIf, NgFor],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss']
 })
@@ -16,8 +17,9 @@ export class NavbarComponent {
   texts = texts;
   isLoggedIn = false
   private authSubscription?: Subscription;
+  notifications: {message:string }[] = []
 
-  constructor(private authService:AuthService) { }
+  constructor(private authService:AuthService, private router:Router) { }
 
   ngOnInit() {
     // Suscribirse al estado de autenticación
@@ -28,9 +30,14 @@ export class NavbarComponent {
     );
   }
 
-  ngOnDestroy() {
-    if (this.authSubscription) {
-      this.authSubscription.unsubscribe();
+  goToProfile() {
+    const token = this.authService.getToken();
+    if (token) {
+      const decodedToken: any = jwtDecode(token);
+      const userId = decodedToken.userId;
+      this.router.navigate([`/profile/${userId}`]);
+    } else {
+      console.log('User is not logged in or token is null');
     }
   }
 

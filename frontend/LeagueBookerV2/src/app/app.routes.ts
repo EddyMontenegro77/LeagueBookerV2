@@ -39,7 +39,7 @@ export const routes: Routes = [
   {path:'create/match/:id', component:CreateMatchComponent},
   {path:'edit/match/:id', component:EditMatchComponent},
   {path:'calendar', component:CalendarComponent},
-  {path:'profile', component:ProfileComponent},
+  {path:'profile/:id', component:ProfileComponent},
   {path: 'match/:id', component: MatchComponent},
   {path: 'create/friendly', component: CreateFriendlyComponent},
   {path: 'news/details/:id', component:DetailsComponent},

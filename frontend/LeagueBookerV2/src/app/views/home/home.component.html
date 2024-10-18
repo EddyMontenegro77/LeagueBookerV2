@@ -1,7 +1,46 @@
-<div class="m-4">
-  <h1>Welcome to LeagueBooker</h1>
-  <div class="m-4">
-    <h3>Create your first match</h3>
-    <button class="btn my-btn m-2" routerLink="/create/friendly" routerLinkActive="active">Create Friendly Match</button>
+<div class="container mt-5">
+  <div class="jumbotron text-center bg-light p-5 rounded">
+    <h1 class="display-4">Welcome to LeagueBooker</h1>
+    <p class="lead">The ultimate platform for managing football tournaments, live streaming, and AI-powered match analysis.</p>
+    <br class="my-4">
+    <p>Create, manage, and analyze football tournaments with ease.</p>
+    <button class="btn my-btn btn-lg mt-3" routerLink="/create/friendly" routerLinkActive="active">Create Friendly Match</button>
+  </div>
+
+  <div class="row text-center mt-5">
+    <div class="col-lg-4 mb-4">
+      <i class="bi bi-people-fill display-1 mb-3 text-primary"></i>
+      <h3>User Management</h3>
+      <p>Manage teams, players, coaches, and referees with an intuitive dashboard.</p>
+    </div>
+    <div class="col-lg-4 mb-4">
+      <i class="bi bi-calendar3-fill display-1 mb-3 text-warning"></i>
+      <h3>Schedule Matches</h3>
+      <p>Create and manage tournaments, schedule matches, and update results in real-time.</p>
+    </div>
+    <div class="col-lg-4 mb-4">
+      <i class="bi bi-camera-video-fill display-1 mb-3 text-danger"></i>
+      <h3>Live Streaming</h3>
+      <p>Stream live matches with OBS, Nginx, or third-party platforms like YouTube and Twitch.</p>
+    </div>
+  </div>
+
+  <div class="row text-center mt-5">
+    <div class="col-lg-6 mb-4">
+      <i class="bi bi-bar-chart-fill display-1 mb-3 text-success"></i>
+      <h3>Real-time Stats</h3>
+      <p>Utilize AI and computer vision for automated event detection like goals, fouls, and ball possession.</p>
+    </div>
+    <div class="col-lg-6 mb-4">
+      <i class="bi bi-graph-up display-1 mb-3 text-info"></i>
+      <h3>Performance Analytics</h3>
+      <p>Generate and analyze advanced statistics, including goals, assists, passes, and possession.</p>
+    </div>
+  </div>
+
+  <div class="text-center m-5">
+    <h3>Ready to organize your first tournament?</h3>
+    <p class="lead">Join LeagueBooker and simplify your tournament management today.</p>
+    <button class="btn my-btn btn-lg" routerLink="/register">Get Started Now</button>
   </div>
 </div>

@@ -1,0 +1,22 @@
+.card {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.img-fluid {
+  height: 100%;
+  object-fit: cover; // Asegúrate de que la imagen mantenga la relación de aspecto
+}
+
+.my-btn
+{
+    background-color: #FFC107;
+    margin-left: 1rem;
+    color: #212121;
+}
+
+.my-btn:active, .my-btn:hover
+{
+  background-color: #FFCA28;
+}

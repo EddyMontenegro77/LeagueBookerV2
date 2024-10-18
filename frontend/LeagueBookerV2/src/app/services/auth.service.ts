@@ -28,6 +28,7 @@ export class AuthService {
   setSession(token: string): void {
     localStorage.setItem(this.tokenKey, token);
     this.user = this.decodeToken(token);
+    this.authStatus.next(true);
   }
 
   decodeToken(token: string): User {

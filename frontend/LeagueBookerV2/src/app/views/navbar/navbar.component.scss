@@ -43,3 +43,22 @@
 {
   background-color: #FFCA28;
 }
+
+.dropdown-menu {
+  background-color: #212121;
+  border-radius: 0.5rem;
+}
+
+.dropdown-item {
+  color: #FFFFFF;
+}
+
+.dropdown-item:hover {
+  background-color: #FFC107;
+  color: #212121;
+  cursor: pointer;
+}
+
+.dropdown-item.text-muted {
+  color: #BDBDBD;
+}
