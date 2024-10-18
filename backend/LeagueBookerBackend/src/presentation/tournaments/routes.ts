@@ -21,7 +21,7 @@ export class TournamentRoutes {
     router.post('/create', controller.createTournament); // Crea una noticia
     router.put('/edit/:id', controller.editTournament); // Edita la noticia
     router.delete('/delete/:id', controller.deleteTournament); // Elimina la noticia
-
+    
     
 
     return router;

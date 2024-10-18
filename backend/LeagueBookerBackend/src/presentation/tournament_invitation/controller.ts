@@ -44,6 +44,7 @@ export class TournamentInvitationController{
         const teamid= req.params.teamid
         if(isNaN(Number(id))) res.status(400).json({"error": "ID invalid"})
         if(isNaN(Number(teamid))) res.status(400).json({"error": "Player ID invalid"})
+        
         const [error,updateStatus] = UpdateTournamentInvitationStatusDTO.create(req.body)
 
         if(error) return res.status(400).json({error})

@@ -14,6 +14,7 @@ import { CoachRoutes } from './coaches/routes';
 import { RefereesRoutes } from './referees/routes';
 import { TeamInvitationRoutes } from './team_invitations/routes';
 import { TournamentInvitationRoutes } from './tournament_invitation/routes';
+import { LeagueRoutes } from './tournaments/league/routes';
 
 export class AppRoutes {
 
@@ -36,6 +37,7 @@ export class AppRoutes {
     router.use('/api/referees', RefereesRoutes.routes )
     router.use('/api/teaminvitation', TeamInvitationRoutes.routes )
     router.use('/api/tournamentinvitation', TournamentInvitationRoutes.routes )
+    router.use('/api/league', LeagueRoutes.routes )
 
     return router;
   }

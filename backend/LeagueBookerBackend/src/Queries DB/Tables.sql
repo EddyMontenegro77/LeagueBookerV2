@@ -237,4 +237,71 @@ select * from friendlyMatches;
 select * from friendly_match_events; 
 
 
+select * from tournament_invitations;
 
+
+CREATE TABLE leagueMatch (
+    id INT AUTO_INCREMENT PRIMARY KEY,         -- Unique ID for each match
+    home_team_id INT NOT NULL,                 -- ID of the home team
+    away_team_id INT NOT NULL,                 -- ID of the away team
+    matchDate DATE,                            -- Date of the match
+    matchTime VARCHAR(255),                    -- Time of the match
+    location VARCHAR(255),                     -- Match location
+    score_home INT DEFAULT 0,                  -- Home team score
+    score_away INT DEFAULT 0,                  -- Away team score
+    tournament_id int not null,
+	stage_id varchar(255) NOT NULL, 
+    status ENUM('scheduled', 'in_progress', 'finished', 'cancelled') DEFAULT 'scheduled',  -- Match status
+    winnerId INT,                              -- ID of the winning team
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  -- Creation timestamp
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- Update timestamp
+    FOREIGN KEY (home_team_id) REFERENCES teams(id),  -- Foreign key for home team
+    FOREIGN KEY (away_team_id) REFERENCES teams(id),  -- Foreign key for away team
+    foreign key (tournament_id) references tournaments(id),
+    CHECK (winnerId IS NULL OR winnerId IN (home_team_id, away_team_id))  -- Ensure winnerId is either home or away team
+);
+select * from leagueMatch;
+
+CREATE TABLE league_match_events (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    match_id INT NOT NULL,               -- ID del partido
+    team_id INT,                         -- ID del equipo (opcional, si aplica)
+    player_id INT,                       -- ID del jugador que participa en el evento
+    event_type ENUM('goal', 'yellow_card', 'red_card', 'free_kick', 'corner', 'foul', 'offside') NOT NULL, -- Tipo de evento
+    minute INT,   -- Minuto en que ocurrió el evento
+    FOREIGN KEY (match_id) REFERENCES leagueMatch(id), -- SOlo para partidos amistosos??
+    FOREIGN KEY (team_id) REFERENCES teams(id),
+    FOREIGN KEY (player_id) REFERENCES players(user_id)
+);
+
+CREATE TABLE eliminationMatch (
+    id INT AUTO_INCREMENT PRIMARY KEY,         -- Unique ID for each match
+    home_team_id INT NOT NULL,                 -- ID of the home team
+    away_team_id INT NOT NULL,                 -- ID of the away team
+    matchDate DATE,                            -- Date of the match
+    matchTime VARCHAR(255),                    -- Time of the match
+    location VARCHAR(255),                     -- Match location
+    score_home INT DEFAULT 0,                  -- Home team score
+    score_away INT DEFAULT 0,                  -- Away team score
+    status ENUM('scheduled', 'in_progress', 'finished', 'cancelled') DEFAULT 'scheduled',  -- Match status
+	stage_id INT NOT NULL, 
+    winnerId INT,                              -- ID of the winning team
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  -- Creation timestamp
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- Update timestamp
+    FOREIGN KEY (home_team_id) REFERENCES teams(id),  -- Foreign key for home team
+    FOREIGN KEY (away_team_id) REFERENCES teams(id),  -- Foreign key for away team
+    foreign key (stage_id) references tournaments_stage(id),
+    CHECK (winnerId IS NULL OR winnerId IN (home_team_id, away_team_id))  -- Ensure winnerId is either home or away team
+);
+
+CREATE TABLE elimination_match_events (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    match_id INT NOT NULL,               -- ID del partido
+    team_id INT,                         -- ID del equipo (opcional, si aplica)
+    player_id INT,                       -- ID del jugador que participa en el evento
+    event_type ENUM('goal', 'yellow_card', 'red_card', 'free_kick', 'corner', 'foul', 'offside') NOT NULL, -- Tipo de evento
+    minute INT,   -- Minuto en que ocurrió el evento
+    FOREIGN KEY (match_id) REFERENCES eliminationMatch(id), -- SOlo para partidos amistosos??
+    FOREIGN KEY (team_id) REFERENCES teams(id),
+    FOREIGN KEY (player_id) REFERENCES players(user_id)
+);

@@ -137,23 +137,34 @@ export class TournamentInvitationService{
         }
     }
 
-    public async updateInvitation(id:number,newDto: UpdateTournamentInvitationStatusDTO,playerid: number){
-        const verifiedQuery = 'SELECT * from tournament_invitations where id = ?'
-        const verifiedValues = [id]
+    public async updateInvitation(tournamentid:number,newDto: UpdateTournamentInvitationStatusDTO,teamid: number){
+        const verifiedQuery = 'SELECT * from tournament_invitations where tournament_id = ?'
+        const verifiedValues = [tournamentid]
         
 
         const verifiedUser = await connection.promise().query(verifiedQuery,verifiedValues);
         if(!verifiedUser[0][0]){
-            throw CustomError.badRequest("Invalid ID")
+            throw CustomError.badRequest("Invalid Tournament ID")
         }
+
+        const verifiedQuery2 = 'SELECT * from tournament_invitations where team_id = ?'
+        const verifiedValues2 = [teamid]
+        
+
+        const verifiedUser2 = await connection.promise().query(verifiedQuery2,verifiedValues2);
+        if(!verifiedUser2[0][0]){
+            throw CustomError.badRequest("Invalid Team ID")
+        }
+
+
         try {
             const { status } = newDto;
-            const query = 'UPDATE tournament_invitations SET status = ? WHERE id = ? AND team_id = ? ;';
-            const values = [status,id,playerid]; 
+            const query = 'UPDATE tournament_invitations SET status = ? WHERE tournament_id = ? AND team_id = ? ;';
+            const values = [status,tournamentid,teamid]; 
             await connection.promise().query<ResultSetHeader>(query,values);
             
             return {
-                status: `Team Invitation #${id} updated sucesfully `,
+                status: `Team Invitation updated sucesfully `,
             }
 
             
