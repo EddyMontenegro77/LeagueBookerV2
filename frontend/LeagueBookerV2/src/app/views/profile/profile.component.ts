@@ -16,14 +16,14 @@ import { apiEnvironment } from '../../environments/apiEnvironment';
   styleUrls: ['./profile.component.scss'],
 })
 export class ProfileComponent implements OnInit {
-  user: UserProfile | null = null;
+  user: UserProfile = new UserProfile('','','','');
   errorMessage: string | null = null;
 
   constructor(private usersService: UsersService, private route: ActivatedRoute) {}
 
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id') || '';
-    this.usersService
+    this.usersService  
       .getUserById(id)
       .pipe(
         catchError((error) => {
@@ -32,8 +32,10 @@ export class ProfileComponent implements OnInit {
           return of(null); // Devuelve null en caso de error
         })
       )
-      .subscribe((data) => {
-        this.user = data ? data.user : null; // Ajusta según el formato de tu respuesta
+      .subscribe((data:any) => {
+
+        this.user = data.user  // Ajusta según el formato de tu respuesta
+        this.user.image = `${apiEnvironment.apiUrl}/images/perfil/${data.user.image}`  
       });
   }
 }
