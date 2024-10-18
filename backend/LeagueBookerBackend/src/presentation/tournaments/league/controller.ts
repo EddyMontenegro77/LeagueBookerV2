@@ -40,7 +40,19 @@ export class LeagueController{
 
     }
 
+    getLeagueMatches = (req: Request, res:Response) =>{
+        const id = req.params.id 
+        if(isNaN(Number(id))) res.status(400).json({"error": "ID invalid"})
+  
+        this.leagueService.getLeagueMatches(Number(id)).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
 
+       // return res.status(200).json({"createNew":"a"})
+
+    }
 
 
     

@@ -12,20 +12,38 @@ export class LeagueService{
     constructor(){}
 
 
-    public async getStagesofTournament(id:number){
+    public async getLeagueMatches(id:number){
         try { 
-            const verifiedQuery = 'SELECT * from tournaments_stage where id_tournament = ?' //TODO falta definir que se necesita en el front
+            const verifiedQuery = 'SELECT * from leagueMatch where tournament_id = ?' //TODO falta definir que se necesita en el front
+
             const verifiedValues = [id]
             
             
-            const result = await connection.promise().query(verifiedQuery,verifiedValues);
-            const myStages = result[0]
+            const [result] = await connection.promise().query(verifiedQuery,verifiedValues);
+            const myMatches = result[0]
 
-            if(!myStages){
+            if(!myMatches){
                 throw CustomError.badRequest("ID Not found")
             }
+            const matches = result as any[]; // Asegurar el tipo
+
+            const groupedMatches = matches.reduce((acc, match) => {
+                const stage = match.stage_id;
+            
+                if (!acc[stage]) {
+                    acc[stage] = []; // Inicializa el arreglo si no existe
+                }
+            
+                acc[stage].push(match); // Agrega el partido al grupo correspondiente
+                return acc;
+            }, {});
+
+            
+   
+
+
             return {
-                stages: myStages
+                mathches: groupedMatches
             }
        
         } catch (error) {

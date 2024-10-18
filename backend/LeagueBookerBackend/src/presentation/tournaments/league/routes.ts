@@ -21,7 +21,8 @@ export class LeagueRoutes {
     router.get('/prueba', controller.prueba );
  
     router.post('/create', controller.createLeagueMatches); // Crea los valores?
-    
+    router.get('/:id',  controller.getLeagueMatches); // Obtiene los valores?
+
 
 
     

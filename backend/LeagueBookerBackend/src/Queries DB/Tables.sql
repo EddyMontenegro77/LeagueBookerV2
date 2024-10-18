@@ -260,7 +260,10 @@ CREATE TABLE leagueMatch (
     foreign key (tournament_id) references tournaments(id),
     CHECK (winnerId IS NULL OR winnerId IN (home_team_id, away_team_id))  -- Ensure winnerId is either home or away team
 );
+drop table leagueMatch;
 select * from leagueMatch;
+SELECT * from leagueMatch where tournament_id = 15;
+
 
 CREATE TABLE league_match_events (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -273,6 +276,8 @@ CREATE TABLE league_match_events (
     FOREIGN KEY (team_id) REFERENCES teams(id),
     FOREIGN KEY (player_id) REFERENCES players(user_id)
 );
+
+drop table league_match_events;
 
 CREATE TABLE eliminationMatch (
     id INT AUTO_INCREMENT PRIMARY KEY,         -- Unique ID for each match
