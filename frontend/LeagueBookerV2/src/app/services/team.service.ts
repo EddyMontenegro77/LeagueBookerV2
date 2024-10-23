@@ -5,6 +5,7 @@ import { TeamForm } from '../models/teams/team.model';
 import { UploadResponse } from '../models/uploads/uploads-response.model';
 import { map, switchMap } from 'rxjs';
 import { TeamResponseForm } from '../models/teams/team-response.model';
+import { TeamInvitationForm } from '../models/teams/tem-invitation.model';
 
 @Injectable({
   providedIn: 'root'
@@ -67,5 +68,12 @@ export class TeamService {
 
   searchTeams(tournamentName:string){
     return this.http.get(`${this.apiUrl}/teams/search/${tournamentName}`)
+  }
+
+  searchPlayers(playerName:string){
+    return this.http.get(`${this.apiUrl}/players/search/${playerName}`)
+  }
+  makeTeamPlayerInvitation(invitation:TeamInvitationForm){
+    return this.http.post(`${this.apiUrl}/teaminvitation/create`,invitation)
   }
 }

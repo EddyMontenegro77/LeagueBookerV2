@@ -69,6 +69,8 @@ ADD COLUMN category ENUM('male', 'female', 'mixed') AFTER type;
 
 select * from tournaments;
 
+SELECT * FROM tournaments WHERE name LIKE CONCAT('%', 'Cha', '%');
+
 create table tournaments_stage (
 id int auto_increment primary key,
 id_tournament int,
@@ -165,6 +167,14 @@ CREATE TABLE players (
 );
 select * from players;
 
+select id,name,nickname from users, players where user_id = users.id and name like concat ('%', 'Magic', '%') or nickname like concat('%', 'Magic', '%');
+
+SELECT u.id, u.name, p.nickname 
+FROM users u 
+JOIN players p ON u.id = p.user_id 
+WHERE u.name LIKE CONCAT('%', 'Diego', '%') 
+   OR p.nickname LIKE CONCAT('%', 'Magic', '%');
+   
 CREATE TABLE team_invitations (
     id INT AUTO_INCREMENT PRIMARY KEY,     -- ID único para cada invitación
     team_id INT NOT NULL,                  -- ID del equipo que envía la invitación

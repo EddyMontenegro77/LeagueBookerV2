@@ -29,6 +29,32 @@ export class PlayerService{
 
       
     }
+    public async searchPlayer(id:string){
+        try { 
+            const verifiedQuery = `SELECT u.id, u.name, p.nickname 
+                                    FROM users u 
+                                    JOIN players p ON u.id = p.user_id 
+                                    WHERE u.name LIKE CONCAT('%', ?, '%') 
+                                    OR p.nickname LIKE CONCAT('%', ?, '%');`
+
+
+            const verifiedValues = [id,id]
+            
+            
+            const result = await connection.promise().query(verifiedQuery,verifiedValues);
+            const myPlayer = result[0]
+
+
+            return {
+                players: myPlayer
+            }
+       
+        } catch (error) {
+            throw CustomError.internalServer(`${ error }`);
+        }
+
+      
+    }
 
     public async getPlayers(){
         try { 

@@ -5,6 +5,8 @@ import { TeamService } from '../../../services/team.service';
 import { CommonModule } from '@angular/common';
 import { apiEnvironment } from '../../../environments/apiEnvironment';
 import { FormsModule } from '@angular/forms';
+import { TeamInvitationForm } from '../../../models/teams/tem-invitation.model';
+
 
 @Component({
   selector: 'app-team',
@@ -73,9 +75,13 @@ export class TeamComponent {
   searchPlayers(): void {
     if (this.playerSearch) {
       const searchTerm = this.playerSearch.toLowerCase();
-      this.searchResults = this.dummyPlayers.filter(player =>
-        player.name.toLowerCase().includes(searchTerm)
-      );
+      
+      this.teamService.searchPlayers(searchTerm).subscribe((response:any)=>{
+        console.log(response.players)
+        this.searchResults = response.players
+
+      })
+
     } else {
       this.searchResults = [];
     }
@@ -93,6 +99,20 @@ export class TeamComponent {
   }
 
   invitePlayer(playerId: number): void {
+    this.route.params.subscribe(params => {
+      const id = params['id'];
+      const invitation = new TeamInvitationForm(playerId,Number(id))
+
+      this.teamService.makeTeamPlayerInvitation(invitation).subscribe((response:any)=>{
+        alert(response.status)
+      }, (error) =>{
+        const msgError = error.error
+        alert(msgError.error);
+        console.error(error.error)
+      })
+
+
+    });
     console.log(`Inviting player with ID: ${playerId}`);
 
   }

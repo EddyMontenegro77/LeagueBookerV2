@@ -24,7 +24,7 @@ export class PlayersRoutes {
     router.post('/create', controller.createPlayer); // Crea una noticia
     router.put('/edit/:id', controller.editPlayer); // Edita la noticia
     router.delete('/delete/:id', controller.deletePlayer); // Elimina la noticia
-
+    router.get('/search/:search',controller.searchPlayer)
 
 
     return router;

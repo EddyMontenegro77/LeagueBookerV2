@@ -97,5 +97,17 @@ export class PlayersController{
 
     }
    
+    searchPlayer = (req: Request, res:Response) =>{
+        const id = req.params.search
+         
+
+        this.playerService.searchPlayer(id).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+        //return res.status(200).json({"Get new":"a"})
+
+    }
 
 }
