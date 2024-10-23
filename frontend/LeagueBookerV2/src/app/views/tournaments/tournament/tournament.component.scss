@@ -1,10 +1,12 @@
-.my-btn
-{
-    background-color: #FFC107;
-    color: #212121;
+.my-btn {
+  background-color: #FFC107;
+  color: #212121;
 }
 
-.my-btn:active, .my-btn:hover
-{
+.my-btn:active, .my-btn:hover {
   background-color: #FFCA28;
+}
+.card-title {
+  font-weight: bold;
+  color: #2e7d32;
 }

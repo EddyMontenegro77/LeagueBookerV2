@@ -1,21 +1,22 @@
 <div class="container mt-4">
   <div class="d-flex justify-content-between mb-4">
-    <h1>{{texts.title}}</h1>
-    <button class="btn my-btn" routerLink="/create/tournament" routerLinkActive="active">{{texts.createTournament}}</button>
+    <h1>{{ texts.title }}</h1>
+    <button class="btn my-btn" routerLink="/create/tournament" routerLinkActive="active">{{ texts.createTournament }}</button>
   </div>
 
   <div class="row mb-4">
-    <div class="col-md-4">
-      <input type="text" class="form-control" placeholder="{{ texts.searchPlaceholder }}" [(ngModel)]="searchValue" (input)="search()" />
+    <div class="col-md-4 d-flex">
+      <input type="text" class="form-control me-2" placeholder="{{ texts.searchPlaceholder }}" [(ngModel)]="searchValue" />
+      <button class="btn my-btn" (click)="search()">{{ texts.search }}</button>
     </div>
   </div>
 
   <div class="row">
     <div class="col-md-4 mb-3" *ngFor="let tournament of filteredTournaments">
       <div class="card mb-3 shadow-sm">
-        <img [src]="tournament.logo_url" class="card-img-top card-img-custom" alt="{{tournament.name}}">
+        <img [src]="tournament.logo_url" class="card-img-top card-img-custom" alt="{{ tournament.name }}">
         <div class="card-body">
-          <h5 class="card-title">{{tournament.name}}</h5>
+          <h5 class="card-title">{{ tournament.name }}</h5>
           <button class="btn my-btn" (click)="goToTournament(tournament.id)">View Details</button>
         </div>
       </div>
@@ -30,7 +31,7 @@
         </a>
       </li>
       <li class="page-item" *ngFor="let page of totalPages()" [class.active]="page === currentPage">
-        <a class="page-link" (click)="onPageChange(page)">{{page}}</a>
+        <a class="page-link" (click)="onPageChange(page)">{{ page }}</a>
       </li>
       <li class="page-item" [class.disabled]="currentPage == totalPages().length">
         <a class="page-link" (click)="onPageChange(currentPage + 1)" aria-label="Next">

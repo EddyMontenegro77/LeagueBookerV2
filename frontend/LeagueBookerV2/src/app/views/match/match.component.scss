@@ -1,16 +1,28 @@
-.my-btn
-{
-    background-color: #FFC107;
-    color: #212121;
+.my-btn {
+  background-color: #FFC107;
+  color: #212121;
 }
 
-.my-btn:active, .my-btn:hover
-{
+.my-btn:active,
+.my-btn:hover {
   background-color: #FFCA28;
 }
 
-.stream-btn
-{
+.stream-btn {
   width: 10rem;
   height: 3rem;
+}
+
+.card {
+  border: none;
+}
+
+.card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.card-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #e9ecef;
 }

@@ -1,37 +1,104 @@
 import { Component } from '@angular/core';
-import * as texts from '../../../constants/EN/teamEnTexts.json'
+import * as texts from '../../../constants/EN/teamEnTexts.json';
 import { ActivatedRoute } from '@angular/router';
 import { TeamService } from '../../../services/team.service';
 import { CommonModule } from '@angular/common';
 import { apiEnvironment } from '../../../environments/apiEnvironment';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-team',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './team.component.html',
-  styleUrl: './team.component.scss'
+  styleUrls: ['./team.component.scss'],
 })
 export class TeamComponent {
   texts = texts;
   team: any = {};
+  currentCompetitions: any[] = [];
+  allCompetitions: any[] = [];
+  playerSearch: string = '';
+  coachSearch: string = '';
+  searchResults: any[] = [];
+  coachResults: any[] = [];
+  dummyPlayers = [
+    { id: 1, name: 'Lionel Messi' },
+    { id: 2, name: 'Cristiano Ronaldo' },
+    { id: 3, name: 'Neymar Jr' },
+    { id: 4, name: 'Kylian Mbappé' },
+    { id: 5, name: 'Kevin De Bruyne' },
+  ];
+  dummyCoaches = [
+    { id: 1, name: 'Pep Guardiola' },
+    { id: 2, name: 'Jürgen Klopp' },
+    { id: 3, name: 'Zinedine Zidane' },
+    { id: 4, name: 'Carlo Ancelotti' },
+    { id: 5, name: 'Thomas Tuchel' },
+  ];
 
-  constructor(
-    private route: ActivatedRoute,
-    private teamService: TeamService
-  ) {}
+  constructor(private route: ActivatedRoute, private teamService: TeamService) {}
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id') || '';
 
-    this.teamService.getTeamById(id).subscribe((data:any) => {
-      console.log(data)
-      this.team = data.team;
-      this.team.logo_url =`${apiEnvironment.apiUrl}/images/team/${data.team.logo_url}`
-      console.log(this.team)
+    this.teamService.getTeamById(id).subscribe(
+      (data: any) => {
+        this.team = data.team;
+        this.team.logo_url = `${apiEnvironment.apiUrl}/images/team/${data.team.logo_url}`;
+      },
+      (error) => {
+        console.log(error);
+      }
+    );
 
-    },error=>{
-      console.log(error)
-    });
+    this.currentCompetitions = [
+      { name: 'Premier League', startDate: '2024-08-01' },
+      { name: 'La Liga', startDate: '2024-09-10' },
+    ];
+
+    this.team.players = [
+      { id: 1, name: 'Player 1' },
+      { id: 2, name: 'Player 2' },
+    ];
+
+    this.allCompetitions = [
+      { name: 'Champions League', startDate: '2023-09-14' },
+      { name: 'Europa League', startDate: '2023-09-15' },
+      { name: 'World Cup', startDate: '2024-06-14' },
+      // Add more competitions as needed
+    ];
+  }
+
+  searchPlayers(): void {
+    if (this.playerSearch) {
+      const searchTerm = this.playerSearch.toLowerCase();
+      this.searchResults = this.dummyPlayers.filter(player =>
+        player.name.toLowerCase().includes(searchTerm)
+      );
+    } else {
+      this.searchResults = [];
+    }
+  }
+
+  searchCoaches(): void {
+    if (this.coachSearch) {
+      const searchTerm = this.coachSearch.toLowerCase();
+      this.coachResults = this.dummyCoaches.filter(coach =>
+        coach.name.toLowerCase().includes(searchTerm)
+      );
+    } else {
+      this.coachResults = [];
+    }
+  }
+
+  invitePlayer(playerId: number): void {
+    console.log(`Inviting player with ID: ${playerId}`);
+
+  }
+
+  inviteCoach(coachId: number): void {
+    console.log(`Inviting coach with ID: ${coachId}`);
+
   }
 }

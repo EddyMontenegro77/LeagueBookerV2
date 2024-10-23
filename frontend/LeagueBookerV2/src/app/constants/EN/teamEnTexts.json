@@ -4,7 +4,13 @@
   "acronym": "Acronym",
   "category": "Category",
   "coach": "Coach",
-  "owner" : "Owner",
-  "logoUrl": "Logo URL"
-
+  "owner": "Owner",
+  "searchPlayerTitle": "Search Player to Invite",
+  "playerSearchPlaceholder": "Enter player name...",
+  "searchButton": "Search",
+  "inviteButton": "Invite",
+  "searchCoachTitle": "Search Coach to Invite",
+  "coachSearchPlaceholder": "Enter coach name...",
+  "allCompetitionsTitle": "All Competitions",
+  "currentCompetitionsTitle": "Current Competitions"
 }

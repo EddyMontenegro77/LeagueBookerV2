@@ -1,15 +1,27 @@
 <div class="container mt-4">
-  <div class="row">
-    <div class="col-md-6">
-      <h3>{{ texts.matchInfoTitle }}</h3>
-      <p><strong>{{ texts.homeTeam }}:</strong> {{ match.HomeName }}</p>
-      <p><strong>{{ texts.awayTeam }}:</strong> {{ match.AwayName }}</p>
-      <p><strong>{{ texts.location }}:</strong> {{ match.location }}</p>
-      <p><strong>{{ texts.startTime }}:</strong> {{ match.matchDate}} - {{ match.matchTime }}</p>
-      <p><strong>{{ texts.score }}:</strong> {{ match.score_home }} - {{ match.score_away }}</p>
-      <p><strong>{{ texts.status }}:</strong> {{ match.status }}</p>
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header text-center">
+          <h3>{{ texts.matchInfoTitle }}</h3>
+        </div>
+        <div class="card-body">
+          <p><strong>{{ texts.homeTeam }}:</strong> {{ match.HomeName }}</p>
+          <p><strong>{{ texts.awayTeam }}:</strong> {{ match.AwayName }}</p>
+          <p><strong>{{ texts.location }}:</strong> {{ match.location }}</p>
+          <p><strong>{{ texts.startTime }}:</strong> {{ match.matchDate }} - {{ match.matchTime }}</p>
+          <p><strong>{{ texts.score }}:</strong> {{ match.score_home }} - {{ match.score_away }}</p>
+          <p><strong>{{ texts.status }}:</strong> {{ match.status }}</p>
+        </div>
+        <div class="card-footer text-center">
+          <button class="btn my-btn stream-btn me-2" (click)="startStream()">
+            <i class="bi bi-play-circle"></i> {{ texts.startStream }}
+          </button>
+          <button class="btn my-btn stream-btn" (click)="viewStream()">
+            <i class="bi bi-eye"></i> {{ texts.viewStream }}
+          </button>
+        </div>
+      </div>
     </div>
-    <button class="btn my-btn stream-btn" (click)="startStream()">{{texts.startStream}}</button>
-    <button class="btn my-btn stream-btn" (click)="viewStream()">View Stream</button>
   </div>
 </div>

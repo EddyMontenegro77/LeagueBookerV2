@@ -33,8 +33,8 @@
 .page-item.disabled .page-link {
   pointer-events: none;
   cursor: default;
-  background-color: #BDBDBD; /* Color gris claro para deshabilitado */
-  border-color: #BDBDBD; /* Color gris claro para deshabilitado */
+  background-color: #BDBDBD;
+  border-color: #BDBDBD;
 }
 
 .page-link {
@@ -47,15 +47,15 @@
 }
 
 .page-item.active .page-link {
-  background-color: #FFC107; /* Color verde oscuro para la página activa */
+  background-color: #FFC107;
   color: #FFFFFF;
 }
 
 .card-img-custom {
-  height: 200px; /* Ajusta este valor según lo que necesites */
+  height: 200px;
   width: 100%;
-  object-fit: fit; /* Esto recorta la imagen para llenar el espacio */
-  border-radius: 5px 5px 0 0; /* Redondea las esquinas superiores para que coincidan con la card */
+  object-fit: fit;
+  border-radius: 5px 5px 0 0;
 }
 
 .card-body {
@@ -65,10 +65,10 @@
 }
 
 h5.card-title {
-  font-size: 1.25rem; /* Ajusta el tamaño del texto si es necesario */
+  font-size: 1.25rem;
   margin-bottom: 1rem;
 }
 
 .btn-w {
-  width: 100%; /* Botón toma el 100% del ancho dentro de la card */
+  width: 100%;
 }

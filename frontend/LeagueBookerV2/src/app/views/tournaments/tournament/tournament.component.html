@@ -1,25 +1,37 @@
 <div class="container mt-4">
-  <div class="row">
+  <div class="d-flex justify-content-between mb-4">
+    <h1>{{ texts.tournamentTitle }}</h1>
+  </div>
+
+  <div class="row mb-4">
     <div class="col-md-6">
-      <h3>{{ texts.tournamentTitle }}</h3>
-      <p><strong>{{ texts.name }}:</strong> {{ tournament.Tname }}</p>
-      <p><strong>{{ texts.type }}:</strong> {{ tournament.type }}</p>
-      <p><strong>{{ texts.category }}:</strong> {{ tournament.category }}</p>
-      <p><strong>{{ texts.startDate }}:</strong> {{ tournament.start_date }}</p>
-      <p><strong>{{ texts.endDate }}:</strong> {{ tournament.end_date }}</p>
-      <p><strong>{{ texts.location }}:</strong> {{ tournament.location }}</p>
-      <p><strong>{{ texts.owner }}:</strong> {{ tournament.Oname }}</p>
-      <p *ngIf="tournament.logo_url">
-        <img [src]="tournament.logo_url" alt="{{ tournament.name }} logo" class="img-fluid"/>
-      </p>
+      <div class="card shadow-lg mb-4 p-3">
+        <h3 class="card-title mb-4">{{ texts.tournamentTitle }}</h3>
+        <p><strong>{{ texts.name }}:</strong> {{ tournament.Tname }}</p>
+        <p><strong>{{ texts.type }}:</strong> {{ tournament.type }}</p>
+        <p><strong>{{ texts.category }}:</strong> {{ tournament.category }}</p>
+        <p><strong>{{ texts.startDate }}:</strong> {{ tournament.start_date }}</p>
+        <p><strong>{{ texts.endDate }}:</strong> {{ tournament.end_date }}</p>
+        <p><strong>{{ texts.location }}:</strong> {{ tournament.location }}</p>
+        <p><strong>{{ texts.owner }}:</strong> {{ tournament.Oname }}</p>
+        <p *ngIf="tournament.logo_url">
+          <img [src]="tournament.logo_url" alt="{{ tournament.name }} logo" class="img-fluid rounded shadow" />
+        </p>
+      </div>
     </div>
 
     <div class="col-md-6">
-      <form (submit)="searchTeam()">
-        <h3>{{ texts.searchTitle }}</h3>
+      <form (submit)="searchTeam()" class="card shadow-lg mb-4 p-3">
+        <h3 class="card-title">{{ texts.searchTitle }}</h3>
         <div class="mb-3">
-          <label for="teamName">{{ texts.teamSearchLabel }}</label>
-          <input type="text" id="teamName" class="form-control" [(ngModel)]="teamName" name="teamName" [placeholder]="texts.teamSearchPlaceholder">
+          <input
+            type="text"
+            id="teamName"
+            class="form-control"
+            [(ngModel)]="teamName"
+            name="teamName"
+            [placeholder]="texts.teamSearchPlaceholder"
+          />
         </div>
         <button type="submit" class="btn my-btn">{{ texts.searchButton }}</button>
       </form>
@@ -29,10 +41,94 @@
         <ul class="list-group">
           <li *ngFor="let result of searchResults" class="list-group-item d-flex justify-content-between">
             {{ result.name }}
-            <button class="btn btn-sm my-btn" (click)="addTeam(result.id)">{{ texts.addButton }}</button>
+            <button class="btn btn-sm btn-success" (click)="addTeam(result.id)">{{ texts.addButton }}</button>
           </li>
         </ul>
       </div>
+    </div>
+  </div>
+
+  <!-- Invite Referees Section -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <div class="card shadow-lg mb-4 p-3">
+        <form (submit)="searchReferee()" class="mb-4">
+          <h3 class="card-title">{{ texts.inviteRefereeTitle }}</h3>
+          <div class="mb-3">
+            <input
+              type="text"
+              id="refereeName"
+              class="form-control"
+              [(ngModel)]="refereeName"
+              name="refereeName"
+              [placeholder]="texts.refereeSearchPlaceholder"
+            />
+          </div>
+          <button type="submit" class="btn my-btn">{{ texts.searchButton }}</button>
+        </form>
+
+        <div *ngIf="refereeResults.length > 0" class="mt-4">
+          <h5>{{ texts.refereeResultsTitle }}</h5>
+          <ul class="list-group">
+            <li *ngFor="let referee of refereeResults" class="list-group-item d-flex justify-content-between">
+              {{ referee.name }}
+              <button class="btn btn-sm btn-success" (click)="inviteReferee(referee.id)">{{ texts.inviteButton }}</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tournament Standings Section -->
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <div class="card shadow-lg mb-4 p-3">
+        <h3 class="card-title">{{ texts.standingsTitle }}</h3>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>{{ texts.position }}</th>
+              <th>{{ texts.teamName }}</th>
+              <th>{{ texts.points }}</th>
+              <th>{{ texts.gamesPlayed }}</th>
+              <th>{{ texts.wins }}</th>
+              <th>{{ texts.losses }}</th>
+              <th>{{ texts.draws }}</th>
+              <th>{{ texts.goalsFor }}</th>
+              <th>{{ texts.goalsAgainst }}</th>
+              <th>{{ texts.goalDifference }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let standing of tournament.standings">
+              <td>{{ standing.position }}</td>
+              <td>{{ standing.teamName }}</td>
+              <td>{{ standing.points }}</td>
+              <td>{{ standing.gamesPlayed }}</td>
+              <td>{{ standing.wins }}</td>
+              <td>{{ standing.losses }}</td>
+              <td>{{ standing.draws }}</td>
+              <td>{{ standing.goalsFor }}</td>
+              <td>{{ standing.goalsAgainst }}</td>
+              <td>{{ standing.goalDifference }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Tournament Teams Section -->
+  <div class="card shadow-lg mb-4">
+    <div class="card-body">
+      <h3 class="card-title">{{ texts.tournamentTeamsTitle }}</h3>
+      <ul class="list-group">
+        <li *ngFor="let team of tournament.teams" class="list-group-item">
+          {{ team.name }} (ID: {{ team.id }})
+        </li>
+      </ul>
     </div>
   </div>
 </div>

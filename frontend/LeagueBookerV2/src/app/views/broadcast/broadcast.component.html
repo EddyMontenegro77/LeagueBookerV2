@@ -1,17 +1,19 @@
-<div>
-    <!-- Video Elemento para mostrar el feed de la webcam -->
-    <video #videoElement autoplay muted></video>
-    
-    <!-- Indicador de estado de transmisión (LED) -->
-    <div class="status-indicator">
-      <div [ngClass]="{'led-on': isStreaming, 'led-off': !isStreaming}"></div>
-      <span>{{ isStreaming ? 'Streaming' : 'Not Streaming' }}</span>
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Live Stream</h2>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <video #videoElement class="w-100" autoplay muted></video>
+
+      <div class="status-indicator text-center mt-2">
+        <div [ngClass]="{'led-on': isStreaming, 'led-off': !isStreaming}" class="status-light"></div>
+        <span class="ms-2">{{ isStreaming ? 'Streaming' : 'Not Streaming' }}</span>
+      </div>
     </div>
-  
-    <!-- Botón para iniciar la cámara y transmitir -->
-    <button (click)="startCamera()">Iniciar Cámara</button>
-    
-    <!-- Botón para detener la transmisión -->
-    <button (click)="stopStream()">Detener Transmisión</button>
   </div>
-  
+
+  <div class="text-center">
+    <button class="btn btn-primary me-2" (click)="startCamera()">Iniciar Cámara</button>
+    <button class="btn btn-danger" (click)="stopStream()">Detener Transmisión</button>
+  </div>
+</div>
