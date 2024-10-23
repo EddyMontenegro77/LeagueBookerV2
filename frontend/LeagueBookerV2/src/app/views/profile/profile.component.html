@@ -3,27 +3,231 @@
     <div class="row g-0">
       <div class="col-md-4 text-center">
         <img
-          *ngIf="user?.image"
+          *ngIf="!isEditing"
           [src]="user.image"
           alt="User Image"
           class="img-fluid rounded-circle mt-3"
           style="width: 150px; height: 150px;"
         />
+
+        <div *ngIf="isEditing" class="form-group mt-3">
+          <label for="profileImage">Change Profile Image:</label>
+          <input type="file" class="form-control" (change)="onImageSelected($event)" />
+        </div>
+
         <h5 class="mt-3">{{ user.name }}</h5>
       </div>
       <div class="col-md-8">
         <div class="card-body">
-          <h5 class="card-title">Profile Information</h5>
-          <p class="card-text">
-            <strong>Email:</strong> {{ user.email }}
-          </p>
-          <p class="card-text">
-            <strong>Sex:</strong> {{ user.sex }}
-          </p>
-          <a routerLink="/edit-profile" class="btn my-btn mt-3">Edit Profile</a>
+          <h5 class="card-title"><b>Personal Information</b></h5>
+
+          <div class="form-group">
+            <label for="name"><b>Name:</b></label>
+            <p *ngIf="!isEditing">{{ user.name }}</p>
+            <input *ngIf="isEditing" [(ngModel)]="user.name" class="form-control" id="name" />
+          </div>
+
+          <div class="form-group">
+            <label for="email"><b>Email:</b></label>
+            <p *ngIf="!isEditing">{{ user.email }}</p>
+            <input *ngIf="isEditing" [(ngModel)]="user.email" class="form-control" id="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="sex"><b>Sex:</b></label>
+            <p *ngIf="!isEditing">{{ user.sex }}</p>
+            <select *ngIf="isEditing" [(ngModel)]="user.sex" class="form-control" id="sex">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+
+          <div *ngIf="!isEditing">
+            <button (click)="isEditing = true" class="btn my-btn mt-3">Edit Profile</button>
+          </div>
+          <div *ngIf="isEditing">
+            <button (click)="saveProfile()" class="btn my-btn mt-3">Save Changes</button>
+            <button (click)="cancelEdit()" class="btn btn-secondary mt-3 ml-2">Cancel</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
-  <div *ngIf="errorMessage" class="alert alert-danger mt-3">{{ errorMessage }}</div>
+
+  <!-- Section for Player -->
+  <div class="card shadow-lg mt-4" *ngIf="isPlayer">
+    <div class="card-body">
+      <h5 class="card-title">Player Information</h5>
+      <div class="form-group">
+        <label for="position">Position:</label>
+        <p>{{ player.position }}</p>
+      </div>
+      <div class="form-group">
+        <label for="nickname">Nickname:</label>
+        <p>{{ player.nickname }}</p>
+      </div>
+      <div class="form-group">
+        <label for="shirtNumber">Shirt Number:</label>
+        <p>{{ player.shirtNumber }}</p>
+      </div>
+      <div class="form-group">
+        <label for="goalsScored">Goals Scored:</label>
+        <p>{{ player.goalsScored }}</p>
+      </div>
+      <div class="form-group">
+        <label for="assists">Assists:</label>
+        <p>{{ player.assists }}</p>
+      </div>
+      <div class="form-group">
+        <label for="yellowCards">Yellow Cards:</label>
+        <p>{{ player.yellowCards }}</p>
+      </div>
+      <div class="form-group">
+        <label for="redCards">Red Cards:</label>
+        <p>{{ player.redCards }}</p>
+      </div>
+      <div class="form-group">
+        <label for="birthdate">Birthdate:</label>
+        <p>{{ player.birthdate }}</p>
+      </div>
+      <div class="form-group">
+        <label for="nationality">Nationality:</label>
+        <p>{{ player.nationality }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Player Form -->
+  <div class="card shadow-lg mt-4" *ngIf="!isPlayer">
+    <div class="card-body">
+      <h5 class="card-title">Register as Player</h5>
+      <form (ngSubmit)="registerAsPlayer()">
+        <div class="form-group">
+          <label for="nickname">Nickname:</label>
+          <input type="text" class="form-control" [(ngModel)]="player.nickname" name="nickname" required />
+        </div>
+        <div class="form-group">
+          <label for="birthdate">Birthdate:</label>
+          <input type="date" class="form-control" [(ngModel)]="player.birthdate" name="birthdate" required />
+        </div>
+        <div class="form-group">
+          <label for="nationality">Nationality:</label>
+          <select class="form-control" [(ngModel)]="player.nationality" name="nationality">
+            <option *ngFor="let country of countries" [value]="country">{{ country }}</option>
+          </select>
+        </div>
+        <button type="submit" class="btn my-btn mt-3">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Section for Coach -->
+  <div class="card shadow-lg mt-4" *ngIf="isCoach">
+    <div class="card-body">
+      <h5 class="card-title">Coach Information</h5>
+      <div class="form-group">
+        <label for="startDate">Date of Start:</label>
+        <p>{{ coach.startDate }}</p>
+      </div>
+      <div class="form-group">
+        <label for="coachingStyle">Coaching Style:</label>
+        <p>{{ coach.coachingStyle }}</p>
+      </div>
+      <div class="form-group">
+        <label for="contactEmail">Contact Email:</label>
+        <p>{{ coach.contactEmail }}</p>
+      </div>
+      <div class="form-group">
+        <label for="contactPhone">Contact Phone:</label>
+        <p>{{ coach.contactPhone }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Coach Form -->
+  <div class="card shadow-lg mt-4" *ngIf="!isCoach">
+    <div class="card-body">
+      <h5 class="card-title">Register as Coach</h5>
+      <form (ngSubmit)="registerAsCoach()">
+        <div class="form-group">
+          <label for="startDate">Date of Start:</label>
+          <input type="date" class="form-control" [(ngModel)]="coach.startDate" name="startDate" required />
+        </div>
+        <div class="form-group">
+          <label for="coachingStyle">Coaching Style:</label>
+          <input type="text" class="form-control" [(ngModel)]="coach.coachingStyle" name="coachingStyle" required />
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">Contact Email:</label>
+          <input type="email" class="form-control" [(ngModel)]="coach.contactEmail" name="contactEmail" required />
+        </div>
+        <div class="form-group">
+          <label for="contactPhone">Contact Phone:</label>
+          <input type="tel" class="form-control" [(ngModel)]="coach.contactPhone" name="contactPhone" required />
+        </div>
+        <button type="submit" class="btn my-btn mt-3">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Section for Referee -->
+  <div class="card shadow-lg mt-4" *ngIf="isReferee">
+    <div class="card-body">
+      <h5 class="card-title">Referee Information</h5>
+      <div class="form-group">
+        <label for="licenseNumber">License Number:</label>
+        <p>{{ referee.licenseNumber }}</p>
+      </div>
+      <div class="form-group">
+        <label for="startDate">Start Date:</label>
+        <p>{{ referee.startDate }}</p>
+      </div>
+      <div class="form-group">
+        <label for="matchesOfficiated">Matches Officiated:</label>
+        <p>{{ referee.matchesOfficiated }}</p>
+      </div>
+      <div class="form-group">
+        <label for="refereeCategory">Referee Category:</label>
+        <p>{{ referee.refereeCategory }}</p>
+      </div>
+      <div class="form-group">
+        <label for="contactEmail">Contact Email:</label>
+        <p>{{ referee.contactEmail }}</p>
+      </div>
+      <div class="form-group">
+        <label for="contactPhone">Contact Phone:</label>
+        <p>{{ referee.contactPhone }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Referee Form -->
+  <div class="card shadow-lg mt-4 mb-4" *ngIf="!isReferee">
+    <div class="card-body">
+      <h5 class="card-title">Register as Referee</h5>
+      <form (ngSubmit)="registerAsReferee()">
+        <div class="form-group">
+          <label for="licenseNumber">License Number:</label>
+          <input type="text" class="form-control" [(ngModel)]="referee.licenseNumber" name="licenseNumber" required />
+        </div>
+        <div class="form-group">
+          <label for="startDate">Start Date:</label>
+          <input type="date" class="form-control" [(ngModel)]="referee.startDate" name="startDate" required />
+        </div>
+        <div class="form-group">
+          <label for="refereeCategory">Referee Category:</label>
+          <input type="text" class="form-control" [(ngModel)]="referee.refereeCategory" name="refereeCategory" required />
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">Contact Email:</label>
+          <input type="email" class="form-control" [(ngModel)]="referee.contactEmail" name="contactEmail" required />
+        </div>
+        <div class="form-group">
+          <label for="contactPhone">Contact Phone:</label>
+          <input type="tel" class="form-control" [(ngModel)]="referee.contactPhone" name="contactPhone" required />
+        </div>
+        <button type="submit" class="btn my-btn mt-3">Register</button>
+      </form>
+    </div>
+  </div>
 </div>
