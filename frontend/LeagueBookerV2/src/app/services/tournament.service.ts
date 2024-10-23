@@ -47,7 +47,6 @@ export class TournamentService {
     );
 
 
-
   }
 
   getTournamentById(id: string): Observable<any> {
@@ -55,7 +54,7 @@ export class TournamentService {
   }
 
   searchTeam(teamName:string){
-
+ 
   }
 
   addTeam(id:number){
@@ -84,6 +83,10 @@ export class TournamentService {
 
   getAllTournament(){
     return this.http.get(`${this.apiUrl}/tournaments/`)
+  }
+
+  searchTournaments(tournamentName:string){
+    return this.http.get(`${this.apiUrl}/tournaments/search/${tournamentName}`)
   }
 
 }

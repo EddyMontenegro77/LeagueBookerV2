@@ -22,7 +22,7 @@ export class TeamsRoutes {
     router.post('/create', controller.createTeam); // Crea una noticia
     router.put('/edit/:id', controller.editTeam); // Edita la noticia
     router.delete('/delete/:id', controller.deleteTeam); // Elimina la noticia
-
+    router.get('/search/:search',controller.searchTeams)
 
 
     return router;

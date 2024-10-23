@@ -46,6 +46,8 @@ export class TournamentComponent {
 
   searchTeam() {
     console.log('Searching for team:', this.teamName);
+
+    
   }
 
   inviteReferee(refereeId: number) {

@@ -93,6 +93,18 @@ export class TeamsController{
         //return res.status(200).json({"Get new":"a"})
 
     }
+
+    searchTeams = (req: Request, res:Response) =>{
+        const id = req.params.search
+         
+        this.teamService.searchTeams(id).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+        //return res.status(200).json({"Get new":"a"})
+
+    }
    
 
 }

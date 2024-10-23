@@ -58,7 +58,26 @@ export class TeamsComponent {
   }
 
   search() {
-
+    console.log(this.searchValue)
+    if(this.searchValue){
+      this.teamService.searchTeams(this.searchValue).subscribe((response:any)=>{
+        console.log(response)
+  
+        this.filteredTeams = response.teams;
+        this.filteredTeams.forEach(team => {
+          team.logo_url = `${apiEnvironment.apiUrl}/images/team/${team.logo_url}`
+        });
+        console.log(this.teams); // Para verificar que estás recibiendo los datos
+        this.teams = this.filteredTeams
+      },(error) => {
+        console.error('Error fetching tournaments', error);
+      }
+    )
+    }else{
+      this.ngOnInit()
+      console.log(this.teams)
+      
+    }
   }
 
   onPageChange(page: number) {

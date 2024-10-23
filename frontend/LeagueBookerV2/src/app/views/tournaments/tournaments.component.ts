@@ -57,7 +57,26 @@ export class TournamentsComponent {
   }
 
   search() {
-    // Traer datos de search
+    console.log(this.searchValue)
+    if(this.searchValue){
+      this.tournamentService.searchTournaments(this.searchValue).subscribe((response:any)=>{
+        console.log(response)
+  
+        this.filteredTournaments = response.tournaments;
+        this.filteredTournaments.forEach(tournament => {
+          tournament.logo_url = `${apiEnvironment.apiUrl}/images/tournament/${tournament.logo_url}`
+        });
+        console.log(this.tournaments); // Para verificar que estás recibiendo los datos
+        this.tournaments = this.filteredTournaments
+      },(error) => {
+        console.error('Error fetching tournaments', error);
+      }
+    )
+    }else{
+      this.ngOnInit()
+      console.log(this.tournaments)
+      
+    }
   }
 
   onPageChange(page: number) {
