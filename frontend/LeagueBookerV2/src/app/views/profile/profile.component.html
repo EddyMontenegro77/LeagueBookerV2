@@ -122,6 +122,10 @@
               <input type="text" class="form-control" [(ngModel)]="player.nickname" name="nickname" required />
             </div>
             <div class="form-group">
+              <label for="shirtNumber">{{ texts.shirtNumberLabel }}</label>
+              <input type="number" class="form-control" [(ngModel)]="player.shirtNumber" name="shirtNumber" required min="1"  />
+            </div>
+            <div class="form-group">
               <label for="birthdate">{{ texts.birthdateLabel }}</label>
               <input type="date" class="form-control" [(ngModel)]="player.birthdate" name="birthdate" required />
             </div>
@@ -129,6 +133,12 @@
               <label for="nationality">{{ texts.nationalityLabel }}</label>
               <select class="form-control" [(ngModel)]="player.nationality" name="nationality">
                 <option *ngFor="let country of countries" [value]="country">{{ country }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="position">{{ texts.positionLabel }}</label>
+              <select class="form-control" [(ngModel)]="player.position" name="position">
+                <option *ngFor="let position of positions" [value]="position">{{ position }}</option>
               </select>
             </div>
             <button type="submit" class="btn my-btn mt-3">{{ texts.registerButton }}</button>
@@ -144,6 +154,10 @@
       <div class="form-group">
         <label for="startDate">{{ texts.startDateLabel }}</label>
         <p>{{ coach.startDate }}</p>
+      </div>
+      <div class="form-group">
+        <label for="coachingStyle">{{ texts.hierachyLevelLabel }}</label>
+        <p>{{ coach.hierarchyLevel }}</p>
       </div>
       <div class="form-group">
         <label for="coachingStyle">{{ texts.coachingStyleLabel }}</label>
@@ -172,6 +186,12 @@
             <div class="form-group">
               <label for="startDate">{{ texts.startDateLabel }}</label>
               <input type="date" class="form-control" [(ngModel)]="coach.startDate" name="startDate" required />
+            </div>
+            <div class="form-group">
+              <label for="hierarchy">{{ texts.hierachyLevelLabel }}</label>
+              <select class="form-control" [(ngModel)]="coach.hierarchyLevel" name="hierarchy">
+                <option *ngFor="let level of hierarchy" [value]="hierarchy">{{ level }}</option>
+              </select>
             </div>
             <div class="form-group">
               <label for="coachingStyle">{{ texts.coachingStyleLabel }}</label>

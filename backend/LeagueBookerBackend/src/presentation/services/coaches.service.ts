@@ -79,7 +79,7 @@ export class CoachService{
 
 
     public async createCoach(coachDTO: CoachDTO){
-        const {userId,yearsOfExperience,coachingStyle,hierarchyLevel,contactEmail,contactPhone} = coachDTO;
+        const {userId,start_date,coachingStyle,hierarchyLevel,contactEmail,contactPhone} = coachDTO;
 
      
 
@@ -96,7 +96,7 @@ export class CoachService{
         try {
 
             const query = 'INSERT INTO coaches (user_id, years_of_experience, coaching_style, hierarchy_level, contact_email, contact_phone) VALUES (?, ?, ?, ?, ?, ?);';
-            const values = [userId,yearsOfExperience,coachingStyle,hierarchyLevel,contactEmail,contactPhone];
+            const values = [userId,start_date,coachingStyle,hierarchyLevel,contactEmail,contactPhone];
             const [result] = await connection.promise().query<ResultSetHeader>(query,values);
        
             const insertedID = result.insertId;

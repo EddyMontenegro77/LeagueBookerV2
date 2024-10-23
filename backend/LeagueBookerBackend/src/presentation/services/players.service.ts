@@ -9,7 +9,7 @@ export class PlayerService{
 
     public async getPlayer(id:number){
         try { 
-            const verifiedQuery = 'SELECT * from players where user_id = ?' //TODO falta definir que se necesita en el front
+            const verifiedQuery = 'SELECT *,shirt_number as shirtNumber, goals_scored as goalsScored, yellow_cards as yellowCards, red_cards as redCards from players where user_id = ?' //TODO falta definir que se necesita en el front
             const verifiedValues = [id]
             
             

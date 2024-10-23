@@ -50,7 +50,7 @@ export class UserService{
 
 
     public async createCoach(coachDTO: CoachDTO){
-        const {userId,yearsOfExperience,coachingStyle,hierarchyLevel,contactEmail,contactPhone} = coachDTO;
+        const {userId,start_date: yearsOfExperience,coachingStyle,hierarchyLevel,contactEmail,contactPhone} = coachDTO;
 
      
 

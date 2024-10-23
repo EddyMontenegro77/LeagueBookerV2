@@ -34,5 +34,6 @@
   "refereeInfoTitle": "Referee Information",
   "matchesRefereedLabel": "Matches Refereed",
   "experienceLabel": "Experience",
-  "registerAsRefereeModalTitle": "Register as Referee"
+  "registerAsRefereeModalTitle": "Register as Referee",
+  "hierachyLevelLabel":"Hierachy Level"
 }
