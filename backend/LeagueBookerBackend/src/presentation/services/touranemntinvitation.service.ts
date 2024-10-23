@@ -54,7 +54,7 @@ export class TournamentInvitationService{
     }
     public async getInvitationByTournament(id:number){
         try { 
-            const verifiedQuery = 'SELECT * from tournament_invitations where tournament_id = ?' //TODO falta definir que se necesita en el front
+            const verifiedQuery = 'SELECT tm.id,tm.name from tournament_invitations, tournaments as t,teams as tm where tournament_id = ? and t.id= tournament_id and tm.id = team_id; ' //TODO falta definir que se necesita en el front
             const verifiedValues = [id]
             
             

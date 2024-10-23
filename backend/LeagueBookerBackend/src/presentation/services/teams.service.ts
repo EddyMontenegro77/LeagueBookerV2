@@ -140,7 +140,31 @@ export class TeamsService{
 
     }   
 
+    public async searchTeamsCategory(search:string,category){
+        
+        try { 
+            const verifiedQuery = `SELECT * FROM teams WHERE name LIKE CONCAT('%', ?, '%') and category = ?;` //TODO falta definir que se necesita en el front
+            const verifiedValues = [search,category]
+            
+            
+            const result = await connection.promise().query(verifiedQuery,verifiedValues);
+            const myTournament = result[0]
+
+            if(!myTournament){
+                throw CustomError.badRequest("ID Not found")
+            }
+            return {
+                teams: myTournament
+            }
+       
+        } catch (error) {
+            throw CustomError.internalServer(`${ error }`);
+        }
+
+      
+    }
     public async searchTeams(search:string){
+        
         try { 
             const verifiedQuery = `SELECT * FROM teams WHERE name LIKE CONCAT('%', ?, '%');` //TODO falta definir que se necesita en el front
             const verifiedValues = [search]
@@ -162,5 +186,7 @@ export class TeamsService{
 
       
     }
+
+    
    
 }

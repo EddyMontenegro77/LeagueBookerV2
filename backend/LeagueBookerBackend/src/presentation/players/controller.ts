@@ -99,9 +99,9 @@ export class PlayersController{
    
     searchPlayer = (req: Request, res:Response) =>{
         const id = req.params.search
-         
+        const category = req.params.category
 
-        this.playerService.searchPlayer(id).then(
+        this.playerService.searchPlayer(id,category).then(
             status=> res.json(status)).catch(
                 
                 error=> this.handleError(error,res)

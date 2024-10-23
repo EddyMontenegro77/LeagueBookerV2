@@ -29,16 +29,25 @@ export class PlayerService{
 
       
     }
-    public async searchPlayer(id:string){
+    public async searchPlayer(id:string,category:string){
         try { 
             const verifiedQuery = `SELECT u.id, u.name, p.nickname 
                                     FROM users u 
                                     JOIN players p ON u.id = p.user_id 
                                     WHERE u.name LIKE CONCAT('%', ?, '%') 
-                                    OR p.nickname LIKE CONCAT('%', ?, '%');`
+                                    OR p.nickname LIKE CONCAT('%', ?, '%')
+                                    and sex= ?;`
 
 
-            const verifiedValues = [id,id]
+            if(category= "mixed"){
+                const verifiedQuery = `SELECT u.id, u.name, p.nickname 
+                FROM users u 
+                JOIN players p ON u.id = p.user_id 
+                WHERE u.name LIKE CONCAT('%', ?, '%') 
+                OR p.nickname LIKE CONCAT('%', ?, '%')`
+            }
+
+            const verifiedValues = [id,id,category]
             
             
             const result = await connection.promise().query(verifiedQuery,verifiedValues);

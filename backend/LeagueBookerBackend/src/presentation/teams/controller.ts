@@ -82,6 +82,8 @@ export class TeamsController{
 
     getTeam = (req: Request, res:Response) =>{
         const id = req.params.id 
+
+
         if(isNaN(Number(id))) return res.status(400).json({"error": "ID invalid"})
          
 
@@ -96,8 +98,19 @@ export class TeamsController{
 
     searchTeams = (req: Request, res:Response) =>{
         const id = req.params.search
-         
+
         this.teamService.searchTeams(id).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+        //return res.status(200).json({"Get new":"a"})
+
+    }
+    searchTeamsCategory =(req: Request, res:Response) =>{
+        const id = req.params.search
+        const category = req.params.category
+        this.teamService.searchTeamsCategory(id,category).then(
             status=> res.json(status)).catch(
                 
                 error=> this.handleError(error,res)

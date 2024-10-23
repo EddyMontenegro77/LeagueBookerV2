@@ -75,8 +75,7 @@ export class TeamComponent {
   searchPlayers(): void {
     if (this.playerSearch) {
       const searchTerm = this.playerSearch.toLowerCase();
-      
-      this.teamService.searchPlayers(searchTerm).subscribe((response:any)=>{
+      this.teamService.searchPlayers(searchTerm,this.team.category).subscribe((response:any)=>{
         console.log(response.players)
         this.searchResults = response.players
 

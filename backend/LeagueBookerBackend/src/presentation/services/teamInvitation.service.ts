@@ -121,7 +121,7 @@ export class TeamInvitationService{
         const verifyInvi = 'Select * from team_invitations where team_id = ? and player_id = ?'
         const verifyValueInvi = [teamId,playerId]
         const verifiedInvi = await connection.promise().query(verifyInvi,verifyValueInvi);
-        console.log(verifiedInvi[0])
+        
         if(verifiedInvi[0]){
             throw CustomError.badRequest("Invitation already created")
         }

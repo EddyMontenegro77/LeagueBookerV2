@@ -5,6 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import * as texts from '../../../constants/EN/tournamentEnTexts.json';
 import { TournamentService } from '../../../services/tournament.service';
 import { apiEnvironment } from '../../../environments/apiEnvironment';
+import { TeamService } from '../../../services/team.service';
 
 @Component({
   selector: 'app-tournament',
@@ -17,13 +18,14 @@ export class TournamentComponent {
   texts = texts;
   notFound: boolean = false;
   tournament: any = {};
+  tournament_teams : any[] = []
   teamName: string = '';
   refereeName: string = '';
   searchResults: any[] = [];
   refereeResults: any[] = [];
   id: string = '';
 
-  constructor(private route: ActivatedRoute, private tournamentsService: TournamentService) {}
+  constructor(private route: ActivatedRoute, private tournamentsService: TournamentService,private teamService:TeamService) {}
 
   ngOnInit() {
     // GET ID FROM URL
@@ -41,10 +43,35 @@ export class TournamentComponent {
           console.error(error);
         }
       );
+
+      this.tournamentsService.getAllTeamsofTournaments(this.id).subscribe(
+      (response: any) => {
+        this.tournament_teams = response.invitationTournament
+      })
+
+      
+
+
+
     });
+
+    
+
   }
 
   searchTeam() {
+    if (this.teamName) {
+      const searchTerm = this.teamName.toLowerCase();
+      console.log(this.tournament.category)
+      this.teamService.searchTeamsCategory(searchTerm,this.tournament.category).subscribe((response:any)=>{
+        console.log(response.teams)
+        this.searchResults = response.teams
+
+      })
+
+    } else {
+      this.searchResults = [];
+    }
     console.log('Searching for team:', this.teamName);
 
     

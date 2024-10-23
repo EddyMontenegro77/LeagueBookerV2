@@ -69,9 +69,12 @@ export class TeamService {
   searchTeams(tournamentName:string){
     return this.http.get(`${this.apiUrl}/teams/search/${tournamentName}`)
   }
+  searchTeamsCategory(tournamentName:string,category:['male','female','mixed']){
+    return this.http.get(`${this.apiUrl}/teams/search/${tournamentName}/${category}`)
+  }
 
-  searchPlayers(playerName:string){
-    return this.http.get(`${this.apiUrl}/players/search/${playerName}`)
+  searchPlayers(playerName:string,category:['male','female','mixed']){
+    return this.http.get(`${this.apiUrl}/players/search/${playerName}/${category}`)
   }
   makeTeamPlayerInvitation(invitation:TeamInvitationForm){
     return this.http.post(`${this.apiUrl}/teaminvitation/create`,invitation)

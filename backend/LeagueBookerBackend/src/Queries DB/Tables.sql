@@ -168,11 +168,12 @@ CREATE TABLE players (
 select * from players;
 
 select id,name,nickname from users, players where user_id = users.id and name like concat ('%', 'Magic', '%') or nickname like concat('%', 'Magic', '%');
+select * from users;
 
 SELECT u.id, u.name, p.nickname 
 FROM users u 
 JOIN players p ON u.id = p.user_id 
-WHERE u.name LIKE CONCAT('%', 'Diego', '%') 
+WHERE u.name LIKE CONCAT('%', 'Magic', '%') 
    OR p.nickname LIKE CONCAT('%', 'Magic', '%');
    
 CREATE TABLE team_invitations (
@@ -184,6 +185,8 @@ CREATE TABLE team_invitations (
     FOREIGN KEY (team_id) REFERENCES teams(id),  -- Relación con la tabla de equipos
     FOREIGN KEY (player_id) REFERENCES players(user_id)  -- Relación con la tabla de jugadores
 );
+ALTER TABLE team_invitations
+ADD CONSTRAINT unique_team_player_invitation UNIQUE (team_id, player_id);
 
 
 select * from team_invitations;
@@ -197,6 +200,9 @@ CREATE TABLE tournament_invitations (
     FOREIGN KEY (tournament_id) REFERENCES tournaments(id) ON DELETE CASCADE, -- Relación con la tabla de torneos
     FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE -- Relación con la tabla de equipos
 );
+ALTER TABLE tournament_invitations
+ADD CONSTRAINT unique_tournament_team UNIQUE (tournament_id, team_id);
+
 
 select * from tournament_invitations;
 
@@ -320,3 +326,8 @@ CREATE TABLE elimination_match_events (
     FOREIGN KEY (team_id) REFERENCES teams(id),
     FOREIGN KEY (player_id) REFERENCES players(user_id)
 );
+
+select * from tournaments;
+select * from tournament_invitations;
+select * from teams;
+SELECT tm.id,tm.name from tournament_invitations, tournaments as t,teams as tm where tournament_id = 15 and t.id= tournament_id and tm.id = team_id;

@@ -53,9 +53,6 @@ export class TournamentService {
     return this.http.get(`${this.apiUrl}/tournaments/${id}`);
   }
 
-  searchTeam(teamName:string){
- 
-  }
 
   addTeam(id:number){
 
@@ -88,5 +85,10 @@ export class TournamentService {
   searchTournaments(tournamentName:string){
     return this.http.get(`${this.apiUrl}/tournaments/search/${tournamentName}`)
   }
+
+  getAllTeamsofTournaments(id:string){
+    return this.http.get(`${this.apiUrl}/tournamentinvitation/tournament/${id}`)
+  }
+
 
 }
