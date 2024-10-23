@@ -1,12 +1,15 @@
 {
-  "title": "LeagueBookerV2",
-  "home": "Home",
-  "login": "Log In",
-  "register": "Sign Up",
-  "logout": "Log Out",
+  "title": "LeagueBooker",
+  "login": "Login",
+  "register": "Register",
+  "logout": "Logout",
   "profile": "Profile",
-  "tournaments": "Tournaments",
+  "home": "Home",
   "calendar": "Calendar",
+  "tournaments": "Tournaments",
   "teams": "Teams",
-  "news": "News"
+  "news": "News",
+  "noNotifications": "No notifications available",
+  "accept": "Accept",
+  "decline": "Decline"
 }

@@ -1,20 +1,36 @@
 <nav class="navbar navbar-expand-lg">
   <div class="container-fluid">
-    <a class="navbar-brand" href="home" id="main-title">{{texts.title}}</a>
+    <div>
+      <img src="ball.png" class="lb-logo">
+      <a class="navbar-brand" href="home" id="main-title">{{texts.title}}</a>
+    </div>
+    <div class="dropdown me-3" *ngIf="isLoggedIn">
+      <a class="btn my-btn dropdown-toggle position-relative" type="button" id="notificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-bell-fill"></i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+          {{ notifications.length }}
+        </span>
+      </a>
+      <ul class="dropdown-menu" aria-labelledby="notificationsDropdown">
+        <li *ngIf="notifications.length == 0">
+          <span class="dropdown-item">{{texts.noNotifications}}</span>
+        </li>
+        <li *ngFor="let notification of notifications">
+          <a href="{{notification.link}}" class="dropdown-item d-flex flex-column justify-content-start align-items-start notif-link">
+            <span>{{notification.message}}</span>
+            <div class="d-flex justify-content-center w-100 mt-2" *ngIf="notification.isInvitation">
+              <button class="btn btn-sm btn-success me-1" (click)="acceptNotification(notification.id)">
+                {{texts.accept}}
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="declineNotification(notification.id)">
+                {{texts.decline}}
+              </button>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
     <div class="d-flex">
-      <div class="dropdown me-3" *ngIf="isLoggedIn">
-        <a class="btn my-btn dropdown-toggle" type="button" id="notificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-          <i class="bi bi-bell-fill"></i>
-        </a>
-        <ul class="dropdown-menu" aria-labelledby="notificationsDropdown">
-          <li *ngIf="notifications.length == 0">
-            <span class="dropdown-item">No new notifications</span>
-          </li>
-          <li *ngFor="let notification of notifications">
-            <a class="dropdown-item" href="#">{{notification.message}}</a>
-          </li>
-        </ul>
-      </div>
       <button class="btn btn-sm my-btn" routerLink="login" routerLinkActive="active" routerLinkActive="router-link-active" *ngIf="!isLoggedIn">
         <i class="bi bi-box-arrow-in-right"></i>
         {{texts.login}}
@@ -34,7 +50,6 @@
     </div>
   </div>
 </nav>
-
 <ul class="nav nav-underline nav-fill">
   <li class="nav-item">
     <a class="nav-link" href="home"><i class="bi-house-fill m-2"></i>{{texts.home}}</a>

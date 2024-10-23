@@ -12,9 +12,6 @@
     font-weight: bold;
   }
 
-  a
-  {
-  }
   .navbar-brand
   {
     color: #FFFFFF;
@@ -45,7 +42,7 @@
 }
 
 .dropdown-menu {
-  background-color: #212121;
+  background-color: #FFFFFF;
   border-radius: 0.5rem;
 }
 
@@ -56,9 +53,42 @@
 .dropdown-item:hover {
   background-color: #FFC107;
   color: #212121;
-  cursor: pointer;
 }
 
 .dropdown-item.text-muted {
   color: #BDBDBD;
+}
+.lb-logo
+{
+  width: 3rem;
+  height: 3rem;
+  margin: 0.3rem;
+}
+.dropdown-item {
+  color: #FFFFFF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-success {
+  background-color: #2E7D32;
+  cursor: pointer;
+}
+
+.btn-danger {
+  background-color: #B71C1C;
+  cursor: pointer;
+}
+
+.btn-success:hover, .btn-danger:hover {
+  opacity: 0.9;
+}
+
+.notif-link{
+  color: #212121;
+}
+
+.badge {
+  font-size: 0.75rem;
 }

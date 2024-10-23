@@ -15,11 +15,14 @@ import { jwtDecode } from 'jwt-decode';
 })
 export class NavbarComponent {
   texts = texts;
-  isLoggedIn = false
+  isLoggedIn = false;
   private authSubscription?: Subscription;
-  notifications: {message:string }[] = []
+  notifications: { id: number, message: string, link: string, isInvitation: boolean}[] = [
+    { id: 1, message: 'Invitation to tournament 14', link: '/tournament/14', isInvitation: true},
+    { id: 2, message: 'News', link: '/news', isInvitation: false}
+  ];
 
-  constructor(private authService:AuthService, private router:Router) { }
+  constructor(private authService: AuthService, private router: Router) { }
 
   ngOnInit() {
     // Suscribirse al estado de autenticación
@@ -41,8 +44,19 @@ export class NavbarComponent {
     }
   }
 
-  logOut(){
-    this.authService.logOut()
-    this.isLoggedIn = false
+  logOut() {
+    this.authService.logOut();
+    this.isLoggedIn = false;
+  }
+
+  // Métodos para aceptar o rechazar notificaciones
+  acceptNotification(notificationId: number) {
+    console.log(`Notification ${notificationId} accepted`);
+    // Lógica adicional para manejar la aceptación
+  }
+
+  declineNotification(notificationId: number) {
+    console.log(`Notification ${notificationId} declined`);
+    // Lógica adicional para manejar el rechazo
   }
 }
