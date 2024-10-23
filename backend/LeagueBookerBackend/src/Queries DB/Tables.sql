@@ -43,6 +43,10 @@ CREATE TABLE teams (
     FOREIGN KEY (owner_id) REFERENCES users(id),
     FOREIGN KEY (coach_id) REFERENCES users(id)
 );
+ALTER TABLE teams
+MODIFY COLUMN coach_id INT NULL;
+
+
 
 
 select * from teams;
@@ -188,8 +192,27 @@ CREATE TABLE team_invitations (
 ALTER TABLE team_invitations
 ADD CONSTRAINT unique_team_player_invitation UNIQUE (team_id, player_id);
 
+CREATE TABLE team_invitations_coach (
+    id INT AUTO_INCREMENT PRIMARY KEY,     -- ID único para cada invitación
+    team_id INT NOT NULL,                  -- ID del equipo que envía la invitación
+    coach_id INT NOT NULL,                -- ID del jugador invitado
+    status ENUM('pending', 'accepted', 'rejected') DEFAULT 'pending', -- Estado de la invitación
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, -- Fecha de creación
+    FOREIGN KEY (team_id) REFERENCES teams(id),  -- Relación con la tabla de equipos
+    FOREIGN KEY (coach_id) REFERENCES coaches(user_id), -- Relación con la tabla de jugadores
+    UNIQUE (team_id, coach_id)
+);
 
-select * from team_invitations;
+SELECT 
+    c.*, 
+    u.name AS userName
+FROM 
+    coaches c 
+JOIN 
+    users u ON c.user_id = u.id 
+WHERE 
+    u.name LIKE CONCAT('%', 'co', '%');
+
 
 CREATE TABLE tournament_invitations (
     id INT AUTO_INCREMENT PRIMARY KEY,                -- ID único para cada invitación

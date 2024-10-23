@@ -20,7 +20,6 @@ export class CreateTeamComponent {
 
   teamName: string = ""
   teamAcronym : string =""
-  teamCoach: number = 0
   teamLogo: File | null = null;
   teamCategory: string = ""
   fileName = ''
@@ -37,7 +36,7 @@ export class CreateTeamComponent {
 
   createTeam() {
     // Make validations
-    const newTeam = new TeamForm(this.teamName,this.teamAcronym,this.teamCoach, this.teamCategory,this.teamLogo,this.teamOwner);
+    const newTeam = new TeamForm(this.teamName,this.teamAcronym, this.teamCategory,this.teamLogo,this.teamOwner);
     console.log(newTeam);
     this.teamService.createTeam(newTeam).subscribe({
       next: response => {

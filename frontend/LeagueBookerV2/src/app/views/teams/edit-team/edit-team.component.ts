@@ -45,10 +45,10 @@ export class EditTeamComponent {
 
   editTeam() {
     // Make validations
-    const edittedTeam = new TeamForm(this.teamName,this.teamAcronym,this.teamCoach, this.teamCategory,this.teamLogo,this.teamOwner);
+   /* const edittedTeam = new TeamForm(this.teamName,this.teamAcronym,this.teamCoach, this.teamCategory,this.teamLogo,this.teamOwner);
     console.log(edittedTeam);
     this.teamService.editTeam(edittedTeam)
-
+*/
   }
 
   onFileSelected(event: Event) {

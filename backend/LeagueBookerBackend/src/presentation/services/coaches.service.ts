@@ -30,6 +30,35 @@ export class CoachService{
       
     }
 
+    public async searchCoach(id:string){
+        try { 
+            const verifiedQuery = `SELECT 
+                                        u.id,
+                                        u.name AS name
+                                    FROM 
+                                        coaches c 
+                                    JOIN 
+                                        users u ON c.user_id = u.id 
+                                    WHERE 
+                                        u.name LIKE CONCAT('%', ?, '%');` //TODO falta definir que se necesita en el front
+            const verifiedValues = [id]
+            
+            
+            const result = await connection.promise().query(verifiedQuery,verifiedValues);
+            const myCoach = result[0]
+
+
+            return {
+                coaches: myCoach
+            }
+       
+        } catch (error) {
+            throw CustomError.internalServer(`${ error }`);
+        }
+
+      
+    }
+
     public async getCoaches(){
         try { 
             const verifiedQuery = 'SELECT * from coaches' //TODO falta definir que se necesita en el front

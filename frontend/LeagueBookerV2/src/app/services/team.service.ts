@@ -76,6 +76,9 @@ export class TeamService {
   searchPlayers(playerName:string,category:['male','female','mixed']){
     return this.http.get(`${this.apiUrl}/players/search/${playerName}/${category}`)
   }
+  searchCoaches(coachName:string){
+    return this.http.get(`${this.apiUrl}/coaches/search/${coachName}`)
+  }
   makeTeamPlayerInvitation(invitation:TeamInvitationForm){
     return this.http.post(`${this.apiUrl}/teaminvitation/create`,invitation)
   }

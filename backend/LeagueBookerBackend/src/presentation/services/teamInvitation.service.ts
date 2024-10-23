@@ -117,16 +117,16 @@ export class TeamInvitationService{
         if(!verifiedTeam[0][0]){
             throw CustomError.badRequest("Team invalid")
         }
-
+        console.log(teamId,playerId)
         const verifyInvi = 'Select * from team_invitations where team_id = ? and player_id = ?'
         const verifyValueInvi = [teamId,playerId]
         const verifiedInvi = await connection.promise().query(verifyInvi,verifyValueInvi);
+
         
-        if(verifiedInvi[0]){
-            throw CustomError.badRequest("Invitation already created")
+        if(verifiedInvi[0][0]){
+            throw CustomError.badRequest("Invitation already exists")
         }
-
-
+        
         try {
 
             const query = ' INSERT INTO team_invitations (team_id, player_id) VALUES (?, ?);';

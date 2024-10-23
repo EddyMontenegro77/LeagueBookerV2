@@ -88,12 +88,15 @@ export class TeamComponent {
 
   searchCoaches(): void {
     if (this.coachSearch) {
-      const searchTerm = this.coachSearch.toLowerCase();
-      this.coachResults = this.dummyCoaches.filter(coach =>
-        coach.name.toLowerCase().includes(searchTerm)
-      );
+      const coachSearch = this.coachSearch.toLowerCase();
+      this.teamService.searchCoaches(coachSearch).subscribe((response:any)=>{
+        console.log(response.coaches)
+        this.coachResults = response.coaches
+
+      })
+
     } else {
-      this.coachResults = [];
+      this.searchResults = [];
     }
   }
 

@@ -9,7 +9,25 @@ export class TeamsService{
 
     public async getTeam(id:number){
         try { 
-            const verifiedQuery = 'select teams.name, teams.acronym, teams.category, teams.logo_url , u1.name as ownerName, u2.name as coachName from teams,users as u1, users as u2 where teams.id = ? and owner_id = u1.id and coach_id = u2.id;' //TODO falta definir que se necesita en el front
+
+
+            const verifiedQuery = `
+            SELECT 
+                teams.name, 
+                teams.acronym, 
+                teams.category, 
+                teams.logo_url, 
+                u1.name AS ownerName, 
+                u2.name AS coachName 
+            FROM 
+                teams
+            JOIN 
+                users AS u1 ON teams.owner_id = u1.id
+            LEFT JOIN 
+                users AS u2 ON teams.coach_id = u2.id 
+            WHERE 
+                teams.id = ?;
+        `;
             const verifiedValues = [id]
             
             
@@ -18,6 +36,10 @@ export class TeamsService{
 
             if(!myTeam){
                 throw CustomError.badRequest("ID Not found")
+            }
+
+            if (!myTeam.coachName) {
+                myTeam.coachName = "Entrenador No Asignado"; // Placeholder o mensaje deseado
             }
             return {
                 team: myTeam
@@ -49,18 +71,7 @@ export class TeamsService{
     }
 
     public async createTeam(teamDto: TeamDTO){
-        const { name, acronym, ownerId, coachId, category, logoUrl } = teamDto;
-        //console.log(teamDto)
-
-        const verifyCoach = 'SELECT id from users where id = ?' //TODO: Cambiar a la tabla de coach?
-        const verifiedValueCoach = [coachId]
-        
-
-        const verifiedCoach = await connection.promise().query(verifyCoach,verifiedValueCoach);
-
-        if(!verifiedCoach[0][0]){
-            throw CustomError.badRequest("Coach invalid")
-        }
+        const { name, acronym, ownerId, category, logoUrl } = teamDto;
 
         const verifyOwner = 'SELECT id from users where id = ?' 
         const verifiedValueOwner = [ownerId]
@@ -72,12 +83,10 @@ export class TeamsService{
             throw CustomError.badRequest("Creator invalid")
         }
     
-        
-
         try {
 
-            const query = ' INSERT INTO teams (name,acronym, logo_url, owner_id, coach_id,category) VALUES (?, ?, ?, ?, ?, ?)';
-            const values = [name, acronym, logoUrl, ownerId, coachId, category]; 
+            const query = ' INSERT INTO teams (name,acronym, logo_url, owner_id,category) VALUES (?, ?, ?, ?, ?)';
+            const values = [name, acronym, logoUrl, ownerId, category]; 
             const [result] = await connection.promise().query<ResultSetHeader>(query,values);
        
             const insertedID = result.insertId;
@@ -103,9 +112,9 @@ export class TeamsService{
             throw CustomError.badRequest("Invalid ID")
         }
         try {
-            const { name, acronym, ownerId, coachId, category, logoUrl } = newDto;
+            const { name, acronym, ownerId, category, logoUrl } = newDto;
             const query = 'UPDATE teams SET name = ?, acronym = ?, logo_url = ?, owner_id = ?, coach_id = ?, category = ? WHERE id = ? ';
-            const values = [name, acronym, logoUrl, ownerId, coachId, category,id]; 
+            const values = [name, acronym, logoUrl, ownerId, category,id]; 
             await connection.promise().query<ResultSetHeader>(query,values);
             
             return {
