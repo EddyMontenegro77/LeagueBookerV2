@@ -7,6 +7,7 @@ import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
 import { apiEnvironment } from '../../environments/apiEnvironment';
 import { FormsModule } from '@angular/forms';
+import * as texts from '../../constants/EN/profileEnTexts.json'
 
 @Component({
   selector: 'app-profile',
@@ -16,6 +17,7 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./profile.component.scss'],
 })
 export class ProfileComponent implements OnInit {
+  texts = texts
   user: UserProfile = new UserProfile('', '', '', '');
   errorMessage: string | null = null;
   isEditing: boolean = false;

@@ -5,13 +5,13 @@
         <img
           *ngIf="!isEditing"
           [src]="user.image"
-          alt="User Image"
+          [alt]="texts.userImageAlt"
           class="img-fluid rounded-circle mt-3"
           style="width: 150px; height: 150px;"
         />
 
         <div *ngIf="isEditing" class="form-group mt-3">
-          <label for="profileImage">Change Profile Image:</label>
+          <label for="profileImage">{{ texts.changeProfileImage }}</label>
           <input type="file" class="form-control" (change)="onImageSelected($event)" />
         </div>
 
@@ -19,215 +19,222 @@
       </div>
       <div class="col-md-8">
         <div class="card-body">
-          <h5 class="card-title"><b>Personal Information</b></h5>
+          <h5 class="card-title"><b>{{ texts.personalInfoTitle }}</b></h5>
 
           <div class="form-group">
-            <label for="name"><b>Name:</b></label>
+            <label for="name"><b>{{ texts.nameLabel }}</b></label>
             <p *ngIf="!isEditing">{{ user.name }}</p>
             <input *ngIf="isEditing" [(ngModel)]="user.name" class="form-control" id="name" />
           </div>
 
           <div class="form-group">
-            <label for="email"><b>Email:</b></label>
+            <label for="email"><b>{{ texts.emailLabel }}</b></label>
             <p *ngIf="!isEditing">{{ user.email }}</p>
             <input *ngIf="isEditing" [(ngModel)]="user.email" class="form-control" id="email" />
           </div>
 
           <div class="form-group">
-            <label for="sex"><b>Sex:</b></label>
+            <label for="sex"><b>{{ texts.sexLabel }}</b></label>
             <p *ngIf="!isEditing">{{ user.sex }}</p>
             <select *ngIf="isEditing" [(ngModel)]="user.sex" class="form-control" id="sex">
-              <option value="male">Male</option>
-              <option value="female">Female</option>
+              <option value="male">{{ texts.sexMaleOption }}</option>
+              <option value="female">{{ texts.sexFemaleOption }}</option>
             </select>
           </div>
 
           <div *ngIf="!isEditing">
-            <button (click)="isEditing = true" class="btn my-btn mt-3">Edit Profile</button>
+            <button (click)="isEditing = true" class="btn my-btn mt-3">{{ texts.editProfileButton }}</button>
           </div>
           <div *ngIf="isEditing">
-            <button (click)="saveProfile()" class="btn my-btn mt-3">Save Changes</button>
-            <button (click)="cancelEdit()" class="btn btn-secondary mt-3 ml-2">Cancel</button>
+            <button (click)="saveProfile()" class="btn my-btn mt-3">{{ texts.saveChangesButton }}</button>
+            <button (click)="cancelEdit()" class="btn btn-secondary mt-3 ml-2">{{ texts.cancelButton }}</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Section for Player -->
+  <button class="btn my-btn mt-4" data-bs-toggle="modal" data-bs-target="#playerModal" *ngIf="!isPlayer">
+    {{ texts.registerAsPlayerButton }}
+  </button>
+
+  <button class="btn my-btn mt-4" data-bs-toggle="modal" data-bs-target="#coachModal" *ngIf="!isCoach">
+    {{ texts.registerAsCoachButton }}
+  </button>
+
+  <button class="btn my-btn mt-4" data-bs-toggle="modal" data-bs-target="#refereeModal" *ngIf="!isReferee">
+    {{ texts.registerAsRefereeButton }}
+  </button>
+
   <div class="card shadow-lg mt-4" *ngIf="isPlayer">
     <div class="card-body">
-      <h5 class="card-title">Player Information</h5>
+      <h5 class="card-title">{{ texts.playerInfoTitle }}</h5>
       <div class="form-group">
-        <label for="position">Position:</label>
+        <label for="position">{{ texts.positionLabel }}</label>
         <p>{{ player.position }}</p>
       </div>
       <div class="form-group">
-        <label for="nickname">Nickname:</label>
+        <label for="nickname">{{ texts.nicknameLabel }}</label>
         <p>{{ player.nickname }}</p>
       </div>
       <div class="form-group">
-        <label for="shirtNumber">Shirt Number:</label>
+        <label for="shirtNumber">{{ texts.shirtNumberLabel }}</label>
         <p>{{ player.shirtNumber }}</p>
       </div>
       <div class="form-group">
-        <label for="goalsScored">Goals Scored:</label>
+        <label for="goalsScored">{{ texts.goalsScoredLabel }}</label>
         <p>{{ player.goalsScored }}</p>
       </div>
       <div class="form-group">
-        <label for="assists">Assists:</label>
+        <label for="assists">{{ texts.assistsLabel }}</label>
         <p>{{ player.assists }}</p>
       </div>
       <div class="form-group">
-        <label for="yellowCards">Yellow Cards:</label>
+        <label for="yellowCards">{{ texts.yellowCardsLabel }}</label>
         <p>{{ player.yellowCards }}</p>
       </div>
       <div class="form-group">
-        <label for="redCards">Red Cards:</label>
+        <label for="redCards">{{ texts.redCardsLabel }}</label>
         <p>{{ player.redCards }}</p>
       </div>
       <div class="form-group">
-        <label for="birthdate">Birthdate:</label>
+        <label for="birthdate">{{ texts.birthdateLabel }}</label>
         <p>{{ player.birthdate }}</p>
       </div>
       <div class="form-group">
-        <label for="nationality">Nationality:</label>
+        <label for="nationality">{{ texts.nationalityLabel }}</label>
         <p>{{ player.nationality }}</p>
       </div>
     </div>
   </div>
 
-  <!-- Register Player Form -->
-  <div class="card shadow-lg mt-4" *ngIf="!isPlayer">
-    <div class="card-body">
-      <h5 class="card-title">Register as Player</h5>
-      <form (ngSubmit)="registerAsPlayer()">
-        <div class="form-group">
-          <label for="nickname">Nickname:</label>
-          <input type="text" class="form-control" [(ngModel)]="player.nickname" name="nickname" required />
+  <div class="modal fade" id="playerModal" tabindex="-1" aria-labelledby="playerModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="playerModalLabel">{{ texts.registerAsPlayerModalTitle }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="form-group">
-          <label for="birthdate">Birthdate:</label>
-          <input type="date" class="form-control" [(ngModel)]="player.birthdate" name="birthdate" required />
+        <div class="modal-body">
+          <form (ngSubmit)="registerAsPlayer()">
+            <div class="form-group">
+              <label for="nickname">{{ texts.nicknameLabel }}</label>
+              <input type="text" class="form-control" [(ngModel)]="player.nickname" name="nickname" required />
+            </div>
+            <div class="form-group">
+              <label for="birthdate">{{ texts.birthdateLabel }}</label>
+              <input type="date" class="form-control" [(ngModel)]="player.birthdate" name="birthdate" required />
+            </div>
+            <div class="form-group">
+              <label for="nationality">{{ texts.nationalityLabel }}</label>
+              <select class="form-control" [(ngModel)]="player.nationality" name="nationality">
+                <option *ngFor="let country of countries" [value]="country">{{ country }}</option>
+              </select>
+            </div>
+            <button type="submit" class="btn my-btn mt-3">{{ texts.registerButton }}</button>
+          </form>
         </div>
-        <div class="form-group">
-          <label for="nationality">Nationality:</label>
-          <select class="form-control" [(ngModel)]="player.nationality" name="nationality">
-            <option *ngFor="let country of countries" [value]="country">{{ country }}</option>
-          </select>
-        </div>
-        <button type="submit" class="btn my-btn mt-3">Register</button>
-      </form>
+      </div>
     </div>
   </div>
 
-  <!-- Section for Coach -->
   <div class="card shadow-lg mt-4" *ngIf="isCoach">
     <div class="card-body">
-      <h5 class="card-title">Coach Information</h5>
+      <h5 class="card-title">{{ texts.coachInfoTitle }}</h5>
       <div class="form-group">
-        <label for="startDate">Date of Start:</label>
+        <label for="startDate">{{ texts.startDateLabel }}</label>
         <p>{{ coach.startDate }}</p>
       </div>
       <div class="form-group">
-        <label for="coachingStyle">Coaching Style:</label>
+        <label for="coachingStyle">{{ texts.coachingStyleLabel }}</label>
         <p>{{ coach.coachingStyle }}</p>
       </div>
       <div class="form-group">
-        <label for="contactEmail">Contact Email:</label>
+        <label for="contactEmail">{{ texts.contactEmailLabel }}</label>
         <p>{{ coach.contactEmail }}</p>
       </div>
       <div class="form-group">
-        <label for="contactPhone">Contact Phone:</label>
+        <label for="contactPhone">{{ texts.contactPhoneLabel }}</label>
         <p>{{ coach.contactPhone }}</p>
       </div>
     </div>
   </div>
 
-  <!-- Register Coach Form -->
-  <div class="card shadow-lg mt-4" *ngIf="!isCoach">
-    <div class="card-body">
-      <h5 class="card-title">Register as Coach</h5>
-      <form (ngSubmit)="registerAsCoach()">
-        <div class="form-group">
-          <label for="startDate">Date of Start:</label>
-          <input type="date" class="form-control" [(ngModel)]="coach.startDate" name="startDate" required />
+  <div class="modal fade" id="coachModal" tabindex="-1" aria-labelledby="coachModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="coachModalLabel">{{ texts.registerAsCoachModalTitle }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="form-group">
-          <label for="coachingStyle">Coaching Style:</label>
-          <input type="text" class="form-control" [(ngModel)]="coach.coachingStyle" name="coachingStyle" required />
+        <div class="modal-body">
+          <form (ngSubmit)="registerAsCoach()">
+            <div class="form-group">
+              <label for="startDate">{{ texts.startDateLabel }}</label>
+              <input type="date" class="form-control" [(ngModel)]="coach.startDate" name="startDate" required />
+            </div>
+            <div class="form-group">
+              <label for="coachingStyle">{{ texts.coachingStyleLabel }}</label>
+              <input type="text" class="form-control" [(ngModel)]="coach.coachingStyle" name="coachingStyle" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">{{ texts.contactEmailLabel }}</label>
+              <input type="email" class="form-control" [(ngModel)]="coach.contactEmail" name="contactEmail" required />
+            </div>
+            <div class="form-group">
+              <label for="contactPhone">{{ texts.contactPhoneLabel }}</label>
+              <input type="tel" class="form-control" [(ngModel)]="coach.contactPhone" name="contactPhone" required />
+            </div>
+            <button type="submit" class="btn my-btn mt-3">{{ texts.registerButton }}</button>
+          </form>
         </div>
-        <div class="form-group">
-          <label for="contactEmail">Contact Email:</label>
-          <input type="email" class="form-control" [(ngModel)]="coach.contactEmail" name="contactEmail" required />
-        </div>
-        <div class="form-group">
-          <label for="contactPhone">Contact Phone:</label>
-          <input type="tel" class="form-control" [(ngModel)]="coach.contactPhone" name="contactPhone" required />
-        </div>
-        <button type="submit" class="btn my-btn mt-3">Register</button>
-      </form>
+      </div>
     </div>
   </div>
 
-  <!-- Section for Referee -->
   <div class="card shadow-lg mt-4" *ngIf="isReferee">
     <div class="card-body">
-      <h5 class="card-title">Referee Information</h5>
+      <h5 class="card-title">{{ texts.refereeInfoTitle }}</h5>
       <div class="form-group">
-        <label for="licenseNumber">License Number:</label>
-        <p>{{ referee.licenseNumber }}</p>
+        <label for="matchesRefereed">{{ texts.matchesRefereedLabel }}</label>
+        <p>{{ referee.matchesRefereed }}</p>
       </div>
       <div class="form-group">
-        <label for="startDate">Start Date:</label>
-        <p>{{ referee.startDate }}</p>
+        <label for="experience">{{ texts.experienceLabel }}</label>
+        <p>{{ referee.experience }}</p>
       </div>
       <div class="form-group">
-        <label for="matchesOfficiated">Matches Officiated:</label>
-        <p>{{ referee.matchesOfficiated }}</p>
-      </div>
-      <div class="form-group">
-        <label for="refereeCategory">Referee Category:</label>
-        <p>{{ referee.refereeCategory }}</p>
-      </div>
-      <div class="form-group">
-        <label for="contactEmail">Contact Email:</label>
-        <p>{{ referee.contactEmail }}</p>
-      </div>
-      <div class="form-group">
-        <label for="contactPhone">Contact Phone:</label>
-        <p>{{ referee.contactPhone }}</p>
+        <label for="birthdate">{{ texts.birthdateLabel }}</label>
+        <p>{{ referee.birthdate }}</p>
       </div>
     </div>
   </div>
 
-  <!-- Register Referee Form -->
-  <div class="card shadow-lg mt-4 mb-4" *ngIf="!isReferee">
-    <div class="card-body">
-      <h5 class="card-title">Register as Referee</h5>
-      <form (ngSubmit)="registerAsReferee()">
-        <div class="form-group">
-          <label for="licenseNumber">License Number:</label>
-          <input type="text" class="form-control" [(ngModel)]="referee.licenseNumber" name="licenseNumber" required />
+  <div class="modal fade" id="refereeModal" tabindex="-1" aria-labelledby="refereeModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="refereeModalLabel">{{ texts.registerAsRefereeModalTitle }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="form-group">
-          <label for="startDate">Start Date:</label>
-          <input type="date" class="form-control" [(ngModel)]="referee.startDate" name="startDate" required />
+        <div class="modal-body">
+          <form (ngSubmit)="registerAsReferee()">
+            <div class="form-group">
+              <label for="matchesRefereed">{{ texts.matchesRefereedLabel }}</label>
+              <input type="number" class="form-control" [(ngModel)]="referee.matchesRefereed" name="matchesRefereed" required />
+            </div>
+            <div class="form-group">
+              <label for="experience">{{ texts.experienceLabel }}</label>
+              <input type="text" class="form-control" [(ngModel)]="referee.experience" name="experience" required />
+            </div>
+            <div class="form-group">
+              <label for="birthdate">{{ texts.birthdateLabel }}</label>
+              <input type="date" class="form-control" [(ngModel)]="referee.birthdate" name="birthdate" required />
+            </div>
+            <button type="submit" class="btn my-btn mt-3">{{ texts.registerButton }}</button>
+          </form>
         </div>
-        <div class="form-group">
-          <label for="refereeCategory">Referee Category:</label>
-          <input type="text" class="form-control" [(ngModel)]="referee.refereeCategory" name="refereeCategory" required />
-        </div>
-        <div class="form-group">
-          <label for="contactEmail">Contact Email:</label>
-          <input type="email" class="form-control" [(ngModel)]="referee.contactEmail" name="contactEmail" required />
-        </div>
-        <div class="form-group">
-          <label for="contactPhone">Contact Phone:</label>
-          <input type="tel" class="form-control" [(ngModel)]="referee.contactPhone" name="contactPhone" required />
-        </div>
-        <button type="submit" class="btn my-btn mt-3">Register</button>
-      </form>
+      </div>
     </div>
   </div>
 </div>
