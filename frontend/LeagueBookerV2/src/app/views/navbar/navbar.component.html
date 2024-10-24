@@ -1,9 +1,5 @@
 <nav class="navbar navbar-expand-lg">
   <div class="container-fluid">
-    <div>
-      <img src="ball.png" class="lb-logo">
-      <a class="navbar-brand" href="home" id="main-title">{{texts.title}}</a>
-    </div>
     <div class="dropdown me-3" *ngIf="isLoggedIn">
       <a class="btn my-btn dropdown-toggle position-relative" type="button" id="notificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
         <i class="bi bi-bell-fill"></i>
@@ -29,6 +25,10 @@
           </a>
         </li>
       </ul>
+    </div>
+    <div>
+      <img src="ball.png" class="lb-logo">
+      <a class="navbar-brand" href="home" id="main-title">{{texts.title}}</a>
     </div>
     <div class="d-flex">
       <button class="btn btn-sm my-btn" routerLink="login" routerLinkActive="active" routerLinkActive="router-link-active" *ngIf="!isLoggedIn">

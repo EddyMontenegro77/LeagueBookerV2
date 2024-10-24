@@ -1,6 +1,9 @@
 import { Component, ViewChild, ElementRef } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Route, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common'; // Importa CommonModule
+import { ActivatedRoute } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+import { StreamingService } from '../../services/streaming.service';
 
 @Component({
   selector: 'app-broadcast',
@@ -11,13 +14,34 @@ import { CommonModule } from '@angular/common'; // Importa CommonModule
    // Corregí 'styleUrl' a 'styleUrls'
 })
 export class BroadcastComponent {
+
   //@ViewChild('videoElement', { static: true }) videoElement!: ElementRef;
   @ViewChild('videoElement') videoElement!: ElementRef<HTMLVideoElement>;
   isStreaming: boolean = false; // Estado del stream
   mediaRecorder: any;
   socket: any;
   stream: MediaStream | undefined;
+  id : string = "";
+  userId: number | undefined;
+  streamingUser: string = '';
+  stramingKey: string = '';
   // Función para iniciar la cámara
+  constructor(private route: ActivatedRoute,private authService: AuthService, private streamingService: StreamingService) { } 
+
+  ngOnInit() {
+    // Suscríbete a los cambios de los parámetros de la ruta para obtener el id
+    this.route.params.subscribe(params => {
+      this.id = params['id']; // Obtén el id de la ruta
+      console.log('ID from route:', this.id); // Verifica que el ID esté llegando
+    });
+
+    this.userId = this.authService.decodeToken(localStorage.getItem("token")!).id
+    
+    
+  }
+
+
+
   async startCamera() {
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({ video: true });
@@ -32,22 +56,34 @@ export class BroadcastComponent {
 
   // Función para iniciar la transmisión del video al backend
   startStreaming(stream: MediaStream) {
-    this.socket = new WebSocket('ws://localhost:8080'); // Cambiar con la URL de tu backend
-    this.socket.onopen = () => {
-      this.mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
 
-      this.mediaRecorder.ondataavailable = (event:any) => {
-        if (event.data.size > 0 && this.socket) {
-          this.socket.send(event.data); // Enviar los fragmentos de video al servidor
-        }
+
+    this.streamingService.getCredentials(this.userId!).subscribe((response:any)=>{
+      this.streamingUser = response.streamingCredentials.streamingUser
+      this.stramingKey =  response.streamingCredentials.streamingKey
+      alert("User: "+response.streamingCredentials.streamingUser +" Key: "+ response.streamingCredentials.streamingKey)
+
+      this.socket = new WebSocket('ws://localhost:8081'); // Cambiar con la URL de tu backend
+      this.socket.onopen = () => {
+        console.log({ userID: this.streamingUser, key: this.stramingKey })
+        this.socket.send(JSON.stringify({ userID: `${this.streamingUser}`, key: `${this.stramingKey}` }));
+        this.mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+  
+        this.mediaRecorder.ondataavailable = (event:any) => {
+          if (event.data.size > 0 && this.socket) {
+            this.socket.send(event.data); // Enviar los fragmentos de video al servidor
+          }
+        };
+  
+        this.mediaRecorder.start(1000); // Enviar datos cada segundo
       };
+  
+      this.socket.onerror = (error:any) => {
+        console.error('Error en el WebSocket: ', error);
+      };
+    
+    })
 
-      this.mediaRecorder.start(1000); // Enviar datos cada segundo
-    };
-
-    this.socket.onerror = (error:any) => {
-      console.error('Error en el WebSocket: ', error);
-    };
   }
 
   // Función para detener la transmisión
@@ -67,4 +103,12 @@ export class BroadcastComponent {
     }
     this.isStreaming = false; // Cambia el estado de transmisión a inactivo
   }
+
+  generateCredentials(){
+    console.log(this.userId)
+
+
+  }
 }
+
+

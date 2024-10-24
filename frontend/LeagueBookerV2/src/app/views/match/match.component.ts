@@ -29,10 +29,12 @@ export class MatchComponent {
   }
 
   startStream(){
-    this.router.navigateByUrl('/broadcast/1')
+    const id = this.route.snapshot.paramMap.get('id') || '';
+    this.router.navigateByUrl(`/broadcast/${id}`)
   }
 
   viewStream(){
-    this.router.navigateByUrl('/stream/1')
+    const id = this.route.snapshot.paramMap.get('id') || '';
+    this.router.navigateByUrl(`/stream/${id}`)
   }
 }

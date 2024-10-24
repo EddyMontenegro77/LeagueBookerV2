@@ -14,6 +14,8 @@ CREATE TABLE users (
     deleted_at TIMESTAMP NULL                     -- Fecha de eliminación lógica (soft delete) 
 );
 
+
+
 select * from users;
 
 CREATE TABLE notices (
@@ -204,7 +206,7 @@ CREATE TABLE team_invitations_coach (
 );
 
 SELECT 
-    c.*, 
+   u.id,
     u.name AS userName
 FROM 
     coaches c 
@@ -212,6 +214,7 @@ JOIN
     users u ON c.user_id = u.id 
 WHERE 
     u.name LIKE CONCAT('%', 'co', '%');
+select * from coaches;
 
 
 CREATE TABLE tournament_invitations (
@@ -252,6 +255,10 @@ CREATE TABLE coaches (
     contact_phone VARCHAR(20),              -- Teléfono de contacto
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
+ALTER TABLE coaches
+    CHANGE COLUMN years_of_experience start_date DATE;
+
+
 
 select * from coaches;
 
