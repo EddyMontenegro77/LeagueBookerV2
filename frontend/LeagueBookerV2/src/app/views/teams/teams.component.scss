@@ -26,7 +26,7 @@
 {
   background-color: #BDBDBD;
   width: 100%;
-  max-width: 350px;
+  max-width: 20rem;
   height: auto;
 }
 
@@ -34,7 +34,7 @@
   pointer-events: none;
   cursor: default;
   background-color: #BDBDBD;
-  border-color: #BDBDBD;
+
 }
 
 .page-link {
@@ -52,16 +52,17 @@
 }
 
 .card-img-custom {
-  height: 200px;
+  height: 17rem;
   width: 100%;
-  object-fit: fit;
-  border-radius: 5px 5px 0 0;
+  object-fit:fill;
+  background-color: #212121;
 }
 
 .card-body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+
 }
 
 h5.card-title {

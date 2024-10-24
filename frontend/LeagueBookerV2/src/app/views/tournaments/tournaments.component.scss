@@ -9,6 +9,10 @@
   background-color: #FFCA28;
 }
 
+.btn-w
+{
+  width: 100%;
+}
 
 .search-box {
   border-radius: 10px;
@@ -30,8 +34,8 @@
 .page-item.disabled .page-link {
   pointer-events: none;
   cursor: default;
-  background-color: #BDBDBD; /* Color gris claro para deshabilitado */
-  border-color: #BDBDBD; /* Color gris claro para deshabilitado */
+  background-color: #BDBDBD;
+  border-color: #BDBDBD;
 }
 
 .page-link {
@@ -44,12 +48,20 @@
 }
 
 .page-item.active .page-link {
-  background-color: #FFC107; /* Color verde oscuro para la página activa */
+  background-color: #FFC107;
   color: #FFFFFF;
 }
 
 .card-img-custom {
-  height: 17rem;
-  object-fit: fit;
+  height: 15rem;
   width: 100%;
+  object-fit: fill;
+  background-color: #212121;
+
+  width: 100%;
+}
+
+.card-body
+{
+  background-color: #FFFFFF;
 }

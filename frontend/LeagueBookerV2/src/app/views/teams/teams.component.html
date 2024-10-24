@@ -15,7 +15,7 @@
     <div class="col-md-4 mb-3" *ngFor="let team of teams">
       <div class="card mb-3 shadow-sm">
         <img [src]="team.logo_url" class="card-img-top card-img-custom" alt="{{ team.name }}">
-        <div class="card-body">
+        <div class="card-body text-center">
           <h5 class="card-title">{{ team.name }}</h5>
           <button class="btn my-btn btn-w" (click)="goToTeam(team.id)">{{texts.viewDetails}}</button>
         </div>
