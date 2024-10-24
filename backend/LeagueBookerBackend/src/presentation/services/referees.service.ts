@@ -50,7 +50,7 @@ export class RefereeService{
 
 
     public async createReferee(refereeDTO: RefereeDTO){
-        const {userId,licenseNumber,yearsOfExperience,refereeCategory,status,contactEmail,contactPhone} = refereeDTO;
+        const {userId,licenseNumber,yearsOfExperience,refereeCategory,status,contactEmail,contactPhone, birthdate,matchesRefereed} = refereeDTO;
      
 
         const verifiedQuery = 'SELECT id from users where id = ?'
@@ -65,8 +65,8 @@ export class RefereeService{
 
         try {
 
-            const query = 'INSERT INTO referees (user_id, license_number, years_of_experience, referee_category, status, contact_email, contact_phone) VALUES (?, ?, ?, ?, ?, ?, ?);';
-            const values = [userId,licenseNumber,yearsOfExperience,refereeCategory,status,contactEmail,contactPhone];
+            const query = 'INSERT INTO referees (user_id, license_number, start_date , matches_officiated, referee_category, status, contact_email, contact_phone,birthdate) VALUES (?, ?, ?, ?, ?, ?, ?,?,?);';
+            const values = [userId,licenseNumber,yearsOfExperience,matchesRefereed,refereeCategory,status,contactEmail,contactPhone,birthdate];
             const [result] = await connection.promise().query<ResultSetHeader>(query,values);
               
 

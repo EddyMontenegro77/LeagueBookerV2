@@ -14,7 +14,9 @@ CREATE TABLE users (
     deleted_at TIMESTAMP NULL                     -- Fecha de eliminación lógica (soft delete) 
 );
 
-
+ALTER TABLE users
+ADD COLUMN streamingUser VARCHAR(255) NULL, -- Identificador del usuario para streaming
+ADD COLUMN streamingKey VARCHAR(255) NULL;  -- Clave del usuario para streaming
 
 select * from users;
 
@@ -245,6 +247,11 @@ CREATE TABLE referees (
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
 select * from referees;
+ALTER TABLE referees
+    CHANGE COLUMN years_of_experience start_date DATE;
+ALTER TABLE referees
+	ADD birthdate DATE;
+
 
 CREATE TABLE coaches (
     user_id INT PRIMARY KEY,                -- ID del usuario (coach)
