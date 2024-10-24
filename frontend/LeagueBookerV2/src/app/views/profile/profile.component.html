@@ -190,7 +190,7 @@
             <div class="form-group">
               <label for="hierarchy">{{ texts.hierachyLevelLabel }}</label>
               <select class="form-control" [(ngModel)]="coach.hierarchyLevel" name="hierarchy">
-                <option *ngFor="let level of hierarchy" [value]="hierarchy">{{ level }}</option>
+                <option *ngFor="let level of hierarchy" [value]="level">{{ level }}</option>
               </select>
             </div>
             <div class="form-group">
@@ -216,16 +216,33 @@
     <div class="card-body">
       <h5 class="card-title">{{ texts.refereeInfoTitle }}</h5>
       <div class="form-group">
+        <label for="licenseNumber">{{ texts.licenseNumberLabel }}</label>
+        <p>{{ referee.licenseNumber }}</p>
+      </div>
+      <div class="form-group">
         <label for="matchesRefereed">{{ texts.matchesRefereedLabel }}</label>
         <p>{{ referee.matchesRefereed }}</p>
       </div>
       <div class="form-group">
         <label for="experience">{{ texts.experienceLabel }}</label>
-        <p>{{ referee.experience }}</p>
+        <p>{{ referee.startDate }}</p>
       </div>
+      <div class="form-group">
+        <label for="category">{{ texts.refereeCategoryLabel }}</label>
+        <p>{{ referee.category }}</p>
+      </div>
+
       <div class="form-group">
         <label for="birthdate">{{ texts.birthdateLabel }}</label>
         <p>{{ referee.birthdate }}</p>
+      </div>
+      <div class="form-group">
+        <label for="contactEmail">{{ texts.contactEmailLabel }}</label>
+        <p>{{ referee.contactEmail }}</p>
+      </div>
+      <div class="form-group">
+        <label for="contactPhone">{{ texts.contactPhoneLabel }}</label>
+        <p>{{ referee.contactPhone }}</p>
       </div>
     </div>
   </div>
@@ -239,17 +256,40 @@
         </div>
         <div class="modal-body">
           <form (ngSubmit)="registerAsReferee()">
+
+            <div class="form-group">
+              <label for="licenseNumber">{{ texts.licenseNumberLabel }}</label>
+              <input type="text" class="form-control" [(ngModel)]="referee.licenseNumber" name="licenseNumber" required />
+            </div>
+
             <div class="form-group">
               <label for="matchesRefereed">{{ texts.matchesRefereedLabel }}</label>
-              <input type="number" class="form-control" [(ngModel)]="referee.matchesRefereed" name="matchesRefereed" required />
+              <input type="number" class="form-control" [(ngModel)]="referee.matchesRefereed" name="matchesRefereed" required min="0"/>
             </div>
+            
             <div class="form-group">
               <label for="experience">{{ texts.experienceLabel }}</label>
-              <input type="text" class="form-control" [(ngModel)]="referee.experience" name="experience" required />
+              <input type="date" class="form-control" [(ngModel)]="referee.startDate" name="experience" required />
             </div>
+            
+            <div class="form-group">
+              <label for="category">{{ texts.refereeCategoryLabel }}</label>
+              <select class="form-control" [(ngModel)]="referee.category" name="category">
+                <option *ngFor="let level of category" [value]="level">{{ level }}</option>
+              </select>
+            </div>
+            
             <div class="form-group">
               <label for="birthdate">{{ texts.birthdateLabel }}</label>
               <input type="date" class="form-control" [(ngModel)]="referee.birthdate" name="birthdate" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">{{ texts.contactEmailLabel }}</label>
+              <input type="email" class="form-control" [(ngModel)]="referee.contactEmail" name="contactEmail" required />
+            </div>
+            <div class="form-group">
+              <label for="contactPhone">{{ texts.contactPhoneLabel }}</label>
+              <input type="tel" class="form-control" [(ngModel)]="referee.contactPhone" name="contactPhone" required />
             </div>
             <button type="submit" class="btn my-btn mt-3">{{ texts.registerButton }}</button>
           </form>

@@ -11,6 +11,9 @@ import * as texts from '../../constants/EN/profileEnTexts.json'
 import { PlayerDTO } from '../../models/players/createplayer.model';
 import { PlayerService } from '../../services/player.service';
 import { CoachDTO } from '../../models/coach/coach.model';
+import { Referee } from '../../models/referee/referee.model';
+import { CoachService } from '../../services/coach.service';
+import { RefereeService } from '../../services/referee.service';
 
 @Component({
   selector: 'app-profile',
@@ -51,11 +54,13 @@ export class ProfileComponent implements OnInit {
 
   referee: any = {
     licenseNumber: '',
+    matchesRefereed: 0,
     startDate: '',
-    matchesOfficiated: 0,
-    refereeCategory: '',
+    category: '',
+    birthdate:'',
     contactEmail: '',
-    contactPhone: ''
+    contactPhone: '',
+    status:''
   };
 
   // Variables de estado para formularios
@@ -66,8 +71,11 @@ export class ProfileComponent implements OnInit {
   countries: string[] = ['USA', 'Argentina', 'Brazil', 'Germany', 'Spain', 'France', 'Other']; // Opciones de nacionalidad
   positions: string[] = ['goalkeeper', 'defender', 'midfielder', 'forward'];
   hierarchy: string[] = ['head_coach', 'assistant_coach'];
+  category: string[] = ['professional', 'amateur', 'youth'];
 
-  constructor(private usersService: UsersService, private route: ActivatedRoute, private playerService: PlayerService) {}
+  constructor(private usersService: UsersService, private route: ActivatedRoute, private playerService: PlayerService
+    , private coachService: CoachService, private refereeService: RefereeService
+  ) {}
 
   ngOnInit() {
     // También traer nacionalidades de algún lado
@@ -107,6 +115,46 @@ export class ProfileComponent implements OnInit {
         this.isPlayer =false
         //console.error('Error fetching player data', error);
       })
+
+      this.coachService.getCoach(Number(id)).subscribe((response:any)=>{
+        this.isCoach = true
+
+
+        this.coach.startDate = response.coach.start_date
+        this.coach.coachingStyle = response.coach.coaching_style
+        this.coach.hierarchyLevel =response.coach.hierarchy_level
+        this.coach.contactEmail=response.coach.contact_email
+        this.coach.contactPhone=response.coach.contact_phone
+
+      },()=>{
+        this.isCoach=false
+      })
+
+      /*
+          licenseNumber: '',
+    matchesRefereed: 0,
+    startDate: '',
+    category: '',
+    birthdate:'',
+    contactEmail: '',
+    contactPhone: ''
+      */
+      this.refereeService.getReferee(Number(id)).subscribe((response:any)=>{
+        this.isReferee = true
+        console.log(response)
+        this.referee.birthdate = response.referee.birthdate
+        this.referee.contactEmail =response.referee.contact_email
+        this.referee.contactPhone =response.referee.contact_phone
+        this.referee.licenseNumber =response.referee.license_number
+        this.referee.matchesRefereed =response.referee.matches_officiated
+        this.referee.category =response.referee.referee_category
+        this.referee.startDate =response.referee.start_date
+        this.referee.status =response.referee.status
+
+
+      },()=>{
+        this.isReferee=false
+      })
   }
 
   onImageSelected(event: any) {
@@ -142,10 +190,24 @@ export class ProfileComponent implements OnInit {
     const id = this.route.snapshot.paramMap.get('id') || '';
     const coachData = new CoachDTO(Number(id),this.coach.startDate, this.coach.coachingStyle,this.coach.hierarchyLevel,this.coach.contactEmail,this.coach.contactPhone)
     console.log(coachData)
+
+    this.coachService.createCoach(coachData).subscribe((response:any)=>{
+      console.log(response)
+    })
+
     this.isCoach = true;
   }
 
   registerAsReferee() {
+    const id = this.route.snapshot.paramMap.get('id') || '';
+    const refereeData = new Referee(Number(id),this.referee.licenseNumber,this.referee.startDate,this.referee.category,true,  this.referee.contactEmail,this.referee.contactPhone,this.referee.birthdate,this.referee.matchesRefereed)
+    console.log(refereeData)
+
+    this.refereeService.createReferee(refereeData).subscribe((response:any)=>{
+      console.log(response)
+    },(err)=>{
+      console.error(err)
+    })
 
     this.isReferee = true;
   }
