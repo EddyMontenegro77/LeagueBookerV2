@@ -1,0 +1,27 @@
+<div class="container text-center mycontainer">
+  <h2 class="mb-4">{{texts.tournamentBracket}}</h2>
+  <div id="bracket" class="mx-auto" style="max-width: 800px;"></div>
+</div>
+<div class="container mt-5">
+  <h3 class="mb-3 text-center">{{texts.matchSchedule}}</h3>
+  <div class="row divider">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-header text-center">
+          <b>{{texts.tournamentMatches}}</b>
+        </div>
+        <div class="card-body">
+          <div class="list-group">
+            <button *ngFor="let match of matches"
+                    class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                    (click)="navigateToMatch(match.link)">
+              <span>{{ match.round }}: {{ match.match }}</span>
+              <span class="badge bg-secondary">{{ match.link }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

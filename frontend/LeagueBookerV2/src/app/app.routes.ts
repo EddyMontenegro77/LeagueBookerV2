@@ -24,6 +24,7 @@ import { EditStageComponent } from './views/tournaments/stage/edit-stage/edit-st
 import { CreateFriendlyComponent } from './views/match/create-friendly/create-friendly.component';
 import { LiveStreamComponent } from './views/live-stream/live-stream.component';
 import { BroadcastComponent } from './views/broadcast/broadcast.component';
+import { BracketComponent } from './views/match/bracket/bracket/bracket.component';
 
 export const routes: Routes = [
   {path:'', redirectTo:'home',pathMatch:'full'},
@@ -51,6 +52,7 @@ export const routes: Routes = [
   {path: 'edit/stage/:id', component:EditStageComponent},
   {path:'news', component:NewsComponent},
   {path: 'stream/:id', component:LiveStreamComponent},
+  {path: 'bracket/:id', component:BracketComponent},
   {path: 'broadcast/:id', component:BroadcastComponent}
 
 ];
