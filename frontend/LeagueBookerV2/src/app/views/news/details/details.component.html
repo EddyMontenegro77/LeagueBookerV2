@@ -1,1 +1,11 @@
-<p>details works!</p>
+<div class="container mt-5">
+  <h2 class="text-center mb-4" style="color: #2E7D32;">{{ texts.detailsTitle }}</h2>
+  <div class="card mx-auto" style="max-width: 600px;">
+    <img [src]="news.image" class="card-img-top" alt="News image" *ngIf="news.image" />
+    <div class="card-body">
+      <h5 class="card-title" style="color: #212121;">{{ news.title }}</h5>
+      <p class="card-text">{{ news.description }}</p>
+      <button class="btn btn-secondary" (click)="goBack()">{{ texts.backButton }}</button>
+    </div>
+  </div>
+</div>

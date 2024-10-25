@@ -3,7 +3,7 @@
     <div class="dropdown me-3" *ngIf="isLoggedIn">
       <a class="btn my-btn dropdown-toggle position-relative" type="button" id="notificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
         <i class="bi bi-bell-fill"></i>
-        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" *ngIf="notifications.length != 0">
           {{ notifications.length }}
         </span>
       </a>

@@ -1,1 +1,18 @@
-<p>create-news works!</p>
+<div class="container mt-5">
+  <h2 class="text-center mb-4" style="color: #2E7D32;">{{ texts.createTitle }}</h2>
+  <form (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label for="title" class="form-label">{{ texts.titleLabel }}</label>
+      <input type="text" id="title" class="form-control" [(ngModel)]="news.title" name="title" required />
+    </div>
+    <div class="mb-3">
+      <label for="description" class="form-label">{{ texts.descriptionLabel }}</label>
+      <textarea id="description" class="form-control" [(ngModel)]="news.description" name="description" required></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="image" class="form-label">{{ texts.imageLabel }}</label>
+      <input type="file" id="image" class="form-control" [(ngModel)]="news.image" name="image" required />
+    </div>
+    <button type="submit" class="btn" style="background-color: #FFC107; color: #212121;">{{ texts.submitButton }}</button>
+  </form>
+</div>

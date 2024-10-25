@@ -53,6 +53,8 @@ export const routes: Routes = [
   {path:'news', component:NewsComponent},
   {path: 'stream/:id', component:LiveStreamComponent},
   {path: 'bracket/:id', component:BracketComponent},
-  {path: 'broadcast/:id', component:BroadcastComponent}
-
+  {path: 'broadcast/:id', component:BroadcastComponent},
+  {path: 'create/news', component:CreateNewsComponent},
+  {path: 'edit/news/:id', component:CreateNewsComponent},
+  {path: 'news/details/:id', component:CreateNewsComponent}
 ];
