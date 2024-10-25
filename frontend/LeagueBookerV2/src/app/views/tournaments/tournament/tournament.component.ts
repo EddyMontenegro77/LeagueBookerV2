@@ -6,6 +6,7 @@ import * as texts from '../../../constants/EN/tournamentEnTexts.json';
 import { TournamentService } from '../../../services/tournament.service';
 import { apiEnvironment } from '../../../environments/apiEnvironment';
 import { TeamService } from '../../../services/team.service';
+import { TournamentInvitationForm } from '../../../models/tournaments/tem-invitation.model';
 
 @Component({
   selector: 'app-tournament',
@@ -44,19 +45,22 @@ export class TournamentComponent {
         }
       );
 
-      this.tournamentsService.getAllTeamsofTournaments(this.id).subscribe(
-      (response: any) => {
-        this.tournament_teams = response.invitationTournament
-      })
 
+      this.getTeams()
       
 
 
 
     });
 
-    
 
+  }
+
+  getTeams(){
+    this.tournamentsService.getAllTeamsofTournaments(this.id).subscribe(
+      (response: any) => {
+        this.tournament_teams = response.invitationTournament
+      })
   }
 
   searchTeam() {
@@ -89,6 +93,19 @@ export class TournamentComponent {
 
   addTeam(teamId: number) {
     console.log('Adding team:', teamId);
-    this.tournamentsService.addTeam(teamId);
+    this.route.params.subscribe(params => {
+      const id = params['id'];
+      const invitation = new TournamentInvitationForm(Number(id),teamId)
+
+      this.tournamentsService.makeTournamentTeamInvitation(invitation).subscribe((response:any)=>{
+        alert(response.status)
+        this.getTeams()
+      }, (error) =>{
+        const msgError = error.error
+        alert(msgError.error);
+        console.error(error.error)
+      })
+
+    });
   }
 }

@@ -32,7 +32,7 @@ export class TeamInvitationService{
 
     public async getInvitationByTeam(id:number){
         try { 
-            const verifiedQuery = 'SELECT * from team_invitations where team_id = ?' //TODO falta definir que se necesita en el front
+            const verifiedQuery = 'SELECT player_id as id, name,status from team_invitations,users where team_id = ? and player_id = users.id;' //TODO falta definir que se necesita en el front
             const verifiedValues = [id]
             
             
@@ -54,19 +54,27 @@ export class TeamInvitationService{
     }
     public async getInvitationByPlayer(id:number){
         try { 
-            const verifiedQuery = 'SELECT * from team_invitations where player_id = ?' //TODO falta definir que se necesita en el front
+            const verifiedQuery = `SELECT team_invitations.id, name,teams.id as team_id from team_invitations, teams where player_id = ? and team_id = teams.id and status= 'pending';` //TODO falta definir que se necesita en el front
             const verifiedValues = [id]
             
             
-            const result = await connection.promise().query(verifiedQuery,verifiedValues);
-            const myTeam = result[0]
-
-            if(!myTeam){
+            const [result] = await connection.promise().query(verifiedQuery,verifiedValues);
+            const myTeams = result as any[]
+            
+            
+            if(!myTeams){
                 throw CustomError.badRequest("ID Not found")
             }
 
+            myTeams.forEach(myteam => {
+                myteam.message= `You've been invited to join ${myteam.name}! Will you accept?`
+                myteam.link = `team/${myteam.team_id}`
+                myteam.isInvitation = true
+                
+            });
+
             return {
-                invitationPlayer: myTeam
+                invitationPlayer: myTeams
             }
        
         } catch (error) {
@@ -117,7 +125,7 @@ export class TeamInvitationService{
         if(!verifiedTeam[0][0]){
             throw CustomError.badRequest("Team invalid")
         }
-        console.log(teamId,playerId)
+        //console.log(teamId,playerId)
         const verifyInvi = 'Select * from team_invitations where team_id = ? and player_id = ?'
         const verifyValueInvi = [teamId,playerId]
         const verifiedInvi = await connection.promise().query(verifyInvi,verifyValueInvi);
@@ -147,6 +155,7 @@ export class TeamInvitationService{
     }
 
     public async updateInvitation(id:number,newDto: UpdateInvitationStatusDTO,playerid: number){
+
         const verifiedQuery = 'SELECT * from team_invitations where id = ?'
         const verifiedValues = [id]
         

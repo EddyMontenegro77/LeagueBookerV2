@@ -8,6 +8,8 @@ import { UploadResponse } from '../models/uploads/uploads-response.model';
 import { stageForm } from '../models/tournaments/stages/stage.model';
 import { StageResponseForm } from '../models/tournaments/stages/stage-response.model';
 import { stageEditForm } from '../models/tournaments/stages/stage-edit.model';
+import { TeamInvitationForm } from '../models/teams/tem-invitation.model';
+import { TournamentInvitationForm } from '../models/tournaments/tem-invitation.model';
 
 @Injectable({
   providedIn: 'root'
@@ -54,8 +56,8 @@ export class TournamentService {
   }
 
 
-  addTeam(id:number){
-
+  inviteTeam(data:TournamentInvitationForm){
+    
   }
 
   editTournament(tournamentData: TournamentForm){
@@ -90,5 +92,8 @@ export class TournamentService {
     return this.http.get(`${this.apiUrl}/tournamentinvitation/tournament/${id}`)
   }
 
+  makeTournamentTeamInvitation(invitation:TournamentInvitationForm){
+    return this.http.post(`${this.apiUrl}/tournamentinvitation/create`,invitation)
+  }
 
 }

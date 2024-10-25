@@ -20,7 +20,7 @@ export class TeamInvitationRoutes {
     router.get('/', controller.getAllInvitations ); // Damos todas las invitaciones? servira para algo?
     router.get('/:id', controller.getInvitationByID ); //Da solo la info del id de la invitacion
     router.get('/team/:id', controller.getInvitationsbyTeamID ); //Da todas las invis que realizo el equipo 
-    router.get('/coach/:id', controller.getInvitationsByPlayerID ); //Da todas las invis que recibio el jugador
+    router.get('/player/:id', controller.getInvitationsByPlayerID ); //Da todas las invis que recibio el jugador
     router.post('/create', controller.createInvitation); // Crea la invi 
     router.put('/edit/:playerid/:id', controller.editInvitation); // Editar / Confirmar o Rechazar la invi
     router.delete('/delete/:id', controller.deleteInvitation); // Elimina la invi

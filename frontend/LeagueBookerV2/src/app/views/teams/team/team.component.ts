@@ -59,10 +59,7 @@ export class TeamComponent {
       { name: 'La Liga', startDate: '2024-09-10' },
     ];
 
-    this.team.players = [
-      { id: 1, name: 'Player 1' },
-      { id: 2, name: 'Player 2' },
-    ];
+    this.getPlayers()
 
     this.allCompetitions = [
       { name: 'Champions League', startDate: '2023-09-14' },
@@ -107,6 +104,7 @@ export class TeamComponent {
 
       this.teamService.makeTeamPlayerInvitation(invitation).subscribe((response:any)=>{
         alert(response.status)
+        this.getPlayers()
       }, (error) =>{
         const msgError = error.error
         alert(msgError.error);
@@ -116,6 +114,17 @@ export class TeamComponent {
 
     });
     console.log(`Inviting player with ID: ${playerId}`);
+
+  }
+
+  getPlayers(){
+    this.route.params.subscribe(params =>{
+      const id = params['id'];
+      this.teamService.getPlayersforTeam(id).subscribe((response:any)=>{
+        this.team.players = response.invitationTeam
+        console.log(response)
+      })
+    })
 
   }
 

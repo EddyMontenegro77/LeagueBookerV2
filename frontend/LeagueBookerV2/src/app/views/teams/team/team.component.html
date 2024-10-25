@@ -134,7 +134,8 @@
           <h3 class="card-title">Team Members</h3>
           <ul class="list-group">
             <li class="list-group-item" *ngFor="let player of team.players">
-              {{ player.name }} (ID: {{ player.id }})
+              {{ player.name }} {{player.status }} (ID: {{ player.id }})
+              
             </li>
           </ul>
         </div>

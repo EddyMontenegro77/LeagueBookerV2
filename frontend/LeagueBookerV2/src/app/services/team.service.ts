@@ -82,4 +82,7 @@ export class TeamService {
   makeTeamPlayerInvitation(invitation:TeamInvitationForm){
     return this.http.post(`${this.apiUrl}/teaminvitation/create`,invitation)
   }
+  getPlayersforTeam(id:number){
+    return this.http.get(`${this.apiUrl}/teaminvitation/team/${id}`)
+  }
 }
