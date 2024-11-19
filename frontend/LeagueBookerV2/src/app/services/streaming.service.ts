@@ -10,11 +10,14 @@ export class StreamingService {
   constructor(private http:HttpClient) { }
 
 
- generateCredentials(id:number){
-  return this.http.get(`${this.apiUrl}/createCredentials/streaming/${id}`)
+ generateCredentials(id:number,id_friendlyMatch:number){
+  return this.http.get(`${this.apiUrl}/streaming/createCredentials/${id}/${id_friendlyMatch}`)
  }
  getCredentials(id:number){
   return this.http.get(`${this.apiUrl}/streaming/${id}`)
+ }
+ getUserID(id:number){
+  return this.http.get(`${this.apiUrl}/streaming/watch/${id}`)
  }
 
 }

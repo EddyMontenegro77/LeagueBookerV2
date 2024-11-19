@@ -56,13 +56,14 @@ export class LeagueService{
     public async createLeague(stageDTO: CreateLeaguenDTO){
         const { tournament_id,idTeams,isDoubleRound } = stageDTO;
         try {
+            console.log(stageDTO)
 
             for (const team of idTeams) {
                 const verifyAccepted = `SELECT * FROM tournament_invitations WHERE tournament_id = ? AND team_id = ? AND status = 'accepted';`;
                 const verifiedValues = [tournament_id, team];
 
                 const [result] = await connection.promise().query(verifyAccepted, verifiedValues);
-  
+                console.log(result)
 
                 if (Array.isArray(result) && result.length === 0) {
                     throw CustomError.badRequest(`ID of team #${team} was not accepted`);
@@ -71,7 +72,7 @@ export class LeagueService{
             const idString = idTeams.map(num => num.toString());
 
             const futureMatches = RoundRobin(idTeams,1,false)
-           // console.log(futureMatches)
+            console.log(futureMatches)
            for(let index = 0; index < futureMatches.length; index++ ){
                 const matchesTeam = futureMatches[index];
                 const homeTeam =matchesTeam.player1
