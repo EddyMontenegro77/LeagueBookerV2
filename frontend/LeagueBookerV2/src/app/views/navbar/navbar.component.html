@@ -39,13 +39,13 @@
         <i class="bi bi-person-fill-add"></i>
         {{texts.register}}
       </button>
-      <button class="btn btn-sm my-btn" (click)="logOut()" *ngIf="isLoggedIn">
-        <i class="bi bi-box-arrow-in-left"></i>
-        {{texts.logout}}
-      </button>
       <button class="btn btn-sm my-btn" (click)="goToProfile()" routerLinkActive="active" *ngIf="isLoggedIn">
         <i class="bi bi-person-fill"></i>
         {{texts.profile}}
+      </button>
+      <button class="btn btn-sm my-btn" (click)="logOut()" *ngIf="isLoggedIn">
+        <i class="bi bi-box-arrow-in-left"></i>
+        {{texts.logout}}
       </button>
     </div>
   </div>

@@ -5,6 +5,7 @@
   "password":"Password",
   "passwordPH":"Enter your password...",
   "passwordHB":"Your password must be at least 8 characters long, contain letters and numbers, and must not contain spaces, special characters, or emoji.",
+  "notRegistered":"Don't have an account?",
   "btnTitle":"Log In",
   "googleLogIn":"Log In with Google"
 }

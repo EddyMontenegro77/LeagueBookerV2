@@ -10,6 +10,7 @@
   "confirmPassword":"Confirm password",
   "confirmPasswordPH":"Enter your password again...",
   "confirmPasswordHB":"Both inputs must match",
+  "alreadyRegistered":"Already have an account?",
   "pfp":"Upload your profile picture",
   "sex":"Sex",
   "male":"Male",
