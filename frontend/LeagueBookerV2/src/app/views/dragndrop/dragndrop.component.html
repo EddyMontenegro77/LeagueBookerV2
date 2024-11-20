@@ -1,0 +1,29 @@
+<div class="drag-and-drop-container">
+  <div class="player-list">
+    <div
+      class="player"
+      *ngFor="let player of players"
+      [draggable]="true"
+      (dragstart)="onDragStart($event, player)"
+    >
+      {{ player.number }} - {{player.name}}
+    </div>
+  </div>
+
+  <div
+    class="canvas"
+    (dragover)="onDragOver($event)"
+    (drop)="onDrop($event)"
+  >
+    <div
+      class="player-on-canvas"
+      *ngFor="let player of players"
+      [style.left.px]="player.position.x"
+      [style.top.px]="player.position.y"
+      [draggable]="true"
+      (dragstart)="onDragStart($event, player)"
+    >
+      {{ player.number }}
+    </div>
+  </div>
+</div>

@@ -27,6 +27,7 @@ import { BroadcastComponent } from './views/broadcast/broadcast.component';
 import { BracketComponent } from './views/match/bracket/bracket/bracket.component';
 import { guestguardGuard } from './guards/guestguard.guard';
 import { authguardGuard } from './guards/authguard.guard';
+import { DragndropComponent } from './views/dragndrop/dragndrop.component';
 
 export const routes: Routes = [
   {path:'', redirectTo:'home',pathMatch:'full'},
@@ -59,5 +60,6 @@ export const routes: Routes = [
   {path: 'create/news', component:CreateNewsComponent, canActivate: [authguardGuard]},
   {path: 'edit/news/:id', component:CreateNewsComponent, canActivate: [authguardGuard]},
   {path: 'news/details/:id', component:CreateNewsComponent},
+  {path: 'dragndrop', component:DragndropComponent},
   { path: '**', redirectTo: 'home' },
 ];
