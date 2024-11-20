@@ -33,36 +33,57 @@ export class StreamingService{
     }
 
 
-    public async createNew(id:number){
-        const verifiedQuery = 'SELECT * FROM users WHERE id = ?';
-        const verifiedValues = [id];
+    public async createNew(id:number,id_friendlyMatch: number){
+        try {
+            
+            const verifiedQuery = 'SELECT * FROM users WHERE id = ?';
+            const verifiedValues = [id];
+            
+            // Verificamos si el usuario existe
+            const result = await connection.promise().query(verifiedQuery, verifiedValues);
+            const user = result[0][0];
         
-        // Verificamos si el usuario existe
-        const result = await connection.promise().query(verifiedQuery, verifiedValues);
-        const user = result[0][0];
-    
-        if (!user) {
-            throw CustomError.badRequest("ID Not found");
-        }
-    
-        // Generamos el streamingUser como un hash del id
-        const streamingUser = crypto.createHash('sha256').update(id.toString()).digest('hex');
-    
-        // Generamos un UUID v4 para la streamingKey
-        const streamingKey = Uuid.v4();
-    
-        // Actualizamos las credenciales de streaming del usuario en la base de datos
-        const updateQuery = 'UPDATE users SET streamingUser = ?, streamingKey = ? WHERE id = ?';
-        const updateValues = [streamingUser, streamingKey, id];
-        
-        await connection.promise().query(updateQuery, updateValues);
-    
-        return {
-            streamingCredentials: {
-                streamingUser,
-                streamingKey
+            if (!user) {
+                throw CustomError.badRequest("ID Not found");
             }
-        };
+        
+            // Generamos el streamingUser como un hash del id
+            const streamingUser = crypto.createHash('sha256').update(id.toString()).digest('hex');
+        
+            // Generamos un UUID v4 para la streamingKey
+            const streamingKey = Uuid.v4();
+        
+            // Actualizamos las credenciales de streaming del usuario en la base de datos
+            const updateQuery = 'UPDATE users SET streamingUser = ?, streamingKey = ? WHERE id = ?';
+            const updateValues = [streamingUser, streamingKey, id];
+            
+            await connection.promise().query(updateQuery, updateValues);
+    
+            const verifiedQueryMatch = 'SELECT * FROM friendlyMatches WHERE id = ?';
+            const verifiedValuesMatch = [id_friendlyMatch];
+            
+            // Verificamos si el usuario existe
+            const resultMatch = await connection.promise().query(verifiedQueryMatch, verifiedValuesMatch);
+            const match = resultMatch[0][0];
+        
+            if (!match) {
+                throw CustomError.badRequest("ID Not found");
+            }
+    
+            const updateQueryMatch = 'UPDATE friendlyMatches SET stream_id = ? WHERE id = ?';
+            const updateValuesMatch = [streamingUser, id_friendlyMatch];
+            
+            await connection.promise().query(updateQueryMatch, updateValuesMatch);
+        
+            return {
+                streamingCredentials: {
+                    streamingUser,
+                    streamingKey
+                }
+            };
+        } catch (error) {
+            console.log(error)
+        }
 
             
 
@@ -97,5 +118,30 @@ export class StreamingService{
     
     }
 
+    public async getUserIDforStream(id:number){
+        try { 
+            const verifiedQuery = 'SELECT stream_id FROM friendlyMatches WHERE id = ?'; // Consulta solo los campos necesarios
+            const verifiedValues = [id];
+            
+            const result = await connection.promise().query(verifiedQuery, verifiedValues);
+            const user = result[0][0]; // Accedemos al primer resultado
+            
+            if (!user) {
+                throw CustomError.badRequest("ID Not found");
+            }
+            if(user.stream_id == null){
+                user.stream_id = "Stream id not found "
+            }
+    
+            return {
+                streamingCredentials: {
+                    streamingUser: user.stream_id,
+                }
+            };
+           
+        } catch (error) {
+            throw CustomError.internalServer(`${error}`);
+        }
+    }
 
 }

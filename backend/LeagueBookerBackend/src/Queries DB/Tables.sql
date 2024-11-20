@@ -196,6 +196,12 @@ CREATE TABLE team_invitations (
 ALTER TABLE team_invitations
 ADD CONSTRAINT unique_team_player_invitation UNIQUE (team_id, player_id);
 
+select * from team_invitations;
+
+SELECT team_invitations.id, name from team_invitations, teams where player_id = 11 and team_id = teams.id and status= 'pending';
+
+SELECT player_id, name,status from team_invitations,users where team_id = 7 and player_id = users.id;
+
 CREATE TABLE team_invitations_coach (
     id INT AUTO_INCREMENT PRIMARY KEY,     -- ID único para cada invitación
     team_id INT NOT NULL,                  -- ID del equipo que envía la invitación
@@ -317,7 +323,7 @@ drop table leagueMatch;
 select * from leagueMatch;
 SELECT * from leagueMatch where tournament_id = 15;
 
-
+select * from teams;
 CREATE TABLE league_match_events (
     id INT AUTO_INCREMENT PRIMARY KEY,
     match_id INT NOT NULL,               -- ID del partido
@@ -366,5 +372,10 @@ CREATE TABLE elimination_match_events (
 
 select * from tournaments;
 select * from tournament_invitations;
+SELECT * FROM tournament_invitations WHERE tournament_id = 13 AND team_id = 8 AND status = 'accepted';
 select * from teams;
+select * from leagueMatch;
 SELECT tm.id,tm.name from tournament_invitations, tournaments as t,teams as tm where tournament_id = 15 and t.id= tournament_id and tm.id = team_id;
+
+select * from users;
+

@@ -55,6 +55,8 @@ export class BroadcastComponent {
   }
 
   // Función para iniciar la transmisión del video al backend
+
+  //TODO hacer que aparezca luego de haber generado credenciales antes de pode iniciar a streamear 
   startStreaming(stream: MediaStream) {
 
 
@@ -105,9 +107,18 @@ export class BroadcastComponent {
   }
 
   generateCredentials(){
+    
+    this.userId = this.authService.decodeToken(localStorage.getItem("token")!).id
+    console.log(this.id) 
     console.log(this.userId)
+    this.streamingService.generateCredentials(this.userId,Number(this.id)).subscribe((data:any)=>{
+      const key = data.streamingCredentials.streamingKey
+      const user = data.streamingCredentials.streamingUser
+      alert(`User = ${user} and key = ${key}`)
+      //TODO generar para obs
 
-
+    })
+    
   }
 }
 

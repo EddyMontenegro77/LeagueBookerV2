@@ -20,7 +20,8 @@ export class StreamingrRoutes {
     // Definir las rutas
     router.get('/prueba', controller.prueba );
     router.get('/:id', controller.getNew ); //Da una noticia especifica
-    router.get('/createCredentials/:id', controller.createNew); // Crea una noticia
+    router.get('/watch/:id', controller.getUSERID ); //Da una noticia especifica
+    router.get('/createCredentials/:id/:id_friendlyMatch', controller.createNew); // Crea una noticia
     router.get('/verify-credentials/:userID/:key', controller.editNew); // Edita la noticia
 
 
