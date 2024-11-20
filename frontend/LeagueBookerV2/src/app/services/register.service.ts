@@ -35,10 +35,9 @@ export class RegisterService {
     return this.http.post<UploadResponse>(`${this.apiUrl}/upload/single/perfil`, formData).pipe(
       switchMap((uploadResponse : UploadResponse) => {
 
-        // Usa la respuesta de la primera solicitud para construir la segunda solicitud
-        // Por ejemplo, si necesitas el nombre del archivo o algún identificador
-        const fileName = uploadResponse.fileName; // Asumiendo que recibes el nombre del archivo
 
+        const fileName = uploadResponse.fileName; // Asumiendo que recibes el nombre del archivo
+        
         // Crear FormData para la segunda solicitud si es necesario
 
         formData.append('fileName', fileName);

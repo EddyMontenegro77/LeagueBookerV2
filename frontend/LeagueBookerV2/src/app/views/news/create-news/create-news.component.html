@@ -11,7 +11,11 @@
     </div>
     <div class="mb-3">
       <label for="image" class="form-label">{{ texts.imageLabel }}</label>
-      <input type="file" id="image" class="form-control" [(ngModel)]="news.image" name="image" required />
+      <input type="file" id="image" class="form-control" [(ngModel)]="news.imageUrl" name="image" required  (change)="onFileSelected($event)"/>
+    </div>
+    <div class="form-check mb-3">
+      <input type="checkbox" id="featured" class="form-check-input" [(ngModel)]="news.isFeatured" name="isFeatured" />
+      <label for="featured" class="form-check-label">{{ texts.featuredLabel }}</label>
     </div>
     <button type="submit" class="btn" style="background-color: #FFC107; color: #212121;">{{ texts.submitButton }}</button>
   </form>

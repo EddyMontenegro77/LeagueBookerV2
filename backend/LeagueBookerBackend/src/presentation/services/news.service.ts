@@ -86,7 +86,7 @@ export class NewsService{
     public async createNew(newDto: NewDTO){
         const { title,description,creator,imageUrl,isFeatured} = newDto;
      
-
+        
         const verifiedQuery = 'SELECT id from users where id = ?'
         const verifiedValues = [creator]
         

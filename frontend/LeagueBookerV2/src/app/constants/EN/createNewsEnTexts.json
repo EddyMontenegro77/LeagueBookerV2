@@ -3,5 +3,6 @@
   "titleLabel": "Title",
   "descriptionLabel": "Description",
   "imageLabel": "Upload Image",
-  "submitButton": "Create News"
+  "submitButton": "Create News",
+  "featuredLabel": "Is Featured?"
 }
