@@ -28,6 +28,7 @@ import { BracketComponent } from './views/match/bracket/bracket/bracket.componen
 import { guestguardGuard } from './guards/guestguard.guard';
 import { authguardGuard } from './guards/authguard.guard';
 import { DragndropComponent } from './views/dragndrop/dragndrop.component';
+import { CalendarTournamentComponent } from './views/match/bracket/calendar-tournament/calendar-tournament.component';
 
 export const routes: Routes = [
   {path:'', redirectTo:'home',pathMatch:'full'},
@@ -56,6 +57,7 @@ export const routes: Routes = [
   {path:'news', component:NewsComponent},
   {path: 'stream/:id', component:LiveStreamComponent},
   {path: 'bracket/:id', component:BracketComponent},
+  {path: 'calendarTournament/:id', component:CalendarTournamentComponent},
   {path: 'broadcast/:id', component:BroadcastComponent, canActivate: [authguardGuard]},
   {path: 'create/news', component:CreateNewsComponent, canActivate: [authguardGuard]},
   {path: 'edit/news/:id', component:CreateNewsComponent, canActivate: [authguardGuard]},

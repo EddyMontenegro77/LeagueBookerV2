@@ -1,7 +1,7 @@
 import { NgFor, NgIf } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import * as texts from '../../../constants/EN/tournamentEnTexts.json';
 import { TournamentService } from '../../../services/tournament.service';
 import { apiEnvironment } from '../../../environments/apiEnvironment';
@@ -26,7 +26,7 @@ export class TournamentComponent {
   refereeResults: any[] = [];
   id: string = '';
 
-  constructor(private route: ActivatedRoute, private tournamentsService: TournamentService,private teamService:TeamService) {}
+  constructor(private route: ActivatedRoute, private tournamentsService: TournamentService,private teamService:TeamService, private router: Router) {}
 
   ngOnInit() {
     // GET ID FROM URL
@@ -107,5 +107,34 @@ export class TournamentComponent {
       })
 
     });
+  }
+  goToMatches(category:String){
+    console.log(category)
+    if(category === 'elimination'){
+      this.router.navigateByUrl(`/bracket/${this.id}`)
+    }
+    else if(category === 'league'){
+      this.router.navigateByUrl(`calendarTournament/${this.id}`)
+    }
+  }
+  createMatches(){
+    const acceptedTeams = this.tournament_teams.filter(team => team.status === "accepted");
+    console.log(acceptedTeams)
+
+    const names = acceptedTeams.map(team => team.name);
+
+
+    const confirmation = confirm(
+      `The matches will be created for the following teams:\n\n${names.join('\n')}\n\n Once confirmed, this action cannot be undone. Are you sure you want to proceed?`
+  );
+  
+  if (confirmation) {
+
+      alert("The matches have been successfully created!");
+   
+  } else {
+      alert("Action canceled. No matches were created.");
+  }
+
   }
 }

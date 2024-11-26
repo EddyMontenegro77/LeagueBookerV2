@@ -20,6 +20,15 @@
       </div>
     </div>
 
+    <div class="container mt-4"> <!-- Habria que centrarlo o algo jaja-->
+      <div class="d-flex justify-content-between mb-4">
+        <button class="btn my-btn" (click)="goToMatches(tournament.type)">Ver partidos</button>
+      </div>
+
+      <div class="container mt-4"> <!-- Habria que centrarlo o algo jaja-->
+        <div class="d-flex justify-content-between mb-4">
+          <button class="btn my-btn" (click)="createMatches()">Create Matches</button>
+        </div>
     <div class="col-md-6">
       <form (submit)="searchTeam()" class="card shadow-lg mb-4 p-3">
         <h3 class="card-title">{{ texts.searchTitle }}</h3>

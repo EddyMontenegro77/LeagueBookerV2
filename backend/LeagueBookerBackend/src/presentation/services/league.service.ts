@@ -14,7 +14,7 @@ export class LeagueService{
 
     public async getLeagueMatches(id:number){
         try { 
-            const verifiedQuery = 'SELECT * from leagueMatch where tournament_id = ?' //TODO falta definir que se necesita en el front
+            const verifiedQuery = 'SELECT *, t1.name as nameHome, t2.name as awayName from leagueMatch,teams as t1, teams as t2 where tournament_id = ? and home_team_id = t1.id and away_team_id = t2.id; ' //TODO falta definir que se necesita en el front
 
             const verifiedValues = [id]
             
@@ -26,7 +26,7 @@ export class LeagueService{
                 throw CustomError.badRequest("ID Not found")
             }
             const matches = result as any[]; // Asegurar el tipo
-
+           /* console.log(matches)
             const groupedMatches = matches.reduce((acc, match) => {
                 const stage = match.stage_id;
             
@@ -36,14 +36,14 @@ export class LeagueService{
             
                 acc[stage].push(match); // Agrega el partido al grupo correspondiente
                 return acc;
-            }, {});
+            }, {});*/
 
             
    
 
 
             return {
-                mathches: groupedMatches
+                matches: matches
             }
        
         } catch (error) {

@@ -96,4 +96,8 @@ export class TournamentService {
     return this.http.post(`${this.apiUrl}/tournamentinvitation/create`,invitation)
   }
 
+  getCalendarTournament(id:number){
+    return this.http.get(`${this.apiUrl}/league/${id}`)
+  }
+
 }
