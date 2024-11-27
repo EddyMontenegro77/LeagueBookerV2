@@ -24,6 +24,8 @@ export class CreateFriendlyComponent {
   matchTime: string = "";
   teamOne: string = "";
   teamTwo: string = "";
+  teamOneId: string = '';
+  teamTwoId: string = '';
   matchLocation: string = "";
   selectedTournament: string = ""; // No tournament = single friendly match OR add friendly category
   stageId:string = ""
@@ -48,7 +50,7 @@ export class CreateFriendlyComponent {
   createMatch() {
     // Validations
 
-    const newMatch = new FriendlyMatchForm(this.teamOne, this.teamTwo, this.matchDate, this.matchTime, this.matchLocation);
+    const newMatch = new FriendlyMatchForm(this.teamOneId, this.teamTwoId, this.matchDate, this.matchTime, this.matchLocation);
     console.log(newMatch);
 
     this.friendlyMatchService.createFriendlyMatch(newMatch).subscribe(
@@ -59,13 +61,27 @@ export class CreateFriendlyComponent {
         },(error) => {
         console.error('Error fetching tournaments', error);
       }
-    
+
   )
-    
+
 
   }
   onTeamSelected(selectIndex: number, teamId: number): void {
     //this.selectedTeams[selectIndex] = teamId; // Guarda el ID del equipo seleccionado en el índice correspondiente
     console.log(this.selectedTeams); // Muestra los equipos seleccionados
   }
+
+  /**
+   * Convierte el nombre del equipo seleccionado al ID correspondiente.
+   */
+  onTeamChange(teamField: 'teamOne' | 'teamTwo', teamName: string) {
+    const selectedTeam = this.teams.find((team) => team.name === teamName);
+    if (teamField == 'teamOne') {
+      this.teamOneId = selectedTeam ? selectedTeam.id : '';
+    } else if (teamField == 'teamTwo') {
+      this.teamTwoId = selectedTeam ? selectedTeam.id : '';
+    }
+    console.log(`${teamField} ID:`, teamField == 'teamOne' ? this.teamOneId : this.teamTwoId);
+  }
+
 }
