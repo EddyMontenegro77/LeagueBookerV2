@@ -374,20 +374,20 @@ export class FriendlyMatchService{
 
     public async updatePlayerPosition(playerId: number, teamId: number, position: { x: number, y: number }) {
         try {
-            console.log(position)
+            
             // Verify if the player exists
             const verifyPlayerQuery = `SELECT id FROM team_invitations WHERE player_id = ? AND team_id = ? and status = 'accepted' `;
             const playerValues = [playerId, teamId];
            
             const [playerResult] = await connection.promise().query(verifyPlayerQuery, playerValues);
-            console.log(playerResult)
+            
             if (!playerResult[0]) {
                 throw CustomError.badRequest("Player not found in the specified team");
             }
-            console.log("hola?")
+            
             // Update the player's position
             const updatePositionQuery = `UPDATE team_invitations SET position_x = ?, position_y = ? WHERE player_id = ? AND team_id = ? AND status = 'accepted' `;
-            console.log(position.x, position.y)
+            
             const updateValues = [position.x, position.y, playerId,teamId];
             await connection.promise().query(updatePositionQuery, updateValues);
     
