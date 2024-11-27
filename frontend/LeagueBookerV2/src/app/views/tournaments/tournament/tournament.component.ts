@@ -7,6 +7,7 @@ import { TournamentService } from '../../../services/tournament.service';
 import { apiEnvironment } from '../../../environments/apiEnvironment';
 import { TeamService } from '../../../services/team.service';
 import { TournamentInvitationForm } from '../../../models/tournaments/tem-invitation.model';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-tournament',
@@ -25,10 +26,16 @@ export class TournamentComponent {
   searchResults: any[] = [];
   refereeResults: any[] = [];
   id: string = '';
+  isOwner : boolean = false
+  ownerId : number = 0;
 
-  constructor(private route: ActivatedRoute, private tournamentsService: TournamentService,private teamService:TeamService, private router: Router) {}
+  constructor(private route: ActivatedRoute, private tournamentsService: TournamentService,private teamService:TeamService, private router: Router,private authService: AuthService) {}
 
   ngOnInit() {
+
+    const token = localStorage.getItem('token') || ''
+
+    this.ownerId = this.authService.decodeToken( token ).id
     // GET ID FROM URL
     this.route.paramMap.subscribe((params) => {
       this.id = params.get('id') || ''; // ID tournament
@@ -39,6 +46,10 @@ export class TournamentComponent {
           console.log(response);
           this.tournament = response.tournament;
           this.tournament.logo_url = `${apiEnvironment.apiUrl}/images/tournament/${response.tournament.logo_url}`;
+          if(this.ownerId === response.tournament.owner_id){
+            this.isOwner = true
+          }
+          
         },
         (error) => {
           console.error(error);

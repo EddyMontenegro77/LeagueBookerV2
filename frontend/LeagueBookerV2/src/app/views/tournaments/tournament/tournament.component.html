@@ -18,17 +18,18 @@
           <img [src]="tournament.logo_url" alt="{{ tournament.name }} logo" class="img-fluid rounded shadow" />
         </p>
       </div>
+
       <div class="container mt-4 justify-items-center">
         <div class="d-flex justify-content-center gap-3">
           <button class="btn my-btn" (click)="goToMatches(tournament.type)"><i class="bi bi-eye-fill m-1"></i>Watch matches</button>
-          <button class="btn my-btn" (click)="createMatches()"><i class="bi bi-journal-text m-1"></i>Create Matches</button>
-          <button class="btn my-btn" (click)="addNews()"><i class="bi bi-newspaper m-1"></i>Add News</button>
+          <button class="btn my-btn" (click)="createMatches()" *ngIf="isOwner"><i class="bi bi-journal-text m-1"></i>Create Matches</button>
+          <button class="btn my-btn" (click)="addNews()" *ngIf="isOwner" ><i class="bi bi-newspaper m-1"></i>Add News</button>
         </div>
       </div>
     </div>
 
 
-    <div class="col-md-6">
+    <div class="col-md-6" *ngIf="isOwner">
       <form (submit)="searchTeam()" class="card shadow-lg mb-4 p-3">
         <h3 class="card-title">{{ texts.searchTitle }}</h3>
         <div class="mb-3">
@@ -57,7 +58,7 @@
   </div>
 
   <!-- Invite Referees Section -->
-  <div class="row mb-4">
+  <div class="row mb-4" *ngIf="isOwner" >
     <div class="col-md-6">
       <div class="card shadow-lg mb-4 p-3">
         <form (submit)="searchReferee()" class="mb-4">

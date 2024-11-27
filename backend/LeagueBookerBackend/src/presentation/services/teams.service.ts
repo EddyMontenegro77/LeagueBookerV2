@@ -16,7 +16,8 @@ export class TeamsService{
                 teams.name, 
                 teams.acronym, 
                 teams.category, 
-                teams.logo_url, 
+                teams.logo_url,
+                teams.owner_id, 
                 u1.name AS ownerName, 
                 u2.name AS coachName 
             FROM 

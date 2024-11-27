@@ -23,7 +23,7 @@
     </div>
 
     <!-- Search Player to Invite -->
-    <div class="col-md-6">
+    <div class="col-md-6" *ngIf="isTeamOwner">
       <div class="card shadow-lg mb-4">
         <div class="card-body">
           <h3 class="card-title">{{ texts.searchPlayerTitle }}</h3>
@@ -60,7 +60,7 @@
   </div>
 
   <!-- Search Coach to Invite -->
-  <div class="row">
+  <div class="row" *ngIf="isTeamOwner">
     <div class="col-md-6">
       <div class="card shadow-lg mb-4">
         <div class="card-body">

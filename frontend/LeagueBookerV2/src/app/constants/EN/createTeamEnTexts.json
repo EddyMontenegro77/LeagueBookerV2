@@ -17,5 +17,7 @@
   "categoryFemaleReq": "female",
   "categoryMixedReq": "mixed",
   "btnTitle": "Create Team",
-  "btnCreate": "Create Team"
+  "btnCreate": "Create Team",
+  "btnEdit": "Edit Team",
+  "editTitle": "Edit Team"
 }

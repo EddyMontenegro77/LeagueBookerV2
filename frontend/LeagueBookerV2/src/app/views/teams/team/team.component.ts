@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { apiEnvironment } from '../../../environments/apiEnvironment';
 import { FormsModule } from '@angular/forms';
 import { TeamInvitationForm } from '../../../models/teams/tem-invitation.model';
+import { AuthService } from '../../../services/auth.service';
 
 
 @Component({
@@ -24,6 +25,8 @@ export class TeamComponent {
   coachSearch: string = '';
   searchResults: any[] = [];
   coachResults: any[] = [];
+  isTeamOwner: boolean= false;
+  teamOwnerId : number=0;
   dummyPlayers = [
     { id: 1, name: 'Lionel Messi' },
     { id: 2, name: 'Cristiano Ronaldo' },
@@ -39,15 +42,26 @@ export class TeamComponent {
     { id: 5, name: 'Thomas Tuchel' },
   ];
 
-  constructor(private route: ActivatedRoute, private teamService: TeamService) {}
+  constructor(private route: ActivatedRoute, private teamService: TeamService, private authService: AuthService) {}
 
   ngOnInit(): void {
+
+    const token = localStorage.getItem('token') || ''
+
+    this.teamOwnerId = this.authService.decodeToken( token ).id
+
+
+
     const id = this.route.snapshot.paramMap.get('id') || '';
 
     this.teamService.getTeamById(id).subscribe(
       (data: any) => {
+        console.log(data.team)
         this.team = data.team;
         this.team.logo_url = `${apiEnvironment.apiUrl}/images/team/${data.team.logo_url}`;
+        if(this.teamOwnerId === data.team.owner_id){
+          this.isTeamOwner = true
+        }
       },
       (error) => {
         console.log(error);
