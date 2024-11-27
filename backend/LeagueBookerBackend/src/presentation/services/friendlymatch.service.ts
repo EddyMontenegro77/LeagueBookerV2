@@ -10,7 +10,7 @@ export class FriendlyMatchService{
 
     public async getFriendlyMatch(id:number){
         try { 
-            const verifiedQuery = 'select fm.*,t1.name as HomeName, t2.name as AwayName from friendlyMatches fm, teams as t1, teams as t2 where fm.id = ? and home_team_id = t1.id and away_team_id = t2.id;' //TODO falta definir que se necesita en el front
+            const verifiedQuery = 'select fm.*,t1.name as HomeName, t2.name as AwayName, t1.coach_id as CoachHome, t2.coach_id as CoachAway,t1.owner_id   from friendlyMatches fm, teams as t1, teams as t2 where fm.id = ? and home_team_id = t1.id and away_team_id = t2.id;' //TODO falta definir que se necesita en el front
             const verifiedValues = [id]
             
             
@@ -330,6 +330,74 @@ export class FriendlyMatchService{
             throw CustomError.internalServer(`${ error }`);
         }
 
-    }   
+    }
+    
+    public async getPlayersOfMatch(id_team: number){
+        try { 
+            const verifiedQuery = `select * from team_invitations, players, users as u where team_id = ? and status = 'accepted' and player_id = user_id and user_id = u.id;` //TODO falta definir que se necesita en el front
+            const verifiedValues = [id_team]
+            
+            
+            const result = await connection.promise().query(verifiedQuery,verifiedValues);
+            const myNew = result[0]
+
+            if(!myNew){
+                throw CustomError.badRequest("ID Not found")
+            }
+            return {
+                players: myNew
+            }
+       
+        } catch (error) {
+            throw CustomError.internalServer(`${ error }`);
+        }
+    }
+
+    public async updatePositionPlayers(data:any ){
+        let updateResults = []
+        for (const player of data) {
+            try {
+                console.log(player)
+                const result = await this.updatePlayerPosition(player.id, player.team_id, player.position);
+                updateResults.push(result);
+            } catch (error) {
+                // Handle error for individual player updates
+                updateResults.push({ error: `Failed to update player ID ${player.id}: ${error.message}` });
+            }
+        }
+        console.log(updateResults)
+        return {
+            status:"Completed"
+        }
+
+    }
+
+    public async updatePlayerPosition(playerId: number, teamId: number, position: { x: number, y: number }) {
+        try {
+            
+            // Verify if the player exists
+            const verifyPlayerQuery = `SELECT id FROM team_invitations WHERE player_id = ? AND team_id = ? and status = 'accepted' `;
+            const playerValues = [playerId, teamId];
+           
+            const [playerResult] = await connection.promise().query(verifyPlayerQuery, playerValues);
+            
+            if (!playerResult[0]) {
+                throw CustomError.badRequest("Player not found in the specified team");
+            }
+            
+            // Update the player's position
+            const updatePositionQuery = `UPDATE team_invitations SET position_x = ?, position_y = ? WHERE player_id = ? AND team_id = ? AND status = 'accepted' `;
+            
+            const updateValues = [position.x, position.y, playerId,teamId];
+            await connection.promise().query(updatePositionQuery, updateValues);
+    
+            return {
+                status: `Player position updated successfully.`
+            };
+    
+        } catch (error) {
+            throw CustomError.internalServer(`${error}`);
+        }
+    }
    
 }

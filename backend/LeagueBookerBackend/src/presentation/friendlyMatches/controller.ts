@@ -96,6 +96,21 @@ export class FriendlyMatchController{
         //return res.status(200).json({"Get new":"a"})
 
     }
+
+    getPlayersOfMatch = (req: Request, res:Response) =>{
+ 
+        const team_id = req.params.team_id
+
+        if(isNaN(Number(team_id))) return res.status(400).json({"error": "TeamID invalid"})
+
+        this.friendlyMatchService.getPlayersOfMatch(Number(team_id)).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+        //return res.status(200).json({"Get new":"a"})
+
+    }
    
 
 
@@ -151,6 +166,19 @@ export class FriendlyMatchController{
             )
         //return res.status(200).json({"Get new":"a"})
 
+    }
+
+    updatePosition =(req: Request, res:Response) =>{
+        //const id = req.params.id 
+        const data = req.body
+       // if(isNaN(Number(id))) return res.status(400).json({"error": "ID invalid"})
+         
+
+        this.friendlyMatchService.updatePositionPlayers(data).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
     }
    
 

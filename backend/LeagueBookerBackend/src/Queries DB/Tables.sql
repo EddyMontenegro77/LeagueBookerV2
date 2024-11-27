@@ -143,7 +143,11 @@ ALTER TABLE friendlyMatches
 ADD CONSTRAINT fk_referee
 FOREIGN KEY (referee_id) REFERENCES referees(user_id);
 
+ALTER TABLE friendlyMatches
+ADD COLUMN stream_id  VARCHAR(255) NULL; 
 
+
+select * from friendlyMatches;
 select fm.*,t1.name as HomeName, t2.name as AwayName from friendlyMatches fm, teams as t1, teams as t2 where fm.id = 2 and home_team_id = t1.id and away_team_id = t2.id;
 
 SELECT 
@@ -154,6 +158,8 @@ ORDER BY matchDate, matchTime ;
 
 
 select * from teams;
+
+select * from notices;
 
 
 select * from users;
@@ -379,3 +385,16 @@ SELECT tm.id,tm.name from tournament_invitations, tournaments as t,teams as tm w
 
 select * from users;
 
+SELECT *, t1.name as nameHome, t2.name as awayName from leagueMatch,teams as t1, teams as t2 where tournament_id = 13 and home_team_id = t1.id and away_team_id = t2.id; 
+
+select * from leagueMatch;
+select * from teams;
+select * from coaches;
+
+select fm.*,t1.name as HomeName, t2.name as AwayName, t1.coach_id as CoachHome, t2.coach_id as CoachAwy,t1.owner_id   from friendlyMatches fm, teams as t1, teams as t2 where fm.id = 1 and home_team_id = t1.id and away_team_id = t2.id;
+
+select * from players;
+
+select * from team_invitations;
+
+select * from team_invitations, players, users as u where team_id =7 and status = 'accepted' and player_id = user_id and user_id = u.id;
