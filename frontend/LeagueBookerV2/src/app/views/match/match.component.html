@@ -1,6 +1,6 @@
 <div class="container mt-4">
   <div class="row justify-content-center">
-    <div class="col-md-8">
+    <div class="col-12 col-md-8">
       <div class="card">
         <div class="card-header text-center">
           <h3>{{ texts.matchInfoTitle }}</h3>
@@ -23,5 +23,26 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-center m-3">
+  <button (click)="toggleTeamArrangement()" class="btn my-btn m-1 v-flex align-items-center justify-content-center">
+    <div>
+      <span *ngIf="teamArrangement">{{ texts.show }} {{ match.HomeName }}</span>
+      <span *ngIf="!teamArrangement">{{ texts.show }} {{ match.AwayName }}</span>
+    </div>
+    <i class="bi bi-arrow-left-right m-1"></i>
+  </button>
+</div>
+<div class="d-flex justify-content-center">
+  <div class="col-12 col-md-6 m-3">
+    <h4 class="text-center" *ngIf="!teamArrangement">{{ match.HomeName }} - {{ texts.playerArrangement }}</h4>
+    <h4 class="text-center" *ngIf="teamArrangement">{{ match.AwayName }} - {{ texts.playerArrangement }}</h4>
+    <app-dragndrop
+      [players]="this.players"
+      (playersChange)="onPlayersChange($event)"
+      [isDragEnabled]="this.isDragEnabled">
+    </app-dragndrop>
   </div>
 </div>
