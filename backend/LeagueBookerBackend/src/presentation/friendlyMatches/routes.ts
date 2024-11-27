@@ -29,7 +29,8 @@ export class FriendlyMatchRoutes {
     router.get('/events/:id', controller.getEventOfMatch );
     router.get('/events/:match_id/:id', controller.getEventOfTeamMatch );
     router.get('/stats/:match_id', controller.getStatsOfTeamMatch)
-
+    router.get('/players/:team_id',controller.getPlayersOfMatch)
+    router.put('/updateposition',controller.updatePosition)
 
     return router;
   }

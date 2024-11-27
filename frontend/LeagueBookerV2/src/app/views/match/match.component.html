@@ -13,8 +13,8 @@
           <p><strong>{{ texts.score }}:</strong> {{ match.score_home }} - {{ match.score_away }}</p>
           <p><strong>{{ texts.status }}:</strong> {{ match.status }}</p>
         </div>
-        <div class="card-footer text-center">
-          <button class="btn my-btn stream-btn me-2" (click)="startStream()">
+        <div class="card-footer text-center" >
+          <button class="btn my-btn stream-btn me-2" (click)="startStream()" *ngIf="isOwnerHome">
             <i class="bi bi-play-circle"></i> {{ texts.startStream }}
           </button>
           <button class="btn my-btn stream-btn" (click)="viewStream()">
@@ -41,7 +41,7 @@
     <h4 class="text-center" *ngIf="teamArrangement">{{ match.AwayName }} - {{ texts.playerArrangement }}</h4>
     <app-dragndrop
       [players]="this.players"
-      (playersChange)="onPlayersChange($event)"
+      (playersChange)="onPlayersChange($event, teamArrangement)"
       [isDragEnabled]="this.isDragEnabled">
     </app-dragndrop>
   </div>

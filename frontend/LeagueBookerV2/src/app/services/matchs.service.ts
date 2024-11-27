@@ -32,4 +32,10 @@ export class MatchsService { //Friendly
   deleteMatch(id:number){
 
   }
+  getPlayersByTeamID(id:number){
+    return this.http.get(`${this.apiUrl}/friendlymatch/players/${id}`)
+  }
+  updatePosition(data:any){
+    return this.http.put(`${this.apiUrl}/friendlymatch/updateposition`,data)
+  }
 }
