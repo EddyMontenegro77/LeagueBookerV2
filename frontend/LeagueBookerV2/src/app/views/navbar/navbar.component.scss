@@ -101,3 +101,17 @@
 a{
   text-decoration: none;
 }
+
+.nav-link {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-link:hover {
+  background-color: #212121; /* Cambia a amarillo al pasar el mouse */
+  color: #212121; /* Texto oscuro */
+}
+
+.nav-link.active {
+  background-color: #2e7d32; /* Verde oscuro para la pestaña activa */
+  color: #fff;
+}
