@@ -18,7 +18,7 @@ export class MatchComponent {
   teamArrangement = false;
   match: any = {};
   players: any = {};
-  isDragEnabled: boolean = true;
+  isDragEnabled: boolean = false;
   isCoachHome : boolean = false;
   isCoachAway: boolean = false;
   isOwnerHome: boolean = false;
@@ -60,10 +60,27 @@ export class MatchComponent {
       if(id_logged === data.friendlyMatch.owner_id){
         this.isOwnerHome = true
       }
+
       this.home_id = data.friendlyMatch.home_team_id
       this.away_id = data.friendlyMatch.away_team_id
+
+      console.log(data.friendlyMatch.CoachHome)
+      console.log(this.teamArrangement)
+      if(id_logged === data.friendlyMatch.CoachHome){
+        this.isCoachHome = true
+        this.isDragEnabled = true
+        
+      }
+      if(id_logged === data.friendlyMatch.CoachAway){
+        this.isCoachAway = true
+        this.isDragEnabled = true
+      }
+
+
       this.matchService.getPlayersByTeamID(Number(this.home_id)).subscribe((data:any)=>{
       console.log(data)
+
+
 
       this.HomePlayers = data.players.map((player:any) => ({
         id: player.id,
@@ -83,14 +100,13 @@ export class MatchComponent {
         number: player.shirt_number,
         position: { x: player.position_x, y: player.position_y }
       }));
-      
-
-    
 
       })
       //this.HomePlayers = this.match.homePlayers; // Carga los jugadores iniciales
       //this.AwayPlayers = this.match.awayPlayers;
       this.players = this.HomePlayers
+
+
     });
 
 
@@ -103,6 +119,9 @@ export class MatchComponent {
 
     // Cambiar jugadores según el equipo seleccionado
     this.players = !this.teamArrangement ? this.AwayPlayers : this.HomePlayers;
+
+   
+    
   }
 
   startStream() {

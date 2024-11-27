@@ -3,7 +3,7 @@ export class CoachDTO {
         public readonly userId: number,
         public readonly start_Date: Date,
         public readonly coachingStyle: string,
-        public readonly hierarchyLevel: 'head_coach' | 'assistant_coach',
+        public readonly hierarchyLevel: 'head coach' | 'assistant coach',
         public readonly contactEmail: string,
         public readonly contactPhone: string
     ) {}
@@ -13,7 +13,7 @@ export class CoachDTO {
 
         if (typeof userId !== 'number' || userId <= 0) return ['Invalid user ID'];
         if (!coachingStyle) return ['Missing coaching style'];
-        if (!['head_coach', 'assistant_coach'].includes(hierarchyLevel)) return ['Invalid hierarchy level'];
+        if (!['head coach', 'assistant coach'].includes(hierarchyLevel)) return ['Invalid hierarchy level'];
         if (!contactEmail || !/\S+@\S+\.\S+/.test(contactEmail)) return ['Invalid contact email'];
         if (!contactPhone || contactPhone.length > 20) return ['Invalid contact phone']; // Asumire que solo guate?
 

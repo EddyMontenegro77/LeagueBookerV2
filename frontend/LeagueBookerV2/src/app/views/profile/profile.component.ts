@@ -188,6 +188,8 @@ export class ProfileComponent implements OnInit {
 
   registerAsCoach() {
     const id = this.route.snapshot.paramMap.get('id') || '';
+
+
     const coachData = new CoachDTO(Number(id),this.coach.startDate, this.coach.coachingStyle,this.coach.hierarchyLevel,this.coach.contactEmail,this.coach.contactPhone)
     console.log(coachData)
 

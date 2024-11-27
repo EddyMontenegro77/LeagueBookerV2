@@ -202,6 +202,10 @@ CREATE TABLE team_invitations (
 ALTER TABLE team_invitations
 ADD CONSTRAINT unique_team_player_invitation UNIQUE (team_id, player_id);
 
+ALTER TABLE team_invitations
+ADD COLUMN position_x DECIMAL(10, 2) NULL,
+ADD COLUMN position_y DECIMAL(10, 2) NULL;
+
 select * from team_invitations;
 
 SELECT team_invitations.id, name from team_invitations, teams where player_id = 11 and team_id = teams.id and status= 'pending';
