@@ -18,17 +18,16 @@
           <img [src]="tournament.logo_url" alt="{{ tournament.name }} logo" class="img-fluid rounded shadow" />
         </p>
       </div>
+      <div class="container mt-4 justify-items-center">
+        <div class="d-flex justify-content-center gap-3">
+          <button class="btn my-btn" (click)="goToMatches(tournament.type)"><i class="bi bi-eye-fill m-1"></i>Watch matches</button>
+          <button class="btn my-btn" (click)="createMatches()"><i class="bi bi-journal-text m-1"></i>Create Matches</button>
+          <button class="btn my-btn" (click)="addNews()"><i class="bi bi-newspaper m-1"></i>Add News</button>
+        </div>
+      </div>
     </div>
 
-    <div class="container mt-4"> <!-- Habria que centrarlo o algo jaja-->
-      <div class="d-flex justify-content-between mb-4">
-        <button class="btn my-btn" (click)="goToMatches(tournament.type)">Ver partidos</button>
-      </div>
 
-      <div class="container mt-4"> <!-- Habria que centrarlo o algo jaja-->
-        <div class="d-flex justify-content-between mb-4">
-          <button class="btn my-btn" (click)="createMatches()">Create Matches</button>
-        </div>
     <div class="col-md-6">
       <form (submit)="searchTeam()" class="card shadow-lg mb-4 p-3">
         <h3 class="card-title">{{ texts.searchTitle }}</h3>
@@ -42,14 +41,14 @@
             [placeholder]="texts.teamSearchPlaceholder"
           />
         </div>
-        <button type="submit" class="btn my-btn">{{ texts.searchButton }}</button>
+        <button type="submit" class="btn my-btn">{{ texts.searchButton }} <i class="bi bi-search m-1"></i></button>
       </form>
 
       <div *ngIf="searchResults.length > 0" class="mt-4">
         <h5>{{ texts.resultsTitle }}</h5>
         <ul class="list-group">
           <li *ngFor="let result of searchResults" class="list-group-item d-flex justify-content-between">
-            {{ result.name }}
+            <b><a [href]="'team/' + result.id">{{ result.name }}</a></b>
             <button class="btn btn-sm btn-success" (click)="addTeam(result.id)">{{ texts.addButton }}</button>
           </li>
         </ul>
@@ -73,14 +72,14 @@
               [placeholder]="texts.refereeSearchPlaceholder"
             />
           </div>
-          <button type="submit" class="btn my-btn">{{ texts.searchButton }}</button>
         </form>
+        <button type="submit" class="btn my-btn">{{ texts.searchButton }} <i class="bi bi-search m-1"></i></button>
 
         <div *ngIf="refereeResults.length > 0" class="mt-4">
           <h5>{{ texts.refereeResultsTitle }}</h5>
           <ul class="list-group">
             <li *ngFor="let referee of refereeResults" class="list-group-item d-flex justify-content-between">
-              {{ referee.name }}
+              <b><a [href]="'profile/' + referee.id">{{ referee.name }}</a></b>{{ referee.name }}
               <button class="btn btn-sm btn-success" (click)="inviteReferee(referee.id)">{{ texts.inviteButton }}</button>
             </li>
           </ul>
@@ -135,7 +134,7 @@
       <h3 class="card-title">{{ texts.tournamentTeamsTitle }}</h3>
       <ul class="list-group">
         <li *ngFor="let team of tournament_teams" class="list-group-item">
-          {{ team.name }} {{team.status}}  (ID: {{ team.id }}) 
+          {{ team.name }} {{team.status}}  (ID: {{ team.id }})
         </li>
       </ul>
     </div>

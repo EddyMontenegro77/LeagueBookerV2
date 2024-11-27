@@ -16,10 +16,14 @@
 
 .card-body {
   padding: 1rem;
+  flex-grow: 1;
 }
 
 .card {
-  margin-bottom: 15px;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .pagination .page-item.active .page-link {
@@ -29,4 +33,10 @@
 
 .pagination .page-link {
   color: #2E7D32;
+}
+
+.news-image {
+  max-height: 25rem;
+  max-width: 25rem;
+  object-fit: cover;
 }

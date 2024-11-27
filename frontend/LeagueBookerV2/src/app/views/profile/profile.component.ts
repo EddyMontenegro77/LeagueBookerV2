@@ -68,9 +68,9 @@ export class ProfileComponent implements OnInit {
   isCoach: boolean = false;
   isReferee: boolean = false;
 
-  countries: string[] = ['USA', 'Argentina', 'Brazil', 'Germany', 'Spain', 'France', 'Other']; // Opciones de nacionalidad
+  countries: string[] = ['USA', 'Argentina', 'Brazil', 'Germany', 'Spain', 'France', 'Other'];
   positions: string[] = ['goalkeeper', 'defender', 'midfielder', 'forward'];
-  hierarchy: string[] = ['head_coach', 'assistant_coach'];
+  hierarchy: string[] = ['head coach', 'assistant coach'];
   category: string[] = ['professional', 'amateur', 'youth'];
 
   constructor(private usersService: UsersService, private route: ActivatedRoute, private playerService: PlayerService
@@ -122,7 +122,7 @@ export class ProfileComponent implements OnInit {
 
         this.coach.startDate = response.coach.start_date
         this.coach.coachingStyle = response.coach.coaching_style
-        this.coach.hierarchyLevel =response.coach.hierarchy_level
+        this.coach.hierarchyLevel = response.coach.hierarchy_level
         this.coach.contactEmail=response.coach.contact_email
         this.coach.contactPhone=response.coach.contact_phone
 

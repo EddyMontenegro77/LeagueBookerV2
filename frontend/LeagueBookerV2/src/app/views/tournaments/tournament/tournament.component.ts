@@ -47,7 +47,7 @@ export class TournamentComponent {
 
 
       this.getTeams()
-      
+
 
 
 
@@ -78,7 +78,11 @@ export class TournamentComponent {
     }
     console.log('Searching for team:', this.teamName);
 
-    
+
+  }
+
+  addNews(){
+    this.router.navigate(['create/news']);
   }
 
   inviteReferee(refereeId: number) {
@@ -127,11 +131,11 @@ export class TournamentComponent {
     const confirmation = confirm(
       `The matches will be created for the following teams:\n\n${names.join('\n')}\n\n Once confirmed, this action cannot be undone. Are you sure you want to proceed?`
   );
-  
+
   if (confirmation) {
 
       alert("The matches have been successfully created!");
-   
+
   } else {
       alert("Action canceled. No matches were created.");
   }
