@@ -46,3 +46,97 @@
     </app-dragndrop>
   </div>
 </div>
+
+<div class="text-center" >
+  <button class="btn my-btn stream-btn me-2" (click)="openModal()" *ngIf="isReferee || isCreator"> 
+    <i class="bi bi-graph-up-arrow"></i> Add Stats
+  </button>
+</div>
+
+
+<div class="modal fade" id="statsModal" tabindex="-1" aria-labelledby="statsModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="statsModalLabel">Add Match Event</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="eventForm">
+          <div class="mb-3">
+            <label for="teamId" class="form-label">Team</label>
+            <select class="form-select" id="teamId" formControlName="teamId">
+              <option *ngFor="let team of teams" [value]="team.id">{{ team.name }}</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="playerId" class="form-label">Player</label>
+            <select class="form-select" id="playerId" formControlName="playerId">
+              <option *ngFor="let player of allPlayers" [value]="player.id">{{player.number}} - {{ player.name }}</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="eventType" class="form-label">Event Type</label>
+            <select class="form-select" id="eventType" formControlName="eventType">
+              <option *ngFor="let type of eventTypes" [value]="type">{{ type }}</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="minute" class="form-label">Minute</label>
+            <input type="number" class="form-control" id="minute" formControlName="minute" />
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" (click)="submitEvent()">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="match-stats">
+  <div class="team home-team">
+    <h2>{{match.HomeName}}</h2>
+    <ul class="stats-list">
+      <li><span class="stat-title">Goals:</span> <span class="stat-value">{{ homeStats.goals }}</span></li>
+      <li><span class="stat-title">Yellow Cards:</span> <span class="stat-value">{{ homeStats.yellow_cards }}</span></li>
+      <li><span class="stat-title">Red Cards:</span> <span class="stat-value">{{ homeStats.red_cards }}</span></li>
+      <li><span class="stat-title">Corners:</span> <span class="stat-value">{{ homeStats.corners }}</span></li>
+      <li><span class="stat-title">Fouls:</span> <span class="stat-value">{{ homeStats.fouls }}</span></li>
+      <li><span class="stat-title">Offsides:</span> <span class="stat-value">{{ homeStats.offsides }}</span></li>
+      <li><span class="stat-title">Possession:</span> <span class="stat-value">{{ homeStats.possession }}%</span></li>
+      <li><span class="stat-title">Avg Speed:</span> <span class="stat-value">{{ homeStats.avg_speed }} km/h</span></li>
+    </ul>
+  </div>
+
+  <div class="team away-team">
+    <h2>{{match.AwayName}}</h2>
+    <ul class="stats-list">
+      <li><span class="stat-title">Goals:</span> <span class="stat-value">{{ awayStats.goals }}</span></li>
+      <li><span class="stat-title">Yellow Cards:</span> <span class="stat-value">{{ awayStats.yellow_cards }}</span></li>
+      <li><span class="stat-title">Red Cards:</span> <span class="stat-value">{{ awayStats.red_cards }}</span></li>
+      <li><span class="stat-title">Corners:</span> <span class="stat-value">{{ awayStats.corners }}</span></li>
+      <li><span class="stat-title">Fouls:</span> <span class="stat-value">{{ awayStats.fouls }}</span></li>
+      <li><span class="stat-title">Offsides:</span> <span class="stat-value">{{ awayStats.offsides }}</span></li>
+      <li><span class="stat-title">Possession:</span> <span class="stat-value">{{ awayStats.possession }}%</span></li>
+      <li><span class="stat-title">Avg Speed:</span> <span class="stat-value">{{ awayStats.avg_speed }} km/h</span></li>
+    </ul>
+  </div>
+</div>
+
+
+<div class="events-container">
+  <h2>Match Events</h2>
+  <ul class="event-list">
+    <li *ngFor="let event of eventsOfMatch">
+      <div class="event-minute">{{ event.minute }}'</div>
+      <div class="event-details">
+        <span class="event-type">{{ event.event_type }}</span>
+        <span class="event-team">Team: {{ event.TeamName }}</span>
+        <span class="event-player">Player: {{ event.PlayerName }}</span>
+      </div>
+    </li>
+  </ul>
+</div>

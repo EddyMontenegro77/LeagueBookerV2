@@ -3,30 +3,44 @@ import * as texts from '../../constants/EN/matchEnTexts.json';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatchsService } from '../../services/matchs.service';
 import { DragndropComponent } from '../dragndrop/dragndrop.component';
-import { NgIf } from '@angular/common';
+import { CommonModule, NgIf } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import * as bootstrap from 'bootstrap';
 
 @Component({
   selector: 'app-match',
   standalone: true,
-  imports: [DragndropComponent, NgIf],
+  imports: [DragndropComponent, NgIf,CommonModule,ReactiveFormsModule],
   templateUrl: './match.component.html',
   styleUrls: ['./match.component.scss']
 })
 export class MatchComponent {
+  constructor(
+    private route: ActivatedRoute,
+    private matchService: MatchsService,
+    private router: Router,
+    private authService: AuthService,
+    private fb: FormBuilder,
+  ) {}
   texts = texts;
   teamArrangement = false;
   match: any = {};
   players: any = {};
+  allPlayers: any[] = []
   isDragEnabled: boolean = false;
   isCoachHome : boolean = false;
   isCoachAway: boolean = false;
   isOwnerHome: boolean = false;
 
+  isReferee: boolean = false;
+  isCreator: boolean = false;
+
   home_id: number = 0;
   away_id: number = 0;
 
-
+  homeStats: any = {}
+  awayStats: any = {}
 
   // Lista inicial de jugadores (cambia según home o away)
   HomePlayers = [
@@ -40,12 +54,19 @@ export class MatchComponent {
     // Otros jugadores...
   ];
 
-  constructor(
-    private route: ActivatedRoute,
-    private matchService: MatchsService,
-    private router: Router,
-    private authService: AuthService,
-  ) {}
+  eventForm!: FormGroup 
+
+  teams : any []=[]
+  eventTypes = ['goal', 'yellow card', 'red card', 'free kick', 'corner', 'foul', 'offside'];
+
+  eventsOfMatch : any[]= [
+    /*{ id: 1, match_id: 13, team_id: 15, player_id: 28, event_type: 'goal', minute: 5 },
+    { id: 2, match_id: 13, team_id: 14, player_id: 23, event_type: 'goal', minute: 6 },*/
+    // Otros eventos...
+  ];
+
+
+
 
   ngOnInit(): void {
     
@@ -64,8 +85,9 @@ export class MatchComponent {
       this.home_id = data.friendlyMatch.home_team_id
       this.away_id = data.friendlyMatch.away_team_id
 
-      console.log(data.friendlyMatch.CoachHome)
-      console.log(this.teamArrangement)
+      this.teams.push({"id": this.home_id, "name":data.friendlyMatch.HomeName}, 
+                      {"id": this.away_id, "name":data.friendlyMatch.AwayName})
+
       if(id_logged === data.friendlyMatch.CoachHome){
         this.isCoachHome = true
         this.isDragEnabled = true
@@ -88,9 +110,10 @@ export class MatchComponent {
         number: player.shirt_number,
         position: { x: player.position_x, y: player.position_y }
       }));
+      this.allPlayers.push(...this.HomePlayers);
 
       this.toggleTeamArrangement()
-      })
+      }) 
 
       this.matchService.getPlayersByTeamID(Number(this.away_id)).subscribe((data:any)=>{
 
@@ -100,18 +123,80 @@ export class MatchComponent {
         number: player.shirt_number,
         position: { x: player.position_x, y: player.position_y }
       }));
+      this.allPlayers.push(...this.AwayPlayers);
 
       })
       //this.HomePlayers = this.match.homePlayers; // Carga los jugadores iniciales
       //this.AwayPlayers = this.match.awayPlayers;
-      this.players = this.HomePlayers
 
 
+      console.log(this.allPlayers, "hola")
+
+
+      //STATS
+
+      this.matchService.getStats(Number(id)).subscribe((data:any)=>{
+        this.awayStats=data.statsOfMatch.awayStats
+        this.homeStats = data.statsOfMatch.homeStats
+      })
+
+      if(data.friendlyMatch.referee_id === id_logged){
+        this.isReferee = true
+      }
+      if(data.friendlyMatch.creator === id_logged){
+        this.isCreator = true
+      }
     });
 
+    this.eventForm = this.fb.group({
+      teamId: [null, Validators.required],  // El equipo debe ser seleccionado
+      playerId: [null, Validators.required],  // El jugador debe ser seleccionado
+      eventType: [null, Validators.required],  // El tipo de evento debe ser seleccionado
+      minute: [null, [Validators.required, Validators.min(1), Validators.max(120)]]  // Validación de minuto (1 a 90)
+    });
+
+    this.matchService.getEvents(Number(id)).subscribe((data:any)=>{
+      this.eventsOfMatch = data.eventsOfMatch
+    } , (err:any)=>{
+      console.log(err)
+    })
 
 
 
+  }
+
+  openModal() {
+    const modalElement = document.getElementById('statsModal');
+    const modal = new bootstrap.Modal(modalElement!);
+    modal.show();
+  }
+
+  submitEvent() {
+
+    console.log(this.eventForm!.value)
+
+    if (this.eventForm!.valid) {
+      const id = this.route.snapshot.paramMap.get('id') || '';
+      const eventData = { ...this.eventForm.value, matchId: id }; 
+      console.log('Event Data:', eventData);
+      this.eventForm
+      this.matchService.updateStats(eventData).subscribe((data:any)=>{
+        console.log(data)
+
+        const modalElement = document.getElementById('statsModal');
+        if (modalElement) {
+          const modalInstance = bootstrap.Modal.getInstance(modalElement); // Obtén la instancia existente
+          if (modalInstance) {
+            modalInstance.hide(); // Cierra el modal
+          }
+        }
+        
+      }, err=>{
+        console.log(err)
+      })
+    } else {
+      console.log('Invalid form');
+    }
   }
 
   toggleTeamArrangement() {

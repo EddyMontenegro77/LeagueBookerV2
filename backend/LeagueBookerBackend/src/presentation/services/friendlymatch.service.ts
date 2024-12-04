@@ -62,7 +62,7 @@ export class FriendlyMatchService{
 
     public async getEventsOfTheMatch(id:number){
         try { 
-            const verifiedQuery = `select * from friendly_match_events where match_id = ?;` //TODO falta definir que se necesita en el front
+            const verifiedQuery = `select event_type, minute, teams.name as TeamName, users.name as PlayerName from friendly_match_events, teams,users where match_id = ? and team_id = teams.id and player_id = users.id;` //TODO falta definir que se necesita en el front
             const verifiedValues = [id]
            const [rows] = await connection.promise().query(verifiedQuery,verifiedValues);
     
@@ -128,10 +128,10 @@ export class FriendlyMatchService{
                                         f.avg_speed_away,
                                         COUNT(CASE WHEN e.event_type = 'goal' AND e.team_id = f.home_team_id THEN 1 END) AS home_goals,
                                         COUNT(CASE WHEN e.event_type = 'goal' AND e.team_id = f.away_team_id THEN 1 END) AS away_goals,
-                                        COUNT(CASE WHEN e.event_type = 'yellow_card' AND e.team_id = f.home_team_id THEN 1 END) AS home_yellow_cards,
-                                        COUNT(CASE WHEN e.event_type = 'yellow_card' AND e.team_id = f.away_team_id THEN 1 END) AS away_yellow_cards,
-                                        COUNT(CASE WHEN e.event_type = 'red_card' AND e.team_id = f.home_team_id THEN 1 END) AS home_red_cards,
-                                        COUNT(CASE WHEN e.event_type = 'red_card' AND e.team_id = f.away_team_id THEN 1 END) AS away_red_cards,
+                                        COUNT(CASE WHEN e.event_type = 'yellow card' AND e.team_id = f.home_team_id THEN 1 END) AS home_yellow_cards,
+                                        COUNT(CASE WHEN e.event_type = 'yellow card' AND e.team_id = f.away_team_id THEN 1 END) AS away_yellow_cards,
+                                        COUNT(CASE WHEN e.event_type = 'red card' AND e.team_id = f.home_team_id THEN 1 END) AS home_red_cards,
+                                        COUNT(CASE WHEN e.event_type = 'red card' AND e.team_id = f.away_team_id THEN 1 END) AS away_red_cards,
                                         COUNT(CASE WHEN e.event_type = 'corner' AND e.team_id = f.home_team_id THEN 1 END) AS home_corners,
                                         COUNT(CASE WHEN e.event_type = 'corner' AND e.team_id = f.away_team_id THEN 1 END) AS away_corners,
                                         COUNT(CASE WHEN e.event_type = 'foul' AND e.team_id = f.home_team_id THEN 1 END) AS home_fouls,
@@ -143,7 +143,7 @@ export class FriendlyMatchService{
                                     LEFT JOIN 
                                         friendly_match_events e ON f.id = e.match_id
                                     WHERE 
-                                        f.id = ?  -- Reemplaza '?' con el ID del partido
+                                        f.id = ? 
                                     GROUP BY 
                                         f.id;` //TODO falta definir que se necesita en el front
             const verifiedValues = [match_id]
@@ -185,6 +185,7 @@ export class FriendlyMatchService{
 
     public async createEvent(eventDTO: FriendlyMatchEventDTO){
         const { matchId, teamId, playerId, eventType, minute }  = eventDTO;
+
      
         const verifyMatch = 'SELECT id from friendlyMatches where id = ?'
         const verifiedMatchValue = [matchId]
@@ -243,7 +244,7 @@ export class FriendlyMatchService{
 
 
     public async createMatch(newDto: CreateFriendlyMatchDTO){
-        const { team1,team2,matchDate,matchTime,matchLocation} = newDto;
+        const { team1,team2,matchDate,matchTime,matchLocation,creator} = newDto;
      
 
         const verifiedQuery = 'SELECT id,name from teams where id = ?'
@@ -267,8 +268,8 @@ export class FriendlyMatchService{
 
         try {
 
-            const query = ' INSERT INTO friendlyMatches (home_team_id, away_team_id, matchDate, matchTime, location) VALUES (?, ?, ?, ?, ?)';
-            const values = [team1,team2,matchDate,matchTime,matchLocation];
+            const query = ' INSERT INTO friendlyMatches (home_team_id, away_team_id, matchDate, matchTime, location,creator) VALUES (?, ?, ?, ?, ?,?)';
+            const values = [team1,team2,matchDate,matchTime,matchLocation,creator];
             const [result] = await connection.promise().query<ResultSetHeader>(query,values);
        
             const insertedID = result.insertId;

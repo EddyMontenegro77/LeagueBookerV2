@@ -7,6 +7,7 @@ import { TeamService } from '../../../services/team.service';
 import { MatchsService } from '../../../services/matchs.service';
 import { Router } from '@angular/router';
 import { FriendlyMatchForm } from '../../../models/matchs/friendly.model';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-create-friendly',
@@ -16,7 +17,7 @@ import { FriendlyMatchForm } from '../../../models/matchs/friendly.model';
   styleUrl: './create-friendly.component.scss'
 })
 export class CreateFriendlyComponent {
-  constructor(private teamService: TeamService, private friendlyMatchService : MatchsService,private router :Router) { }
+  constructor(private teamService: TeamService, private friendlyMatchService : MatchsService,private router :Router, private authService: AuthService) { }
 
   texts = texts
 
@@ -49,8 +50,11 @@ export class CreateFriendlyComponent {
 
   createMatch() {
     // Validations
+    const token = localStorage.getItem('token') || ''
 
-    const newMatch = new FriendlyMatchForm(this.teamOneId, this.teamTwoId, this.matchDate, this.matchTime, this.matchLocation);
+    const idcreador = this.authService.decodeToken( token ).id
+
+    const newMatch = new FriendlyMatchForm(this.teamOneId, this.teamTwoId, this.matchDate, this.matchTime, this.matchLocation,idcreador);
     console.log(newMatch);
 
     this.friendlyMatchService.createFriendlyMatch(newMatch).subscribe(

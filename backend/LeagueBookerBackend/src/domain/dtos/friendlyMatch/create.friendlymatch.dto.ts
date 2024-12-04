@@ -4,12 +4,13 @@ export class CreateFriendlyMatchDTO {
         public readonly team2: number,
         public readonly matchDate: Date,
         public readonly matchTime: string,
-        public readonly matchLocation: string
+        public readonly matchLocation: string,
+        public readonly creator: number,
     ) {}
 
     static create(object: { [key: string]: any }): [string?, CreateFriendlyMatchDTO?] {
-        const { team1,team2,matchDate,matchTime,matchLocation } = object;
-        console.log(object)
+        const { team1,team2,matchDate,matchTime,matchLocation,creator} = object;
+        
         var matchDateF
         if(team1===team2) return ['Teams have to be different']
         if(isNaN(Number(team1))) return ['Invalid Team 1'];
@@ -26,6 +27,7 @@ export class CreateFriendlyMatchDTO {
         if(!matchTime) return ['Invalid matchtime']
         if(!matchLocation) return ['Invalid Location']
 
-        return [undefined, new CreateFriendlyMatchDTO(newTeam1,newTeam2,matchDateF,matchTime,matchLocation)];
+
+        return [undefined, new CreateFriendlyMatchDTO(newTeam1,newTeam2,matchDateF,matchTime,matchLocation,creator)];
     }
     }

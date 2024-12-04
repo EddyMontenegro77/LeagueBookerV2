@@ -146,6 +146,12 @@ FOREIGN KEY (referee_id) REFERENCES referees(user_id);
 ALTER TABLE friendlyMatches
 ADD COLUMN stream_id  VARCHAR(255) NULL; 
 
+alter table friendlyMatches add column creator int;
+
+ALTER TABLE friendlyMatches
+ADD CONSTRAINT creator_fk
+FOREIGN KEY (creator) REFERENCES users(id);
+
 
 select * from friendlyMatches;
 select fm.*,t1.name as HomeName, t2.name as AwayName from friendlyMatches fm, teams as t1, teams as t2 where fm.id = 2 and home_team_id = t1.id and away_team_id = t2.id;
@@ -281,21 +287,32 @@ CREATE TABLE coaches (
 ALTER TABLE coaches
     CHANGE COLUMN years_of_experience start_date DATE;
 
+ALTER TABLE coaches CHANGE hierarchy_level old_hierarchy_level ENUM('head_coach', 'assistant_coach');
 
+-- Paso 2: Crear la nueva columna con el nuevo ENUM
+ALTER TABLE coaches ADD COLUMN hierarchy_level ENUM('head coach', 'assistant coach');
+
+ALTER TABLE coaches DROP COLUMN old_hierarchy_level;
 
 select * from coaches;
+
+select * from teams;
+
+select * from users;
 
 CREATE TABLE friendly_match_events (
     id INT AUTO_INCREMENT PRIMARY KEY,
     match_id INT NOT NULL,               -- ID del partido
     team_id INT,                         -- ID del equipo (opcional, si aplica)
     player_id INT,                       -- ID del jugador que participa en el evento
-    event_type ENUM('goal', 'yellow_card', 'red_card', 'free_kick', 'corner', 'foul', 'offside') NOT NULL, -- Tipo de evento
+    event_type ENUM('goal', 'yellow card', 'red card', 'free kick', 'corner', 'foul', 'offside') NOT NULL, -- Tipo de evento
     minute INT,   -- Minuto en que ocurrió el evento
     FOREIGN KEY (match_id) REFERENCES friendlyMatches(id), -- SOlo para partidos amistosos??
     FOREIGN KEY (team_id) REFERENCES teams(id),
     FOREIGN KEY (player_id) REFERENCES players(user_id)
 );
+select * from friendly_match_events;
+
 ALTER TABLE friendlyMatches
 ADD possession_home DECIMAL(5,2) DEFAULT 0.00,
 ADD possession_away DECIMAL(5,2) DEFAULT 0.00,
@@ -339,7 +356,7 @@ CREATE TABLE league_match_events (
     match_id INT NOT NULL,               -- ID del partido
     team_id INT,                         -- ID del equipo (opcional, si aplica)
     player_id INT,                       -- ID del jugador que participa en el evento
-    event_type ENUM('goal', 'yellow_card', 'red_card', 'free_kick', 'corner', 'foul', 'offside') NOT NULL, -- Tipo de evento
+    event_type ENUM('goal', 'yellow card', 'red card', 'free kick', 'corner', 'foul', 'offside') NOT NULL, -- Tipo de evento
     minute INT,   -- Minuto en que ocurrió el evento
     FOREIGN KEY (match_id) REFERENCES leagueMatch(id), -- SOlo para partidos amistosos??
     FOREIGN KEY (team_id) REFERENCES teams(id),
@@ -402,3 +419,9 @@ select * from players;
 select * from team_invitations;
 
 select * from team_invitations, players, users as u where team_id =7 and status = 'accepted' and player_id = user_id and user_id = u.id;
+
+
+
+
+select * from friendly_match_events, teams,players where match_id = 13 and team_id = teams.id and player_id = players.user_id;
+

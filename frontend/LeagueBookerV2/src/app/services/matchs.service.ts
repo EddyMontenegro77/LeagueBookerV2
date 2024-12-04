@@ -38,4 +38,16 @@ export class MatchsService { //Friendly
   updatePosition(data:any){
     return this.http.put(`${this.apiUrl}/friendlymatch/updateposition`,data)
   }
+
+  getStats(id:number){
+    return this.http.get(`${this.apiUrl}/friendlymatch/stats/${id}`)
+  }
+
+  updateStats(data: any){
+    return this.http.post(`${this.apiUrl}/friendlymatch/createEvent`,data)
+  }
+
+  getEvents(id:number){
+    return this.http.get(`${this.apiUrl}/friendlymatch/events/${id}`)
+  }
 }
