@@ -180,6 +180,22 @@ export class FriendlyMatchController{
                 error=> this.handleError(error,res)
             )
     }
+
+    updateStats =(req: Request, res:Response) =>{
+        const id = req.params.id 
+        const data = req.body
+        
+       // if(isNaN(Number(id))) return res.status(400).json({"error": "ID invalid"})
+         
+
+        this.friendlyMatchService.updatePossession(data, Number(id)).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+    }
+
+   
    
 
 }

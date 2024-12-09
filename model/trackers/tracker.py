@@ -7,6 +7,7 @@ import pandas as pd
 import cv2
 import sys
 sys.path.append('../')
+from api.send_stats import send_statistics_to_backend
 from utils import get_center_of_bbox, get_bbox_width, get_foot_position
 
 class Tracker:
@@ -199,6 +200,12 @@ class Tracker:
         cv2.putText(frame, f"Team 1 Ball Possession: {team_1*100:.2f}%", (1360, 900), cv2.FONT_HERSHEY_SIMPLEX, 1, (0,0,0), 3)
         cv2.putText(frame, f"Team 2 Ball Possession: {team_2*100:.2f}%", (1360, 950), cv2.FONT_HERSHEY_SIMPLEX, 1, (0,0,0), 3)
         
+        stats = {
+            "possession_home": team_1*100,
+            "possession_away" : team_2*100
+        }
+        print(stats)
+        send_statistics_to_backend(stats=stats)
         return frame
 
     

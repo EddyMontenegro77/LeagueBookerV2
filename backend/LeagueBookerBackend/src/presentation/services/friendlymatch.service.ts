@@ -401,4 +401,19 @@ export class FriendlyMatchService{
         }
     }
    
+
+    public async updatePossession(data:any, id:number){
+        try {
+            const updatePositionQuery = `UPDATE friendlyMatches SET possession_home = ?, possession_away = ? WHERE id = ? `;
+            
+            const updateValues = [data.possession_home, data.possession_away,id];
+            await connection.promise().query(updatePositionQuery, updateValues);
+            
+            return {
+                status: `Team possesion updated successfully.`
+            };
+        } catch (error) {
+            throw CustomError.internalServer(`${error}`);
+        }
+    }
 }
