@@ -36,7 +36,7 @@ export class NavbarComponent {
     );
 
     this.getInvitations()
-    
+
   }
 
   getInvitations(){
@@ -44,7 +44,7 @@ export class NavbarComponent {
 
     this.notificationService.getInvitations(id).subscribe((response:any)=>{
       console.log(response)
-      
+
       //this.notifications = response.invitationPlayer
     })
 
@@ -80,7 +80,7 @@ export class NavbarComponent {
       alert(response.status)
       this.getInvitations()
     })
-    
+
 
   }
 
@@ -88,12 +88,12 @@ export class NavbarComponent {
     const id = this.authService.decodeToken(localStorage.getItem("token")!).id
     console.log(`Notification ${notificationId} declined`);
     const invitationAccept = new InvitationRequestDTO ("rejected")
-    
+
     this.notificationService.acceptInvitation(notificationId,id,invitationAccept).subscribe((response:any)=>{
       alert(response.status)
       this.getInvitations ()
     })
-    
-    
+
+
   }
 }
