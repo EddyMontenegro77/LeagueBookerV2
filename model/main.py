@@ -31,6 +31,7 @@ def main():
 
         # Mostrar el frame (opcional)
         cv2.imshow("HLS Stream", video_frames)
+        print (video_frames.shape)
         tracks = tracker.get_object_tracks(video_frames, read_from_stub=True, stub_path='stubs/track_stubs.pkl')
 
         # Get object positions

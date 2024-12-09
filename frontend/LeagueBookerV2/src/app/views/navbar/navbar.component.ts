@@ -42,9 +42,15 @@ export class NavbarComponent {
   getInvitations(){
     const id = this.authService.decodeToken(localStorage.getItem("token")!).id
 
-    this.notificationService.getInvitations(id).subscribe((resposne:any)=>{
-      console.log(resposne)
-      this.notifications = resposne.invitationPlayer
+    this.notificationService.getInvitations(id).subscribe((response:any)=>{
+      console.log(response)
+      
+      //this.notifications = response.invitationPlayer
+    })
+
+    this.notificationService.getInvisTournaments(id).subscribe((response:any)=>{
+      console.log(response)
+      this.notifications = response.invitationTournament
     })
   }
 

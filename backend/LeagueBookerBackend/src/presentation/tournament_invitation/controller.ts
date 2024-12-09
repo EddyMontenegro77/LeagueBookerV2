@@ -95,6 +95,19 @@ export class TournamentInvitationController{
         //return res.status(200).json({"Get new":"a"})
 
     }
+    getInvitationsbyOwnerId= (req: Request, res:Response) =>{ // Listado de que players hemos invitado como equipo?
+        const id = req.params.id 
+        if(isNaN(Number(id))) return res.status(400).json({"error": "ID invalid"})
+         
+
+        this.tournamentInvitationService.getInvitationByOwner(Number(id)).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+        //return res.status(200).json({"Get new":"a"})
+
+    }
 
     getInvitationsByTournamentID = (req: Request, res:Response) =>{ // Listado de equipos que me han invitado
         const id = req.params.id 

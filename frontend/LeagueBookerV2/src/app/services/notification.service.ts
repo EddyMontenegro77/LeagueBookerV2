@@ -17,4 +17,8 @@ export class NotificationService {
   acceptInvitation(id:number,playerid:number,data:InvitationRequestDTO){
     return this.http.put(`${this.apiUrl}/teaminvitation/edit/${playerid}/${id}`,data)
   }
+
+  getInvisTournaments(id:number){
+    return this.http.get(`${this.apiUrl}/tournamentinvitation/owner/${id}`)
+  }
 }

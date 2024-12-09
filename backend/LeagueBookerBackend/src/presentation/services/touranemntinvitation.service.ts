@@ -54,7 +54,7 @@ export class TournamentInvitationService{
     }
     public async getInvitationByTournament(id:number){
         try { 
-            const verifiedQuery = 'SELECT tm.id,tm.name,status from tournament_invitations, tournaments as t,teams as tm where tournament_id = ? and t.id= tournament_id and tm.id = team_id; ' //TODO falta definir que se necesita en el front
+            const verifiedQuery = 'SELECT tm.id,tm.name,status, t.name as tournamentName from tournament_invitations, tournaments as t,teams as tm where tournament_id = ? and t.id= tournament_id and tm.id = team_id; ' //TODO falta definir que se necesita en el front
             const verifiedValues = [id]
             
             
@@ -67,6 +67,35 @@ export class TournamentInvitationService{
 
             return {
                 invitationTournament: myTeam
+            }
+       
+        } catch (error) {
+            throw CustomError.internalServer(`${ error }`);
+        }
+
+      
+    }
+
+    public async getInvitationByOwner(id:number){
+        try { 
+            const verifiedQuery = ` SELECT tm.id ,tm.name ,status,t.name as tournamentName from tournament_invitations, tournaments as t,teams as tm where tm.owner_id = ? and t.id= tournament_id and tm.id = team_id and status = 'pending'; ` //TODO falta definir que se necesita en el front
+            const verifiedValues = [id]
+            
+            
+            const [result] = await connection.promise().query(verifiedQuery,verifiedValues);
+            const myTeams = result as any[]
+
+            if(!myTeams){
+                throw CustomError.badRequest("ID Not found")
+            }
+            myTeams.forEach(myteam => {
+                myteam.message= `You've been invited to join ${myteam.tournamentName} with the team ${myteam.name}! Will you accept?`
+                myteam.link = `tournament/${myteam.id}`
+                myteam.isInvitation = true
+                
+            });
+            return {
+                invitationTournament: myTeams
             }
        
         } catch (error) {

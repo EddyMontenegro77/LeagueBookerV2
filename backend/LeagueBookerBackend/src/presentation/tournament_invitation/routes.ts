@@ -24,6 +24,7 @@ export class TournamentInvitationRoutes {
     router.get('/tournament/:id', controller.getInvitationsByTournamentID ); //Da todas las invis que recibio el jugador
     router.post('/create', controller.createInvitation); // Crea la invi 
     router.put('/edit/:teamid/:id', controller.editInvitation); // Editar / Confirmar o Rechazar la invi
+    router.get('/owner/:id', controller.getInvitationsbyOwnerId)
     router.delete('/delete/:id', controller.deleteInvitation); // Elimina la invi
 
 
