@@ -41,7 +41,7 @@ class TeamAssigner:
         return player_color
 
     def assign_team_color(self, frame, player_detections):
-        
+
         player_colors = []
         for _, player_detection in player_detections.items():
             bbox = player_detection["bbox"]

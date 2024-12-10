@@ -12,6 +12,7 @@ def main():
     # READ VIDEO
     video_frames = read_video('input_videos/08fd33_4.mp4')
 
+
     # Init tracker
     tracker = Tracker('training/runs/detect/train22/weights/best.pt')
 

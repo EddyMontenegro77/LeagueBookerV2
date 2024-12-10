@@ -183,7 +183,7 @@ class Tracker:
 
         return frame
     
-    def draw_team_ball_control(self, frame, frame_num, team_ball_control):
+    def draw_team_ball_control(self, frame, frame_num, team_ball_control,url):
         overlay = frame.copy()
         cv2.rectangle(overlay, (1350, 850), (1900, 970), (255,255,255), -1)
         alpha = 0.4
@@ -205,11 +205,12 @@ class Tracker:
             "possession_away" : team_2*100
         }
         print(stats)
-        send_statistics_to_backend(stats=stats)
+        send_statistics_to_backend(stats=stats, backend_url=url)
+
         return frame
 
     
-    def draw_annotations(self, video_frames, tracks, team_ball_control):
+    def draw_annotations(self, video_frames, tracks, team_ball_control,url):
         output_video_frames = []
         for frame_num, frame in enumerate(video_frames):
             # Not polluting frames
@@ -240,7 +241,7 @@ class Tracker:
                 frame = self.draw_triangle(frame, ball['bbox'], (0,255,0))
 
             # Draw Team possesion
-            frame = self.draw_team_ball_control(frame, frame_num, team_ball_control)
+            frame = self.draw_team_ball_control(frame, frame_num, team_ball_control, url=url)
 
             output_video_frames.append(frame)
         
