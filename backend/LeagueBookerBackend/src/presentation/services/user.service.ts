@@ -7,6 +7,9 @@ export class UserService{
 
     constructor(){}
 
+
+
+
     public async getUser(id:number){
         try { 
             const verifiedQuery = 'SELECT email,name,sex,image from users where id = ?' //TODO falta definir que se necesita en el front

@@ -15,8 +15,12 @@ export class AuthController{
     }
 
     prueba = (req: Request, res:Response) =>{
-
-        return res.status(200).json({"Hola mundo":'mundo'})
+        this.authServices.populate().then(
+            user=> res.json(user)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+    
 
     }
 

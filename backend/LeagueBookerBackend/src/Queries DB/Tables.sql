@@ -464,3 +464,6 @@ alter table eliminationMatch
 add tournament_id int;
 
 
+select *  from coaches;
+
+-- An 39 Sm 40 Slot 41 Nuri 42  Unai 44 

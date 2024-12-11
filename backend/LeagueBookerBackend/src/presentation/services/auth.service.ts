@@ -193,5 +193,60 @@ export class AuthService{
         // return true;
       }
 
+      public async populate(){
+        const users:any = [
+            "sommer@leaguebooker.com",
+            "denzel@leaguebooker.com",
+            "dimarco@leaguebooker.com",
+            "barella@leaguebooker.com",
+            "lautaro@leaguebooker.com",
+            "becker@leaguebooker.com",
+            "virgil@leaguebooker.com",
+            "kobel@leaguebooker.com",
+            "cuoto@leaguebooker.com",
+            "emre@leaguebooker.com",
+            "pascal@leaguebooker.com",
+            "donyell@leaguebooker.com",
+            "chiesa@leaguebooker.com",
+            "ldiaz@leaguebooker.com",
+            "salah@leaguebooker.com",
+            "raya@leaguebooker.com",
+            "timber@leaguebooker.com",
+            "mikel@leaguebooker.com",
+            "bukayo@leaguebooker.com",
+            "ferdinand@leaguebooker.com",
+            "dibu@leaguebooker.com",
+            "pautorres@leaguebooker.com",
+            "patterson@leaguebooker.com",
+            "kobei@leaguebooker.com",
+            "jhonduran@leaguebooker.com"
+        ];
+    
+        const password = "123456789";
+        const sex = "male";
+    
+        for (const email of users) {
+            const name = email.split("@")[0]; // Extraemos el nombre del correo.
+            const filename = `default.png`; // Generamos un nombre de archivo basado en el nombre.
+    
+            const user:any = {
+                name,
+                email,
+                password,
+                sex,
+                filename,
+                auth_provider: "local",
+            };
+    
+            try {
+                await this.registerUser(user);
+                console.log(`User ${email} created successfully.`);
+            } catch (error) {
+                console.error(`Failed to create user ${email}: ${error.message}`);
+            }
+        }
+
+
       
+    }
 }

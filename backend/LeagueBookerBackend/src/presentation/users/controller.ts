@@ -21,7 +21,8 @@ export class UserController{
 
     prueba = (req: Request, res:Response) =>{
 
-        return res.status(200).json({"Hola mundo":'mundo'})
+    
+
 
     }
     
