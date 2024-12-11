@@ -100,4 +100,7 @@ export class TournamentService {
     return this.http.get(`${this.apiUrl}/league/${id}`)
   }
 
+  createLeagueMatches(data:any){
+    return this.http.post(`${this.apiUrl}/league/create`,data)
+  }
 }

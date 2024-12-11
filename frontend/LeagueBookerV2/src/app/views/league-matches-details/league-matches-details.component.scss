@@ -1,0 +1,201 @@
+.my-btn {
+    background-color: #FFC107;
+    color: #212121;
+  }
+  
+  .my-btn:active,
+  .my-btn:hover {
+    background-color: #FFCA28;
+  }
+  
+  .stream-btn {
+    width: 10rem;
+    height: 3rem;
+  }
+  
+  .card {
+    border: none;
+  }
+  
+  .card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+  }
+  
+  .card-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+  }
+  
+  .match-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+    //background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+    .team {
+      flex: 1;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background-color: #fff;
+      text-align: center;
+  
+      h2 {
+        font-size: 1.5em;
+        margin-bottom: 15px;
+        color: #333;
+      }
+  
+      .stats-list {
+        list-style: none;
+        padding: 0;
+  
+        li {
+          display: flex;
+          justify-content: space-between;
+          margin: 8px 0;
+          font-size: 1em;
+  
+          .stat-title {
+            font-weight: bold;
+            color: #555;
+          }
+  
+          .stat-value {
+            font-weight: bold;
+            color: #007BFF;
+          }
+        }
+      }
+  
+      &.home-team {
+        border-color: #007BFF;
+      }
+  
+      &.away-team {
+        border-color: #FF5733;
+      }
+    }
+  }
+  .modal-content {
+    border-radius: 10px;
+    background-color: #f8f9fa; // Fondo claro y profesional
+    color: #212529; // Texto en gris oscuro para buena legibilidad
+  }
+  
+  .modal-header {
+    background-color: #007bff; // Azul de Bootstrap
+    color: #fff; // Texto blanco
+    border-bottom: 2px solid #0056b3; // Línea decorativa
+  }
+  
+  .modal-title {
+    font-weight: bold;
+    font-size: 1.25rem;
+  }
+  
+  .modal-footer {
+    background-color: #f1f3f5; // Fondo más claro para resaltar la separación
+    border-top: 1px solid #dee2e6;
+    display: flex;
+    justify-content: space-between;
+  
+    .btn-secondary {
+      background-color: #6c757d;
+      border-color: #6c757d;
+  
+      &:hover {
+        background-color: #5a6268;
+        border-color: #545b62;
+      }
+    }
+  
+    .btn-primary {
+      background-color: #007bff;
+      border-color: #007bff;
+  
+      &:hover {
+        background-color: #0056b3;
+        border-color: #004085;
+      }
+    }
+  }
+  
+  .form-label {
+    font-weight: 500;
+    color: #495057; // Texto sutil
+  }
+  
+  .form-select,
+  .form-control {
+    border-radius: 5px;
+    border: 1px solid #ced4da;
+  }
+  
+  
+  .events-container {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  
+    h2 {
+      font-size: 24px;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+  
+    .event-list {
+      list-style: none;
+      padding: 0;
+  
+      li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #fff;
+        margin: 10px 0;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 5px solid #007bff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+        .event-minute {
+          font-size: 18px;
+          font-weight: bold;
+          color: #007bff;
+          flex: 0 0 50px;
+        }
+  
+        .event-details {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+  
+          span {
+            font-size: 14px;
+            color: #555;
+  
+            &.event-type {
+              font-weight: bold;
+              color: #333;
+              text-transform: capitalize;
+            }
+  
+            &.event-team,
+            &.event-player {
+              margin-top: 4px;
+            }
+          }
+        }
+      }
+    }
+  }
+  

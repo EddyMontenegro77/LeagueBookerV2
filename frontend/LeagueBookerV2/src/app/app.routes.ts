@@ -29,6 +29,7 @@ import { guestguardGuard } from './guards/guestguard.guard';
 import { authguardGuard } from './guards/authguard.guard';
 import { DragndropComponent } from './views/dragndrop/dragndrop.component';
 import { CalendarTournamentComponent } from './views/match/bracket/calendar-tournament/calendar-tournament.component';
+import { MatchLeagueComponent } from './views/league-matches-details/league-matches-details.component';
 
 export const routes: Routes = [
   {path:'', redirectTo:'home',pathMatch:'full'},
@@ -46,6 +47,7 @@ export const routes: Routes = [
   {path:'calendar', component:CalendarComponent},
   {path:'profile/:id', component:ProfileComponent},
   {path: 'match/:id', component: MatchComponent},
+  {path: 'leaguematch/:id', component: MatchLeagueComponent},
   {path: 'create/friendly', component: CreateFriendlyComponent, canActivate: [authguardGuard]},
   {path: 'news/details/:id', component:DetailsComponent},
   {path: 'create/news/', component:CreateNewsComponent, canActivate: [authguardGuard]},

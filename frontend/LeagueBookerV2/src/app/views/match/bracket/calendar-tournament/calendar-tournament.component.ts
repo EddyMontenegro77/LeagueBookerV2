@@ -32,14 +32,13 @@ export class CalendarTournamentComponent {
     this.tournamentService.getCalendarTournament(Number(id)).subscribe((data:any)=>{
       console.log(data.matches)
 
- 
 
       
       this.matches = data.matches
       console.log(this.matches)
 
       this.matches.forEach(match =>{
-        match.link =  `/match/${match.id}`
+        match.link =  `/leaguematch/${match.id_league}`
       })
 
     })

@@ -415,13 +415,35 @@ select * from coaches;
 select fm.*,t1.name as HomeName, t2.name as AwayName, t1.coach_id as CoachHome, t2.coach_id as CoachAwy,t1.owner_id   from friendlyMatches fm, teams as t1, teams as t2 where fm.id = 1 and home_team_id = t1.id and away_team_id = t2.id;
 
 select * from players;
+select * from teams;
 
+select * from tournament_invitations;
 select * from team_invitations;
 
 select * from team_invitations, players, users as u where team_id =7 and status = 'accepted' and player_id = user_id and user_id = u.id;
 
 
+select * from friendly_match_events;
+
+select * from friendlyMatches;
+
+select event_type, minute, teams.name as TeamName, users.name as PlayerName from friendly_match_events, teams,users where match_id = 13 and team_id = teams.id and player_id = users.id;
+
+select * from tournament_invitations;
+select * from friendlyMatches;
+select * from leagueMatch;
+select * from tournaments;
+select * from leagueMatch;
+SELECT * from tournaments_stage;
+select * from users;
+select * from teams;
+
+ALTER TABLE leagueMatch
+ADD possession_home DECIMAL(5,2) DEFAULT 0.00,
+ADD possession_away DECIMAL(5,2) DEFAULT 0.00,
+ADD avg_speed_home DECIMAL(5,2) DEFAULT 0.00,
+ADD avg_speed_away DECIMAL(5,2) DEFAULT 0.00,
+ADD stream_id varchar(255) null;
 
 
-select * from friendly_match_events, teams,players where match_id = 13 and team_id = teams.id and player_id = players.user_id;
 

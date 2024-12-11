@@ -55,13 +55,7 @@ export class TournamentComponent {
           console.error(error);
         }
       );
-
-
       this.getTeams()
-
-
-
-
     });
 
 
@@ -132,7 +126,7 @@ export class TournamentComponent {
       this.router.navigateByUrl(`calendarTournament/${this.id}`)
     }
   }
-  createMatches(){
+  createMatches(category:String){
     const acceptedTeams = this.tournament_teams.filter(team => team.status === "accepted");
     console.log(acceptedTeams)
 
@@ -144,8 +138,28 @@ export class TournamentComponent {
   );
 
   if (confirmation) {
+    if(category === 'elimination'){
+      alert("Se tiene que crear Eliminacion")
+    }
+    else if(category === 'league'){
 
-      alert("The matches have been successfully created!");
+      const idTeams = acceptedTeams.map(team => team.id);
+
+      const data = {
+        idTeams,
+        isDoubleRound: false,
+        tournament_id : this.id,
+      }
+
+   
+      this.tournamentsService.createLeagueMatches(data).subscribe((data:any)=>{
+        alert(data.status)
+      }, err=>{
+        console.error(err)
+      })
+
+      
+    }
 
   } else {
       alert("Action canceled. No matches were created.");

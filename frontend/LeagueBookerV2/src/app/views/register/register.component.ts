@@ -28,12 +28,12 @@ export class RegisterComponent {
   constructor(private registerService:RegisterService, private router:Router){ }
 
   signUp() {
-
+    console.log()
       // Pasar validaciones
       if(this.validateData())
       {
         // solicitud HTTP para enviar los datos
-        const newUserData  = new RegisterForm(this.name, this.email, this.password,this.confirmPassword ,this.pfp, this.sex, false,)
+        const newUserData  = new RegisterForm(this.name, this.email, this.password,this.confirmPassword ,this.pfp, this.sex, false)
         console.log(newUserData)
         this.registerService.signUp(newUserData).pipe(
           catchError(error => {
