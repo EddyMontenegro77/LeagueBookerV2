@@ -28,6 +28,7 @@ export class TournamentComponent {
   id: string = '';
   isOwner : boolean = false
   ownerId : number = 0;
+  hasCreatedMatches: boolean = false;
 
   constructor(private route: ActivatedRoute, private tournamentsService: TournamentService,private teamService:TeamService, private router: Router,private authService: AuthService) {}
 
@@ -49,14 +50,26 @@ export class TournamentComponent {
           if(this.ownerId === response.tournament.owner_id){
             this.isOwner = true
           }
-          
+
+          if(this.tournament.type === 'league'){
+            this.tournamentsService.getCalendarTournament(Number(this.id)).subscribe((data:any)=>{
+              if(data.matches.length>0){
+                this.hasCreatedMatches = true
+              } 
+            })
+          }else if (this.tournament.type === 'elimination'){
+            //TODO
+          }
         },
         (error) => {
           console.error(error);
         }
       );
+
+
       this.getTeams()
     });
+
 
 
   }
@@ -140,6 +153,16 @@ export class TournamentComponent {
   if (confirmation) {
     if(category === 'elimination'){
       alert("Se tiene que crear Eliminacion")
+      const idTeams = acceptedTeams.map(team => team.id);
+      const data = {
+        idTeams,
+        tournament_id : this.id,
+      }
+
+      this.tournamentsService.createEliminationMatches(data).subscribe((data:any)=>{
+        alert(data.status)
+      })
+
     }
     else if(category === 'league'){
 

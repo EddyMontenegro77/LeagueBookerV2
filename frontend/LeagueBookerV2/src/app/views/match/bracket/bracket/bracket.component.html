@@ -15,7 +15,7 @@
             <button *ngFor="let match of matches"
                     class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
                     (click)="navigateToMatch(match.link)">
-              <span>{{ match.round }}: {{ match.match }}</span>
+              <span> {{ match.nameHome }} vs {{match.awayName}} </span>
               <span class="badge bg-secondary">{{ match.link }}</span>
             </button>
           </div>

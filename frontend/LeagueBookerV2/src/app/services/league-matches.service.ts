@@ -44,4 +44,6 @@ export class LeagueMatchesService {
   getEvents(id:number){
     return this.http.get(`${this.apiUrl}/league/events/${id}`)
   }
+
+  
 }

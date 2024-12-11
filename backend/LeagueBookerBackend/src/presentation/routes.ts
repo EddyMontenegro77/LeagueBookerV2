@@ -17,6 +17,7 @@ import { TournamentInvitationRoutes } from './tournament_invitation/routes';
 import { LeagueRoutes } from './tournaments/league/routes';
 import { UserRoutes } from './users/routes';
 import { StreamingrRoutes } from './Streaming/routes';
+import { EliminationRoutes } from './tournaments/elimination/routes';
 
 export class AppRoutes {
 
@@ -41,7 +42,9 @@ export class AppRoutes {
     router.use('/api/teaminvitation', TeamInvitationRoutes.routes )
     router.use('/api/tournamentinvitation', TournamentInvitationRoutes.routes )
     router.use('/api/league', LeagueRoutes.routes )
+    router.use('/api/elimination', EliminationRoutes.routes )
     router.use('/api/streaming', StreamingrRoutes.routes )
+
     return router;
   }
 

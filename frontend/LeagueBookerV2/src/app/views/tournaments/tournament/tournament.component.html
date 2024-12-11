@@ -22,7 +22,7 @@
       <div class="container mt-4 justify-items-center">
         <div class="d-flex justify-content-center gap-3">
           <button class="btn my-btn" (click)="goToMatches(tournament.type)"><i class="bi bi-eye-fill m-1"></i>Watch matches</button>
-          <button class="btn my-btn" (click)="createMatches(tournament.type)" *ngIf="isOwner"><i class="bi bi-journal-text m-1"></i>Create Matches</button>
+          <button class="btn my-btn" (click)="createMatches(tournament.type)" *ngIf="isOwner && !hasCreatedMatches"><i class="bi bi-journal-text m-1"></i>Create Matches</button>
           <button class="btn my-btn" (click)="addNews()" *ngIf="isOwner" ><i class="bi bi-newspaper m-1"></i>Add News</button>
         </div>
       </div>

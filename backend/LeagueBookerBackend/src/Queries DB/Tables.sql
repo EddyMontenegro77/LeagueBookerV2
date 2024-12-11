@@ -363,7 +363,7 @@ CREATE TABLE league_match_events (
     FOREIGN KEY (player_id) REFERENCES players(user_id)
 );
 
-drop table league_match_events;
+
 
 CREATE TABLE eliminationMatch (
     id INT AUTO_INCREMENT PRIMARY KEY,         -- Unique ID for each match
@@ -375,13 +375,11 @@ CREATE TABLE eliminationMatch (
     score_home INT DEFAULT 0,                  -- Home team score
     score_away INT DEFAULT 0,                  -- Away team score
     status ENUM('scheduled', 'in_progress', 'finished', 'cancelled') DEFAULT 'scheduled',  -- Match status
-	stage_id INT NOT NULL, 
     winnerId INT,                              -- ID of the winning team
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  -- Creation timestamp
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- Update timestamp
     FOREIGN KEY (home_team_id) REFERENCES teams(id),  -- Foreign key for home team
     FOREIGN KEY (away_team_id) REFERENCES teams(id),  -- Foreign key for away team
-    foreign key (stage_id) references tournaments_stage(id),
     CHECK (winnerId IS NULL OR winnerId IN (home_team_id, away_team_id))  -- Ensure winnerId is either home or away team
 );
 
@@ -390,7 +388,7 @@ CREATE TABLE elimination_match_events (
     match_id INT NOT NULL,               -- ID del partido
     team_id INT,                         -- ID del equipo (opcional, si aplica)
     player_id INT,                       -- ID del jugador que participa en el evento
-    event_type ENUM('goal', 'yellow_card', 'red_card', 'free_kick', 'corner', 'foul', 'offside') NOT NULL, -- Tipo de evento
+    event_type ENUM('goal', 'yellow card', 'red card', 'free kick', 'corner', 'foul', 'offside') NOT NULL, -- Tipo de evento
     minute INT,   -- Minuto en que ocurrió el evento
     FOREIGN KEY (match_id) REFERENCES eliminationMatch(id), -- SOlo para partidos amistosos??
     FOREIGN KEY (team_id) REFERENCES teams(id),
@@ -445,5 +443,24 @@ ADD avg_speed_home DECIMAL(5,2) DEFAULT 0.00,
 ADD avg_speed_away DECIMAL(5,2) DEFAULT 0.00,
 ADD stream_id varchar(255) null;
 
+alter table leagueMatch
+	add creator int;
+
+select * from league_match_events;
+select * from teams;
+select * from eliminationMatch;
+
+ALTER TABLE eliminationMatch
+ADD possession_home DECIMAL(5,2) DEFAULT 0.00,
+ADD possession_away DECIMAL(5,2) DEFAULT 0.00,
+ADD avg_speed_home DECIMAL(5,2) DEFAULT 0.00,
+ADD avg_speed_away DECIMAL(5,2) DEFAULT 0.00,
+ADD stream_id varchar(255) null;
+
+alter table tournament_id
+	add creator int;
+    
+alter table eliminationMatch
+add tournament_id int;
 
 

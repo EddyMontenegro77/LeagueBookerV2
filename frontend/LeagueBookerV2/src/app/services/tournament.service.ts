@@ -103,4 +103,14 @@ export class TournamentService {
   createLeagueMatches(data:any){
     return this.http.post(`${this.apiUrl}/league/create`,data)
   }
+
+  getCalendarTournamentElimination(id:number){
+    return this.http.get(`${this.apiUrl}/elimination/matches/${id}`)
+  }
+
+  createEliminationMatches(data:any){
+    return this.http.post(`${this.apiUrl}/elimination/createMatches`,data)
+  }
+
+
 }

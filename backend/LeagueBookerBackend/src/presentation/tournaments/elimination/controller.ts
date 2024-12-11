@@ -2,10 +2,11 @@ import { Request, Response } from "express";
 import { CustomError,} from "../../../domain";
 import { StageService } from "../../services/stages.service";
 import { StageDTO } from "../../../domain/dtos/Tournament/stage/stage.dto";
+import { EliminationService } from "../../services";
 
 
 export class StagesController{
-    constructor(public readonly stageService: StageService) {}
+    constructor(public readonly stageService: StageService, public readonly eliminationService: EliminationService) {}
 
     private handleError = (error: unknown,res:Response)=>{
         
@@ -75,5 +76,32 @@ export class StagesController{
 
     }
    
+
+    createMatches = (req: Request, res:Response) =>{
+        //console.log(req.body)
+            
+        this.eliminationService.createMatches(req.body).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+
+       // return res.status(200).json({"createNew":"a"})
+
+    }
+
+    getLeagueMatches = (req: Request, res:Response) =>{
+        const id = req.params.id 
+        if(isNaN(Number(id))) res.status(400).json({"error": "ID invalid"})
+  
+        this.eliminationService.getEliminationMatches(Number(id)).then(
+            status=> res.json(status)).catch(
+                
+                error=> this.handleError(error,res)
+            )
+
+       // return res.status(200).json({"createNew":"a"})
+
+    }
 
 }
