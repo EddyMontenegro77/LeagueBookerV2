@@ -45,12 +45,13 @@ export class NavbarComponent {
     this.notificationService.getInvitations(id).subscribe((response:any)=>{
       console.log(response)
 
-      //this.notifications = response.invitationPlayer
+      this.notifications=  this.notifications.concat(response.invitationPlayer)
     })
 
     this.notificationService.getInvisTournaments(id).subscribe((response:any)=>{
       console.log(response)
-      this.notifications = response.invitationTournament
+    this.notifications=  this.notifications.concat(response.invitationTournament)
+
     })
   }
 
